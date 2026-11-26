@@ -38,8 +38,9 @@ const ModuleHero = () => {
         <Image
           src="/images/apr-hero.png"
           alt="APR Virtual"
-          fill
-          className="rounded-xl"
+          width={1260}
+          height={766}
+          className="rounded-xl object-cover w-full h-191.5"
         />
       </div>
     </section>

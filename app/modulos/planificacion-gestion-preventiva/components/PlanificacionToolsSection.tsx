@@ -147,7 +147,7 @@ const PlanificacionToolsSection = () => {
                   <div className="flex-1">
                     <h3
                       className={clsx(
-                        "text-lg lg:text-2xl text-base-black font-medium leading-tight w-[90%]",
+                        "text-lg lg:text-2xl text-base-black font-medium leading-tight w-[79%]",
                         !active && "text-gray-600 hover:text-gray-700",
                       )}
                     >

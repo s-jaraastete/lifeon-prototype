@@ -141,8 +141,8 @@ const HeroSlider = ({ slides, intervalMs = 5000, className, pauseOnHover = true,
   return (
     <div
       className={className ?? "relative w-full overflow-hidden bg-gray-200"}
-      onMouseEnter={onMouseEnter}
-      onMouseLeave={onMouseLeave}
+      // onMouseEnter={onMouseEnter}
+      // onMouseLeave={onMouseLeave}
       aria-roledescription="carousel"
       aria-live="polite"
     >

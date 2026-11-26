@@ -32,12 +32,13 @@ const MiperInfo = () => {
             ))}
           </ul>
         </div>
-        <div className="w-full lg:w-1/2 h-80 lg:h-120 relative">
+        <div className="w-full lg:w-1/2 h-80 lg:h-130 bg-gray-100 rounded-xl relative flex items-center justify-end">
           <Image
             src="/images/miper-info.png"
             alt="Crear y administrar matrices en LifeOn"
-            fill
-            className="object-contain"
+            width={600}
+            height={600}
+            className="rounded-xl object-count"
           />
         </div>
       </div>
