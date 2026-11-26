@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import BaseModules from './components/BaseModules';
-import SpecializedModules from './components/SpecializedModules';
+// import SpecializedModules from './components/SpecializedModules';
 import BannerSection from '../components/shared/BannerSection';
 
 const ModulosPage = () => {
@@ -31,7 +31,7 @@ const ModulosPage = () => {
         </div>
       </section>
       <BaseModules />
-      <SpecializedModules />
+      {/* <SpecializedModules /> */}
       <BannerSection
         title={<>Empieza con la Plataforma Base. <br /> Crece a tu ritmo.</>}
         description="Todos los planes incluyen los módulos esenciales de LifeOn. A medida que tu organización evolucione, podrás activar nuevos módulos especializados sin cambiar de plataforma."

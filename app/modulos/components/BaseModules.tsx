@@ -29,7 +29,7 @@ export const CardData = [
       "Mantén el plan preventivo actualizado.",
       "Da seguimiento a la gestión de la organización.",
     ],
-    buttonLink: "/contacto",
+    buttonLink: "/modulos/planificacion-gestion-preventiva",
   },
   {
     icon: <DocumentacionIcon box="w-12 h-12" iconSize={24} />,
@@ -41,7 +41,7 @@ export const CardData = [
       "Conserva la documentación vigente y ordenada.",
       "Facilita la consulta de los antecedentes preventivos.",
     ],
-    buttonLink: "/contacto",
+    buttonLink: "/modulos/documentacion-tecnica",
   },
   {
     icon: <AprIcon box="w-12 h-12" iconSize={24} />,
@@ -55,7 +55,7 @@ export const CardData = [
       "Entrega orientación según las necesidades del usuario.",
       "Reduce los tiempos de búsqueda y respuesta.",
     ],
-    buttonLink: "/contacto",
+    buttonLink: "/modulos/apr-virtual",
   },
 ];
 

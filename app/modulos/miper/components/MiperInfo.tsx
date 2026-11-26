@@ -3,10 +3,10 @@ import { LuCheck } from "react-icons/lu";
 
 const MiperInfo = () => {
   const listItems = [
-    "Registro estructurado",
-    "Información siempre organizada",
-    "Actualización sencilla",
-    "Gestión colaborativa",
+    "Flujo guiado paso a paso ",
+    "Estructura por áreas, procesos o tareas ",
+    "Actualización sin rehacer planillas ",
+    "Trabajo colaborativo",
   ];
 
   return (
@@ -14,12 +14,11 @@ const MiperInfo = () => {
       <div className="max-w-325 mx-auto flex flex-col lg:flex-row items-center gap-10">
         <div className="flex flex-col items-center lg:items-start justify-center gap-5.5 text-center lg:text-left w-full lg:w-1/2">
           <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black leading-tight">
-            <span className="text-secondary">Crear y administrar</span> matrices nunca fue tan simple
+            <span className="text-secondary">Crea una matriz</span> paso a paso, con menos errores
           </h2>
           <p className="lg:text-lg text-primary-text">
-            Registra nuevos riesgos mediante un flujo guiado que organiza la
-            información paso a paso, reduciendo errores y manteniendo una
-            estructura consistente para toda la organización.
+          Registra nuevos peligros y riesgos mediante un flujo guiado que ordena la información etapa por etapa, 
+          reduciendo omisiones y manteniendo el mismo estándar en toda la empresa.
           </p>
           <ul className="mt-2.5 flex flex-col gap-4 text-left w-full">
             {listItems.map((item, index) => (

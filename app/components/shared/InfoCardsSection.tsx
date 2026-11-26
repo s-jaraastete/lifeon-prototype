@@ -10,6 +10,7 @@ export interface CardData {
 interface InfoCardsSectionProps {
   title: ReactNode;
   description?: string;
+  titleMarginX?: string;
   cardsData: CardData[];
 }
 
@@ -29,11 +30,11 @@ const InfoCard = ({ title, description, icon }: CardData) => {
   )
 };
 
-const InfoCardsSection = ({ title, description, cardsData }: InfoCardsSectionProps) => {
+const InfoCardsSection = ({ title, description, titleMarginX = "lg:mx-30", cardsData }: InfoCardsSectionProps) => {
   return (
     <section className="w-full my-15 px-4 xl:px-0">
       <div className="max-w-325 mx-auto">
-        <h2 className="text-[30px] lg:text-5xl font-semibold text-center mb-10 lg:mx-30 text-base-black">
+        <h2 className={`text-[30px] lg:text-5xl font-semibold text-center mb-10 ${titleMarginX} text-base-black`}>
           {title}
         </h2>
         {description && (

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FaInstagram, FaLinkedin, FaYoutube } from "react-icons/fa";
@@ -23,10 +24,7 @@ const Footer = () => {
                 href="/"
                 className="mb-3.5 lg:mb-7.5 transition-colors duration-200 hover:text-gray-400"
               >
-                <h3 className="text-[40px] font-semibold">
-                  Life
-                  <span className="font-extrabold">On</span>
-                </h3>
+                <Image src="/images/logo-blanco.png" alt="LifeOn" width={140} height={40} className="object-contain" />
               </Link>
               <div
                 className={`
@@ -72,16 +70,16 @@ const Footer = () => {
                   </h6>
                   <ul className="space-y-2.5">
                     <li>
-                      <Link href="/" className="transition-colors duration-200 hover:text-gray-400">MIPER</Link>
+                      <Link href="/modulos/miper" className="transition-colors duration-200 hover:text-gray-400">MIPER</Link>
                     </li>
                     <li>
-                      <Link href="/" className="transition-colors duration-200 hover:text-gray-400">Planificación y Gestión Preventiva</Link>
+                      <Link href="/modulos/planificacion-gestion-preventiva" className="transition-colors duration-200 hover:text-gray-400">Planificación y Gestión Preventiva</Link>
                     </li>
                     <li>
-                      <Link href="/" className="transition-colors duration-200 hover:text-gray-400">Documentación Técnica</Link>
+                      <Link href="/modulos/documentacion-tecnica" className="transition-colors duration-200 hover:text-gray-400">Documentación Técnica</Link>
                     </li>
                     <li>
-                      <Link href="/" className="transition-colors duration-200 hover:text-gray-400">APR Virtual</Link>
+                      <Link href="/modulos/apr-virtual" className="transition-colors duration-200 hover:text-gray-400">APR Virtual</Link>
                     </li>
                   </ul>
                 </div>

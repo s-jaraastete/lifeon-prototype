@@ -11,6 +11,7 @@ type BannerSectionProps = {
   buttonUrl: string;
   image?: string;
   textColor?: 'light' | 'dark';
+  titleWidth?: string;
 };
 
 const BannerSection = ({
@@ -18,8 +19,9 @@ const BannerSection = ({
   description,
   buttonLabel = 'Comienza ahora',
   buttonUrl = '/',
-  image = '/images/banner-notebook.png',
+  image = '/images/banner-inicio1.png',
   textColor = 'light',
+  titleWidth = 'lg:w-160',
 }: BannerSectionProps) => {
   const textClasses = textColor === 'dark' ? 'text-base-black' : 'text-white';
   return (
@@ -37,7 +39,7 @@ const BannerSection = ({
 
           <div className="relative flex-1 p-5 md:p-8 lg:p-10 flex flex-col justify-between">
             <div className="w-[80%] lg:w-160 flex flex-col gap-2.5">
-              <h2 className={`text-2xl sm:text-4xl md:text-5xl font-semibold leading-tight lg:w-160 ${textClasses}`}>
+              <h2 className={`text-2xl sm:text-4xl md:text-5xl font-semibold leading-tight ${titleWidth} ${textClasses}`}>
                 {title}
               </h2>
               <p className={`hidden lg:block lg:text-lg ${textClasses}`}>

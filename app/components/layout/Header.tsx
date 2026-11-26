@@ -17,6 +17,7 @@ import {
   LuUserRound,
   LuX,
 } from "react-icons/lu";
+import Image from "next/image";
 
 
 const Header = () => {
@@ -107,10 +108,7 @@ const Header = () => {
                 </button>
               )}
               <Link href="/">
-                <p className="text-3xl font-semibold text-primary">
-                  Life
-                  <span className="text-secondary font-extrabold">On</span>
-                </p>
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
               </Link>
             </div>
 
@@ -129,26 +127,12 @@ const Header = () => {
           <div className="max-w-325 mx-auto py-4 flex justify-between items-center">
             {pathname === "/basket" || pathname.startsWith("/checkout") ? (
               <Link href="/" className="flex items-center py-1">
-                {/* <Image
-                    src="/"
-                    alt="LifeOn"
-                    width={120}
-                    height={40}
-                    className="w-30 h-10"
-                  /> */}
-                <p className="text-3xl font-semibold text-primary">Life<span className="text-secondary font-extrabold">On</span></p>
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
               </Link>
             ):(
               <>
                 <Link href="/" className="flex items-center">
-                  {/* <Image
-                    src="/"
-                    alt="LifeOn"
-                    width={120}
-                    height={40}
-                    className="w-30 h-10"
-                  /> */}
-                  <p className="text-3xl font-semibold text-primary">Life<span className="text-secondary font-extrabold">On</span></p>
+                  <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
                 </Link>
 
                 <nav aria-label="Main" className="flex items-center gap-6">

@@ -17,14 +17,32 @@ const InfoPack = () => {
   return (
     <section className="w-full py-15 px-4 xl:px-0">
       <div className="max-w-325 mx-auto flex gap-20">
-        <div className="hidden lg:block w-full h-144.5">
+        <div className="hidden lg:block relative w-full h-144.5">
           <Image
-            src="/images/info-pack.png"
+            src="/images/info-pack-1.jpg"
             alt="Description"
             width={1000}
             height={400}
             className="object-cover w-full h-full rounded-3xl"
           />
+          <div className="absolute -bottom-10 left-10 w-[268px] rounded-xl shadow">
+            <Image
+              src="/images/info-pack-2.png"
+              alt=""
+              width={600}
+              height={112}
+              className="object-cover w-full h-full rounded-lg"
+            />
+          </div>
+          <div className="absolute top-6 -right-10 w-[268px] h-[130px] rounded-xl shadow">
+            <Image
+              src="/images/info-pack-3.png"
+              alt=""
+              width={600}
+              height={100}
+              className="object-cover w-full h-full rounded-xl"
+            />
+          </div>
         </div>
         <div className="w-full xl:h-144.5">
           <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black leading-tight">

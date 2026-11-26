@@ -18,7 +18,7 @@ const ManagementMap = () => {
         </div>
         <div className="hidden lg:flex justify-center bg-white rounded-3xl">
           <Image
-            src="/images/management-map.png"
+            src="/images/management-map1.png"
             alt="Management Map"
             width={900}
             height={800}

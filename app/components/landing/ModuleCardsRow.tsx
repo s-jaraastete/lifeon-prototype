@@ -22,20 +22,20 @@ const cards = [
   {
     icon: <AprIcon box={cardBox} iconSize={22} />,
   },
-  {
-    icon: (
-      <ModuleBox bg="bg-gray-300" box={cardBox}>
-        <LuRefreshCcw size={24} className="text-gray-700" />
-      </ModuleBox>
-    ),
-  },
-  {
-    icon: (
-      <ModuleBox bg="bg-gray-300" box={cardBox}>
-        <LuSearch size={24} className="text-gray-700" />
-      </ModuleBox>
-    ),
-  },
+  // {
+  //   icon: (
+  //     <ModuleBox bg="bg-gray-300" box={cardBox}>
+  //       <LuRefreshCcw size={24} className="text-gray-700" />
+  //     </ModuleBox>
+  //   ),
+  // },
+  // {
+  //   icon: (
+  //     <ModuleBox bg="bg-gray-300" box={cardBox}>
+  //       <LuSearch size={24} className="text-gray-700" />
+  //     </ModuleBox>
+  //   ),
+  // },
 ];
 
 const ModuleCardsRow = ({ isActive }: { isActive: boolean }) => {

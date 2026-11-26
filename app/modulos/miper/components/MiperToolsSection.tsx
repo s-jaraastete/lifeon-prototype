@@ -12,34 +12,34 @@ type ToolStep = {
 
 const tools: ToolStep[] = [
   {
-    title: "Registra y administra tus matrices desde un único lugar",
+    title: "Ordena tus matrices por áreas, procesos o tareas",
     description:
-      "Crea nuevas matrices IPER, organiza la información por áreas, procesos o tareas y mantén todos los registros centralizados dentro de la plataforma.",
+      "Crea y administra todas tus matrices IPER en un único espacio, agrupando cada registro según la estructura real de tu operación.",
     image: "/images/miper-tool-1.png",
   },
   {
-    title: "Evalúa riesgos con una metodología estructurada",
+    title: "Evalúa riesgos con tu propia metodología",
     description:
-      "Documenta peligros, evalúa el nivel de riesgo y registra los criterios utilizados por tu organización para mantener un proceso consistente.",
+      "Documenta peligros, define el nivel de riesgo y aplica los criterios de evaluación que ya utiliza tu organización para mantener consistencia.",
     image: "/images/miper-tool-2.png",
   },
   {
-    title: "Gestiona medidas de control y planes de acción",
+    title: "Conecta cada riesgo con sus medidas de control",
     description:
-      "Relaciona cada riesgo con las medidas de control correspondientes y realiza seguimiento a su implementación desde una vista centralizada.",
-    image: "/images/miper-tool-placeholder.png",
+      "Asocia medidas preventivas y planes de acción directamente a cada peligro identificado y haz seguimiento a su implementación.",
+    image: "/images/miper-tool-3.png",
   },
   {
-    title: "Conserva toda la trazabilidad del proceso",
+    title: "Revisa quién cambió qué y cuándo",
     description:
-      "Cada modificación queda registrada para facilitar el seguimiento de cambios, responsables y decisiones tomadas durante la gestión.",
+      "Cada modificación queda respaldada en el historial, permitiendo auditar cambios, responsables y decisiones tomadas en el tiempo.",
     image: "/images/miper-tool-4.png",
   },
   {
-    title: "Visualiza el estado de la gestión en tiempo real",
+    title: "Monitorea indicadores y riesgos críticos en paneles",
     description:
-      "Consulta indicadores, riesgos pendientes y medidas implementadas mediante paneles diseñados para facilitar el seguimiento y la toma de decisiones.",
-    image: "/images/miper-tool-placeholder.png",
+      "Visualiza riesgos pendientes, criticidad y avance de medidas implementadas en paneles claros para priorizar dónde actuar primero.",
+    image: "/images/miper-tool-5.png",
   },
 ];
 
@@ -90,12 +90,10 @@ const MiperToolsSection = () => {
       <div className="max-w-325 mx-auto flex flex-col gap-8 lg:gap-10">
         <div className="max-w-280 mx-auto text-center flex flex-col gap-2.5">
           <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black leading-tight">
-            Explora las <span className="text-secondary">principales herramientas</span> del módulo MIPER
+            Explora las <span className="text-secondary">principales herramientas</span> del módulo Matriz IPER
           </h2>
           <p className="text-sm lg:text-lg text-primary-text max-w-240 mx-auto">
-            Cada funcionalidad ha sido diseñada para simplificar la gestión de la
-            Matriz IPER, manteniendo la información organizada, accesible y
-            disponible para todo el equipo.
+          Cada funcionalidad está diseñada para que tu Matriz IPER deje de ser un archivo estático y funcione como una herramienta viva de prevención.
           </p>
         </div>
 

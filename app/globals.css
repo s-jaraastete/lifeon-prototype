@@ -264,6 +264,13 @@ body {
   --color-emerald-900: #044E2C;
   --color-emerald-950: #011D10;
 
+  /* --- MODULES COLOR --- */
+  --color-module-miper: #D8B4FE;
+  --color-module-planificacion: #FFB5B5;
+  --color-module-documentacion: #99CAFF;
+  --color-module-apr-from: #BDE7FF;
+  --color-module-apr-to: #ADF2D3;
+
   /* --- AZURE --- */
   --color-azure-50: #F0F9FF;
   --color-azure-100: #BDE7FF;

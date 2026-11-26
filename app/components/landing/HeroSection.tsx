@@ -42,13 +42,23 @@ const HeroSection = () => {
           </div>
           <div className="pointer-events-none absolute left-[48%] top-1/2 hidden w-[clamp(54rem,58vw,120rem)] translate-y-[-53%] lg:block lg:left-[50%] xl:left-[58%]">
             <Image
-              src="/images/hero-section-1.png"
+              src="/images/Hero1.png"
               alt="Hero Section 1"
               width={2000}
               height={1200}
               priority
               className="h-auto w-full max-w-none"
             />
+            <div className="relative -top-70 left-20 shadow rounded-xl w-[269px]">
+              <Image
+                src="/images/progress-bar.png"
+                alt="Hero Section 1"
+                width={2000}
+                height={1200}
+                priority
+                className="h-auto w-full max-w-none rounded-xl"
+              />
+            </div>
           </div>
         </div>
       ),

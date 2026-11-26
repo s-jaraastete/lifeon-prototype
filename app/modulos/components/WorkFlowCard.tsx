@@ -14,7 +14,7 @@ const WorkFlowCard = ({ id, title, description }: WorkFlowCardProps) => {
         </p>
       </div>
       <div className='flex flex-col justify-center items-center gap-2.5'>
-        <h2 className='text-base-black text-lg font-semibold'>
+        <h2 className='text-base-black text-lg font-semibold text-center'>
           {title}
         </h2>
         <p className='text-primary-text text-center'>
