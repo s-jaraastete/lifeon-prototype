@@ -18,6 +18,7 @@ const MiperPage = () => {
         title={<>Una forma <span className="text-secondary">más clara</span> de gestionar tu Matriz IPER</>}
         description="La Matriz IPER deja de vivir en archivos desconectados. Cada peligro, evaluación y medida de control queda en un registro común, con responsables claros y listo para todo el equipo."
         cardsData={infoCardsData}
+        revealOnScroll
       />
       <MiperInfo />
       <MiperToolsSection />
@@ -31,6 +32,7 @@ const MiperPage = () => {
         title="Preguntas frecuentes"
         description="Resolvemos las consultas más comunes sobre el módulo Matriz IPER, su implementación y su funcionamiento dentro de la plataforma LifeOn."
         items={frequentlyQuestionsMiper}
+        revealOnScroll
       />
       <BannerSection
         title="¿Listo para implementar Matriz IPER en tu organización?"
@@ -39,6 +41,7 @@ const MiperPage = () => {
         textColor="dark"
         buttonUrl="/precios"
         titleWidth="lg:w-150"
+        revealOnScroll
       />
     </div>
   );

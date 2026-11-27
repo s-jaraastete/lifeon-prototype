@@ -1,6 +1,7 @@
 import React from 'react'
 import Image from 'next/image'
 import Carousel from '../ui/Carousel'
+import Reveal from './Reveal'
 
 const Comments = () => {
   const slides = [
@@ -52,11 +53,13 @@ const Comments = () => {
     <section className="w-full py-15">
       <div className="bg-gray-200 pt-15 pb-12 lg:py-25 px-4 xl:px-0">
         <div className="max-w-325 mx-auto flex flex-col gap-0">
-          <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black text-center lg:mx-20">
-            Empresas que <span className="text-secondary">transforman</span> su
-            gestión preventiva con LifeOn
-          </h2>
-          <div className="w-full">
+          <Reveal>
+            <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black text-center lg:mx-20">
+              Empresas que <span className="text-secondary">transforman</span> su
+              gestión preventiva con LifeOn
+            </h2>
+          </Reveal>
+          <Reveal className="w-full" delay={120}>
             <div className="lg:hidden">
               <Carousel
                 slides={slides}
@@ -77,7 +80,7 @@ const Comments = () => {
                 pauseOnHover
               />
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

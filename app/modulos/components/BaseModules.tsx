@@ -3,6 +3,7 @@
 import CardSlider from '@/app/components/shared/CardSlider';
 import { AprIcon, DocumentacionIcon, MiperIcon, PlanificacionIcon } from '@/app/components/shared/baseModules';
 import ModuleCard from './ModuleCard';
+import Reveal from '@/app/components/landing/Reveal';
 
 export const CardData = [
   {
@@ -63,16 +64,20 @@ const BaseModules = () => {
   return (
     <section className="w-full py-10 px-4 xl:px-0">
       <div className="max-w-325 mx-auto">
-        <div className="flex flex-col items-center justify-center gap-2.5">
-          <h2 className="text-3xl lg:text-[40px] font-semibold text-base-black text-center">
-            Módulos base esenciales
-          </h2>
-        </div>
+        <Reveal>
+          <div className="flex flex-col items-center justify-center gap-2.5">
+            <h2 className="text-3xl lg:text-[40px] font-semibold text-base-black text-center">
+              Módulos base esenciales
+            </h2>
+          </div>
+        </Reveal>
         
-        <CardSlider
-          cardData={CardData}
-          CardComponent={ModuleCard}
-        />
+        <Reveal delay={120}>
+          <CardSlider
+            cardData={CardData}
+            CardComponent={ModuleCard}
+          />
+        </Reveal>
       </div>
     </section>
   )

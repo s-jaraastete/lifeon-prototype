@@ -18,6 +18,7 @@ const AprVirtualPage = () => {
         title={<>Una forma <span className="text-secondary">más inteligente</span> de resolver tus dudas preventivas</>}
         description="Resuelve dudas en segundos, reduce errores de interpretación y acelera tu trabajo diario con respuestas alineadas con la normativa Chilena y el criterio de nuestros especialistas."
         cardsData={infoCardsData}
+        revealOnScroll
       />
       <AprInfo />
       <AprToolsSection />
@@ -31,6 +32,7 @@ const AprVirtualPage = () => {
         title="Preguntas frecuentes"
         description="Resolvemos las consultas más comunes sobre APR Virtual y su funcionamiento dentro de la plataforma LifeOn."
         items={frequentlyQuestionsApr}
+        revealOnScroll
       />
       <BannerSection
         title="¿Listo para implementar APR Virtual en tu organización?"
@@ -39,6 +41,7 @@ const AprVirtualPage = () => {
         image="/images/banner-apr1.png"
         textColor="dark"
         buttonUrl="/precios"
+        revealOnScroll
       />
     </div>
   );

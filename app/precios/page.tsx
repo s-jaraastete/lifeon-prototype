@@ -36,16 +36,18 @@ const PreciosPage = async () => {
           </p>
         </div>
       </section>
-      <PlansPricing plans={plansData} compact />
+      <PlansPricing plans={plansData} compact revealOnScroll />
       <PlanComparisonTable />
       <FrequentlyQuestions
         items={frequentlyQuestions}
         title="Preguntas frecuentes"
+        revealOnScroll
       />
       <ContactSection
         allSlots={allSlots}
         title="¿No sabes qué plan elegir?"
         description="Nuestro equipo puede ayudarte a identificar el plan ideal según el tamaño y las necesidades de tu organización."
+        revealOnScroll
       />
     </div>
   );

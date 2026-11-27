@@ -72,10 +72,10 @@ const Header = () => {
         <Link href={process.env.NEXT_PUBLIC_MIPER_MODULE_FRONTEND ?? "http://localhost:3001"} className="mr-2">
           <button
           className="
-            font-medium bg-primary px-4 py-1 rounded-xl text-white
+            font-medium bg-primary px-2 lg:px-4 py-1 rounded-xl text-white
             enabled:hover:bg-red-600 enabled:cursor-pointer
             disabled:opacity-60 disabled:cursor-wait
-            transition duration-200
+            transition duration-200 text-xs md:text-base
           "
           >
             Ir a la plataforma

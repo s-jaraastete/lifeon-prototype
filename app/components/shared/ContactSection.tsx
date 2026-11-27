@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import ContactForm from "./contact/ContactForm";
 import ScheduleForm from "./contact/ScheduleForm";
+import Reveal from "../landing/Reveal";
 
 // Icons
 import Instagram from "@/public/svg/Instagram";
@@ -16,9 +17,10 @@ interface ContactSectionProps {
   title?: string;
   description?: string;
   padding?: boolean;
+  revealOnScroll?: boolean;
 }
 
-const ContactSection = ({ allSlots = [], title, description, padding = true }: ContactSectionProps) => {
+const ContactSection = ({ allSlots = [], title, description, padding = true, revealOnScroll = false }: ContactSectionProps) => {
   const [contact, setContact] = useState(false)
   const [schedule, setShedule] = useState(true)
 
@@ -33,10 +35,21 @@ const ContactSection = ({ allSlots = [], title, description, padding = true }: C
         <div className="flex flex-col items-start justify-between flex-1 gap-10 lg:min-h-142.5">
           <div className="flex flex-col items-start gap-10 w-full lg:max-w-140">
             <div className="flex flex-col items-start gap-2.5">
-              <h2 className="text-[30px] lg:text-5xl font-semibold max-w-137.5 leading-tight lg:leading-12 text-base-black">
-                {title}
-              </h2>
-              <p className="lg:text-lg text-primary-text">{description}</p>
+              {revealOnScroll ? (
+                <Reveal>
+                  <h2 className="text-[30px] lg:text-5xl font-semibold max-w-137.5 leading-tight lg:leading-12 text-base-black">
+                    {title}
+                  </h2>
+                  <p className="lg:text-lg text-primary-text">{description}</p>
+                </Reveal>
+              ) : (
+                <>
+                  <h2 className="text-[30px] lg:text-5xl font-semibold max-w-137.5 leading-tight lg:leading-12 text-base-black">
+                    {title}
+                  </h2>
+                  <p className="lg:text-lg text-primary-text">{description}</p>
+                </>
+              )}
             </div>
 
             <div className="flex flex-col items-start gap-2.5">

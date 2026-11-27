@@ -1,6 +1,8 @@
 import { type ReactNode } from 'react';
 import { type IconType } from 'react-icons';
 
+import Reveal from '../landing/Reveal';
+
 export interface CardData {
   title: string;
   description: string;
@@ -12,6 +14,7 @@ interface InfoCardsSectionProps {
   description?: string;
   titleMarginX?: string;
   cardsData: CardData[];
+  revealOnScroll?: boolean;
 }
 
 const InfoCard = ({ title, description, icon }: CardData) => {
@@ -30,27 +33,52 @@ const InfoCard = ({ title, description, icon }: CardData) => {
   )
 };
 
-const InfoCardsSection = ({ title, description, titleMarginX = "lg:mx-30", cardsData }: InfoCardsSectionProps) => {
+const InfoCardsSection = ({
+  title,
+  description,
+  titleMarginX = "lg:mx-30",
+  cardsData,
+  revealOnScroll = false,
+}: InfoCardsSectionProps) => {
+  const titleNode = (
+    <h2 className={`text-[30px] lg:text-5xl font-semibold text-center mb-10 ${titleMarginX} text-base-black`}>
+      {title}
+    </h2>
+  );
+  const descriptionNode = description ? (
+    <p className="text-center text-lg text-primary-text mb-7.5 max-w-280 mx-auto">
+      {description}
+    </p>
+  ) : null;
+
   return (
     <section className="w-full my-15 px-4 xl:px-0">
       <div className="max-w-325 mx-auto">
-        <h2 className={`text-[30px] lg:text-5xl font-semibold text-center mb-10 ${titleMarginX} text-base-black`}>
-          {title}
-        </h2>
-        {description && (
-          <p className="text-center text-lg text-primary-text mb-7.5 max-w-280 mx-auto">
-            {description}
-          </p>
-        )}
+        {revealOnScroll ? <Reveal>{titleNode}</Reveal> : titleNode}
+        {descriptionNode && (revealOnScroll ? <Reveal delay={100}>{descriptionNode}</Reveal> : descriptionNode)}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {cardsData.map((card, index) => (
-            <InfoCard
-              key={index}
-              title={card.title}
-              description={card.description}
-              icon={card.icon}
-            />
-          ))}
+          {cardsData.map((card, index) => {
+            const cardNode = (
+              <InfoCard
+                title={card.title}
+                description={card.description}
+                icon={card.icon}
+              />
+            );
+
+            return revealOnScroll ? (
+              <Reveal key={index} delay={index * 100} className="h-full">
+                {cardNode}
+              </Reveal>
+            ) : (
+              <InfoCard
+                key={index}
+                title={card.title}
+                description={card.description}
+                icon={card.icon}
+              />
+            );
+          })}
         </div>
       </div>
     </section>

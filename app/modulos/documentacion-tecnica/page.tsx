@@ -19,6 +19,7 @@ const DocumentacionTecnicaPage = () => {
         description="Los documentos son de la organización, no de una persona. Centraliza su elaboración con plantillas base, controla cada versión vigente y registra quién descarga cada copia."
         titleMarginX="lg:mx-20"
         cardsData={infoCardsData}
+        revealOnScroll
       />
       <DocumentacionInfo />
       <DocumentacionToolsSection />
@@ -32,6 +33,7 @@ const DocumentacionTecnicaPage = () => {
         title="Preguntas frecuentes"
         description="Resolvemos las consultas más comunes sobre el módulo Documentación Técnica y su funcionamiento dentro de la plataforma LifeOn."
         items={frequentlyQuestionsDocumentacion}
+        revealOnScroll
       />
       <BannerSection
         title="¿Listo para implementar Documentación Técnica en tu organización?"
@@ -39,6 +41,7 @@ const DocumentacionTecnicaPage = () => {
         image="/images/banner-doc1.png"
         textColor="dark"
         buttonUrl="/precios"
+        revealOnScroll
       />
     </div>
   );

@@ -37,6 +37,7 @@ const ModulosPage = () => {
         description="Todos los planes incluyen los módulos esenciales de LifeOn. A medida que tu organización evolucione, podrás activar nuevos módulos especializados sin cambiar de plataforma."
         buttonLabel="Ver planes"
         buttonUrl="/precios"
+        revealOnScroll
       />
     </div>
   );

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 
+import Reveal from "@/app/components/landing/Reveal";
+
 type ToolStep = {
   title: string;
   description: string;
@@ -88,6 +90,7 @@ const PlanificacionToolsSection = () => {
   return (
     <section className="w-full py-18 px-4 xl:px-0">
       <div className="max-w-325 mx-auto flex flex-col gap-8 lg:gap-10">
+        <Reveal>
         <div className="max-w-280 mx-auto text-center flex flex-col gap-2.5">
           <h2 className="text-[30px] lg:text-5xl font-semibold text-base-black leading-tight">
             Explora las <span className="text-secondary">principales herramientas</span> del módulo Planificación y Gestión Preventiva
@@ -96,6 +99,7 @@ const PlanificacionToolsSection = () => {
           Cada funcionalidad está pensada para que el plan se cumpla: actividades claras, responsables definidos y un respaldo para cada avance.
           </p>
         </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-[5fr_4fr] gap-10 lg:gap-22.5 items-center">
           <div className="relative w-full h-80 lg:h-130 rounded-3xl bg-white overflow-hidden">

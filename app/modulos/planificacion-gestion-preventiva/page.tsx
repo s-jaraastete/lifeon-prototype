@@ -18,6 +18,7 @@ const PlanificacionPage = () => {
         title={<>Una forma <span className="text-secondary">más simple</span> de gestionar tu programa de trabajo</>}
         description="Úsalo para el plan preventivo anual de tu empresa asignando con un responsable, controlando avances y guardando evidencias. El programa pertenece a la empresa, no a un trabajador."
         cardsData={infoCardsData}
+        revealOnScroll
       />
       <PlanificacionInfo />
       <PlanificacionToolsSection />
@@ -31,6 +32,7 @@ const PlanificacionPage = () => {
         title="Preguntas frecuentes"
         description="Resolvemos las consultas más comunes sobre el módulo Planificación y Gestión Preventiva y su funcionamiento dentro de la plataforma LifeOn."
         items={frequentlyQuestionsPlanificacion}
+        revealOnScroll
       />
       <BannerSection
         titleWidth="lg:w-190"
@@ -39,6 +41,7 @@ const PlanificacionPage = () => {
         image="/images/banner-planificacion1.png"
         textColor="dark"
         buttonUrl="/precios"
+        revealOnScroll
       />
     </div>
   );
