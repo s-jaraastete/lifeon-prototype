@@ -20,7 +20,7 @@ const ModuleHero = () => {
           El módulo Planificación y Gestión es el programa de trabajo de tu empresa. Arma el plan del período, reparte las actividades y sigue su avance hasta cerrarlas con un respaldo.
           </p>
         </div>
-        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row">
+        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row w-full justify-center">
           <Link href="/precios">
             <button className="w-full bg-secondary text-white py-3 rounded-xl hover:bg-teal-700 transition cursor-pointer sm:w-59.25">
               Ver planes
@@ -33,7 +33,7 @@ const ModuleHero = () => {
           </Link>
         </div>
       </div>
-      <div className="h-181 max-w-325 mx-auto relative mt-20">
+      <div className="lg:h-181 h-80 sm:h-120 lg:mt-20 mt-10 max-w-325 mx-auto relative">
         <Image
           src="/images/planification-hero-image.png"
           alt="Planificación y Gestión Preventiva"

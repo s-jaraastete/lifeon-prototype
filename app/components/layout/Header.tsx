@@ -13,6 +13,7 @@ import UserMenu from "@/app/components/ui/UserMenu";
 // Icons
 import {
   LuChevronDown,
+  LuChevronRight,
   LuMenu,
   LuUserRound,
   LuX,
@@ -66,7 +67,24 @@ const Header = () => {
 
   const renderAuthControls = () => {
     if (status === "authenticated") {
-      return <UserMenu />;
+      return (
+      <div className="flex items-center gap-2">
+        <Link href={process.env.NEXT_PUBLIC_MIPER_MODULE_FRONTEND ?? "http://localhost:3001"} className="mr-2">
+          <button
+          className="
+            font-medium bg-primary px-4 py-1 rounded-xl text-white
+            enabled:hover:bg-red-600 enabled:cursor-pointer
+            disabled:opacity-60 disabled:cursor-wait
+            transition duration-200
+          "
+          >
+            Ir a la plataforma
+            <LuChevronRight className="w-5 h-5 inline-block mr-1 mb-1" />
+          </button>
+        </Link>
+        <UserMenu />
+      </div>
+      );
     }
 
     return (

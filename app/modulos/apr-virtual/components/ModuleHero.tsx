@@ -21,7 +21,7 @@ const ModuleHero = () => {
             Conoce la normativa de salud y seguridad ocupacional y el criterio de nuestros especialistas de SafetyConsulting.
           </p>
         </div>
-        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row">
+        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row w-full justify-center">
           <Link href="/precios">
             <button className="w-full bg-secondary text-white py-3 rounded-xl hover:bg-teal-700 transition cursor-pointer sm:w-59.25">
               Ver planes
@@ -34,13 +34,13 @@ const ModuleHero = () => {
           </Link>
         </div>
       </div>
-      <div className="h-181 max-w-325 mx-auto relative mt-20 rounded-xl shadow-sm">
+      <div className="lg:h-181 h-80 sm:h-120 lg:mt-20 mt-10 max-w-325 mx-auto relative">
         <Image
           src="/images/apr-hero.png"
           alt="APR Virtual"
           width={1260}
           height={766}
-          className="rounded-xl object-cover w-full h-191.5"
+          className="rounded-xl lg:object-cover lg:w-full lg:h-191.5"
         />
       </div>
     </section>

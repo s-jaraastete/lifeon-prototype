@@ -13,6 +13,7 @@ import frequentlyQuestions from "./components/landing/data/frequentlyQuestions";
 import infoCardsData from "./components/landing/data/infoCardsData";
 
 import { getServerData } from "@/lib/requests";
+import VideoSection from "./components/landing/VideoSection";
 
 
 const HomePage = async () => {
@@ -47,6 +48,7 @@ const HomePage = async () => {
     <>
       <HeroSection />
       <AssociatedCompanies />
+      <VideoSection videoSrc={"/videos/video-intro.mp4"} />
       <InfoCardsSection
         title={<><span className="text-secondary">Más control</span>, menos carga y mejores decisiones.</>}
         cardsData={infoCardsData}
