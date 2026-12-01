@@ -4,7 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",
-    "build": "next build",
+    "build": "npm install --prefix mobile --legacy-peer-deps && node scripts/build-mobile-web.mjs && next build",
+    "mobile:build:web": "node scripts/build-mobile-web.mjs",
+    "mobile:dev": "npm run web --prefix mobile",
     "start": "next start",
     "lint": "eslint",
     "supabase:sql-bundle": "node scripts/build-sql-bundle.mjs",
