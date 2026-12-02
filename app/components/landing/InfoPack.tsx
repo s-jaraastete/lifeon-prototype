@@ -76,13 +76,6 @@ const InfoPack = () => {
               </li>
             ))}
           </ul>
-          <Image
-            src="/images/placeholder-mobile.png"
-            alt="Placeholder"
-            width={330}
-            height={488}
-            className="mt-10 w-full sm:w-auto mx-auto lg:hidden"
-          />
         </div>
       </div>
     </section>

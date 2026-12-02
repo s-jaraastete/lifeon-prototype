@@ -1,6 +1,5 @@
-import Image from 'next/image';
-
 import Reveal from './Reveal';
+import ManagementMapVisual from './ManagementMapVisual';
 
 
 const ManagementMap = () => {
@@ -22,22 +21,7 @@ const ManagementMap = () => {
             </p>
           </Reveal>
         </div>
-        <div className="hidden lg:flex justify-center bg-white rounded-3xl">
-          <Image
-            src="/images/management-map1.png"
-            alt="Management Map"
-            width={900}
-            height={800}
-            className="mx-auto mt-10"
-          />
-        </div>
-        <Image
-          src="/images/placeholder-mobile.png"
-          alt="Placeholder"
-          width={330}
-          height={488}
-          className="w-full sm:w-auto mx-auto lg:hidden"
-        />
+        <ManagementMapVisual />
       </div>
     </section>
   );
