@@ -28,6 +28,7 @@ import type { DocumentDelivery } from "@/types/models";
 import { useTabBarPadding } from "@/hooks/useTabBarPadding";
 import { isIrlDelivery, isArtpDelivery, normalizeDeliverySnapshot } from "@/utils/deliverySnapshot";
 import { parseIrlSnapshot } from "@/utils/irlDocumentCopy";
+import { isStructuredV2, structuredV2ToSections } from "@/utils/technicalDocV2";
 import { resolveOrganizationDisplayName } from "@/utils/organizationDisplayName";
 import { colors, spacing } from "@/theme/tokens";
 
@@ -237,6 +238,19 @@ function TechnicalSnapshotBody({ snapshot }: { snapshot: Record<string, unknown>
             </Card>
           );
         })}
+      </View>
+    );
+  }
+  if (isStructuredV2(content)) {
+    return (
+      <View style={styles.block}>
+        <Text style={styles.section}>Contenido del documento</Text>
+        {structuredV2ToSections(content).map((section) => (
+          <Card key={section.id} style={styles.riskCard}>
+            {section.title ? <Text style={styles.riskTitle}>{section.title}</Text> : null}
+            {section.text ? <Text style={styles.meta}>{section.text}</Text> : null}
+          </Card>
+        ))}
       </View>
     );
   }
