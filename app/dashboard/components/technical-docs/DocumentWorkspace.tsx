@@ -6,6 +6,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuArrowLeft, LuCheck, LuCloudOff, LuLoader, LuPanelLeft, LuPanelRight, LuTriangleAlert } from "react-icons/lu";
 import Modal, { ModalActionButtons, ModalBody, ModalTitle } from "@/components/reusable/Modal";
 import { useDocumentWorkspace } from "@/hooks/useDocumentWorkspace";
+import { useLifeOnPreferences } from "@/hooks/useLifeOnPreferences";
 import type { GuardedSaveOutcome } from "@/lib/repositories/technicalDocumentsRepository";
 import { postGenerateTechnicalDocument } from "@/lib/ai/aprVirtualClient";
 import { appendRich, richFromAiText } from "@/lib/technicalDocs/aiText";
@@ -86,6 +87,8 @@ export default function DocumentWorkspace({
   onClose,
 }: DocumentWorkspaceProps) {
   const ws = useDocumentWorkspace({ document, initial, orgId, save, reload });
+  const { preferences } = useLifeOnPreferences();
+  const printExtras = { status: document.status, logoUrl: preferences.organizationLogo };
   const { doc, change } = ws;
 
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -428,7 +431,7 @@ export default function DocumentWorkspace({
           size="sm"
           onClick={() => {
             try {
-              printTechnicalDocument(doc, ws.name, typeLabel);
+              printTechnicalDocument(doc, ws.name, typeLabel, printExtras);
             } catch (error) {
               setMessage(error instanceof Error ? error.message : "No se pudo preparar la impresión.");
             }
@@ -491,7 +494,7 @@ export default function DocumentWorkspace({
 
         <main ref={scrollRef} className="min-w-0 flex-1 overflow-y-auto px-3 py-6 sm:px-6">
           {previewing ? (
-            <PrintableDocument doc={doc} name={ws.name} typeLabel={typeLabel} />
+            <PrintableDocument doc={doc} name={ws.name} typeLabel={typeLabel} {...printExtras} />
           ) : (
             <DocumentCanvas
               doc={doc}

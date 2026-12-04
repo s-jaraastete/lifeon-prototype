@@ -240,6 +240,21 @@ export interface DocumentSummary {
 
 export type TechnicalDocumentContent = Record<string, string> | StructuredDocument | StructuredDocumentV2;
 
+/** Etapa del flujo en la que se firma: quien elabora, quien revisa y quien aprueba. */
+export type SignatureRole = "elaborado" | "revisado" | "aprobado";
+
+/** Firma electrónica simple registrada en el servidor tras validar el PIN de quien firma. */
+export interface DocumentSignature {
+  role: SignatureRole;
+  userId: string;
+  name: string;
+  /** Cargo de quien firma al momento de firmar. */
+  position: string;
+  signedAt: string;
+  /** Código corto para verificar la firma. */
+  code: string;
+}
+
 export interface TechnicalDocument {
   id: string;
   organizationId: string;

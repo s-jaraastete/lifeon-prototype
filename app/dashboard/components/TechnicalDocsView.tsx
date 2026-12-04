@@ -55,7 +55,7 @@ function normalize(text: string): string {
 
 export default function TechnicalDocsView() {
   const { documents, createDocument, saveDocument, reloadDocument, deleteDocument, saveError, clearSaveError } = useTechnicalDocs();
-  const { currentUser } = useLifeOnPreferences();
+  const { currentUser, preferences } = useLifeOnPreferences();
   const orgId = currentUser?.orgId || "org_demo";
   const { workCenters } = useOrgStructure();
   const { users } = useUsers();
@@ -193,7 +193,7 @@ export default function TechnicalDocsView() {
 
   const handleDownload = (doc: TechnicalDocument) => {
     try {
-      printTechnicalDocument(toEditable(doc), doc.name, typeLabel(doc.documentType));
+      printTechnicalDocument(toEditable(doc), doc.name, typeLabel(doc.documentType), { status: doc.status, logoUrl: preferences.organizationLogo });
     } catch (error) {
       setToast(error instanceof Error ? error.message : "No se pudo preparar la impresión.");
     }
