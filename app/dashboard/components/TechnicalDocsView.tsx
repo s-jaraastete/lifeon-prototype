@@ -16,7 +16,7 @@ import { isStructuredV2Content } from "@/lib/technicalDocs/documentModel";
 import { instantiateV2 } from "@/lib/technicalDocs/instantiate";
 import { toV2 } from "@/lib/technicalDocs/legacy";
 import { loadTemplateV2 } from "@/lib/technicalDocs/loadTemplateV2";
-import { listPending, summarize } from "@/lib/technicalDocs/progress";
+import { summarize } from "@/lib/technicalDocs/progress";
 import type { OrgAutofill } from "@/lib/technicalDocs/variables";
 import type {
   DocumentStatus,
@@ -31,6 +31,7 @@ import CreateDocumentModal, { type CreateDocumentInput } from "./technical-docs/
 import DocumentWorkspace from "./technical-docs/DocumentWorkspace";
 import DocumentsTable from "./technical-docs/DocumentsTable";
 import { printTechnicalDocument } from "./technical-docs/printDocument";
+import { fetchDocumentWorkflow } from "@/lib/repositories/technicalDocSignaturesRepository";
 import { STATUS_STYLES, TYPE_STYLES } from "./technical-docs/typeStyles";
 
 type StatusTab = "all" | DocumentStatus;
@@ -38,7 +39,9 @@ type StatusTab = "all" | DocumentStatus;
 const TABS: { value: StatusTab; label: string }[] = [
   { value: "all", label: "Todos" },
   { value: "Vigente", label: "Vigentes" },
+  { value: "Revisado", label: "Revisados" },
   { value: "En Revisión", label: "En revisión" },
+  { value: "Observado", label: "Observados" },
   { value: "Borrador", label: "Borradores" },
   { value: "Archivado", label: "Archivados" },
 ];
@@ -70,7 +73,6 @@ export default function TechnicalDocsView() {
   const [workspace, setWorkspace] = useState<OpenWorkspace | null>(null);
   const [detailDoc, setDetailDoc] = useState<TechnicalDocument | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<TechnicalDocument | null>(null);
-  const [blocker, setBlocker] = useState<{ doc: TechnicalDocument; pending: number } | null>(null);
   const [sendDoc, setSendDoc] = useState<TechnicalDocument | null>(null);
   const [sendSelected, setSendSelected] = useState<Set<string>>(new Set());
   const [sendBusy, setSendBusy] = useState(false);
@@ -102,7 +104,7 @@ export default function TechnicalDocsView() {
     () => ({
       total: documents.length,
       vigente: documents.filter((d) => d.status === "Vigente").length,
-      review: documents.filter((d) => d.status === "En Revisión").length,
+      review: documents.filter((d) => d.status === "En Revisión" || d.status === "Revisado").length,
       draft: documents.filter((d) => d.status === "Borrador").length,
     }),
     [documents]
@@ -155,13 +157,6 @@ export default function TechnicalDocsView() {
   };
 
   const handleStatus = async (doc: TechnicalDocument, status: DocumentStatus) => {
-    if (status === "Vigente") {
-      const pending = listPending(toEditable(doc)).length;
-      if (pending > 0) {
-        setBlocker({ doc, pending });
-        return;
-      }
-    }
     const result = await saveDocument(doc.id, { status });
     setToast(
       result.ok
@@ -191,9 +186,14 @@ export default function TechnicalDocsView() {
     setToast(errors > 0 ? `Envío completado con ${errors} error(es). Verifica permisos.` : "Documento enviado a los trabajadores seleccionados.");
   };
 
-  const handleDownload = (doc: TechnicalDocument) => {
+  const handleDownload = async (doc: TechnicalDocument) => {
     try {
-      printTechnicalDocument(toEditable(doc), doc.name, typeLabel(doc.documentType), { status: doc.status, logoUrl: preferences.organizationLogo });
+      const { signatures } = await fetchDocumentWorkflow(doc.id);
+      printTechnicalDocument(toEditable(doc), doc.name, typeLabel(doc.documentType), {
+        status: doc.status,
+        logoUrl: preferences.organizationLogo,
+        signatures,
+      });
     } catch (error) {
       setToast(error instanceof Error ? error.message : "No se pudo preparar la impresión.");
     }
@@ -333,7 +333,7 @@ export default function TechnicalDocsView() {
             summaries={summaries}
             onView={setDetailDoc}
             onEdit={(doc) => void openWorkspace(doc)}
-            onDownload={handleDownload}
+            onDownload={(doc) => void handleDownload(doc)}
             onSend={(doc) => {
               setSendDoc(doc);
               setSendSelected(new Set());
@@ -355,7 +355,7 @@ export default function TechnicalDocsView() {
 
       {workspace && (
         <DocumentWorkspace
-          key={workspace.document.id}
+          key={`${workspace.document.id}:${workspace.document.status}:${workspace.document.updatedAt}`}
           document={workspace.document}
           initial={workspace.initial}
           template={workspace.template}
@@ -368,6 +368,13 @@ export default function TechnicalDocsView() {
             return fresh ? toEditable(fresh) : null;
           }}
           onClose={() => setWorkspace(null)}
+          onWorkflowChange={(message) => {
+            const current = workspace;
+            void reloadDocument(current.document.id).then((fresh) => {
+              if (fresh) setWorkspace({ ...current, document: fresh, initial: toEditable(fresh) });
+              setToast(message);
+            });
+          }}
         />
       )}
 
@@ -441,27 +448,6 @@ export default function TechnicalDocsView() {
             }}
           >
             Eliminar
-          </ActionButton>
-        </ModalActionButtons>
-      </Modal>
-
-      <Modal open={Boolean(blocker)} onClose={() => setBlocker(null)} size="xs">
-        <ModalTitle>Faltan datos para marcarlo como vigente</ModalTitle>
-        <ModalBody>
-          «{blocker?.doc.name}» todavía tiene {blocker?.pending} campo(s) por completar. Complétalos desde el editor y vuelve a intentarlo.
-        </ModalBody>
-        <ModalActionButtons>
-          <ActionButton tone="outline" onClick={() => setBlocker(null)}>
-            Cerrar
-          </ActionButton>
-          <ActionButton
-            onClick={() => {
-              const doc = blocker?.doc;
-              setBlocker(null);
-              if (doc) void openWorkspace(doc);
-            }}
-          >
-            Abrir el documento
           </ActionButton>
         </ModalActionButtons>
       </Modal>

@@ -12,9 +12,10 @@ export const TYPE_STYLES: Record<DocumentType, { short: string; chip: string; ic
 
 export const STATUS_STYLES: Record<DocumentStatus, string> = {
   Borrador: "bg-gray-100 text-gray-700 border-gray-200",
+  Observado: "bg-amber-50 text-amber-800 border-amber-200",
   "En Revisión": "bg-purple-50 text-purple-700 border-purple-200",
+  Revisado: "bg-blue-50 text-blue-700 border-blue-200",
   Vigente: "bg-green-50 text-green-700 border-green-200",
   Archivado: "bg-gray-100 text-gray-500 border-gray-200",
 };
 
-export const STATUS_OPTIONS: DocumentStatus[] = ["Borrador", "En Revisión", "Vigente", "Archivado"];

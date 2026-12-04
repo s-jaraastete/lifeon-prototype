@@ -4,7 +4,7 @@ import clsx from "clsx";
 import { LuDownload, LuEye, LuPencil, LuSend, LuTrash2 } from "react-icons/lu";
 import GenericMenu, { MenuGroup, MenuItem } from "@/components/reusable/GenericMenu";
 import type { DocumentStatus, DocumentSummary, TechnicalDocument } from "@/types/technicalDocs";
-import { STATUS_OPTIONS, STATUS_STYLES, TYPE_STYLES } from "./typeStyles";
+import { STATUS_STYLES, TYPE_STYLES } from "./typeStyles";
 
 interface DocumentsTableProps {
   documents: TechnicalDocument[];
@@ -84,11 +84,12 @@ export default function DocumentsTable({ documents, summaries, onView, onEdit, o
                       )}
                     </MenuGroup>
                     <MenuGroup>
-                      {STATUS_OPTIONS.filter((status) => status !== doc.status).map((status) => (
-                        <MenuItem key={status} onClick={() => onStatus(doc, status)}>
-                          Marcar como {status.toLowerCase()}
-                        </MenuItem>
-                      ))}
+                      {/* Revisión, aprobación y vigencia solo se asignan firmando desde el documento. */}
+                      {doc.status === "Archivado" ? (
+                        <MenuItem onClick={() => onStatus(doc, "Borrador")}>Restaurar como borrador</MenuItem>
+                      ) : (
+                        <MenuItem onClick={() => onStatus(doc, "Archivado")}>Archivar</MenuItem>
+                      )}
                     </MenuGroup>
                     <MenuGroup>
                       <MenuItem icon={<LuTrash2 />} className="text-red-700" onClick={() => onDelete(doc)}>

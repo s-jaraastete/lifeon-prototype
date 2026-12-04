@@ -20,6 +20,7 @@ import { addableKinds } from "./schema.ts";
 import { buildIndex, searchNodes } from "./toc.ts";
 import { addNode, allNodes, findNode, moveBy, moveNode, removeNode, setExcluded, setBody } from "./tree.ts";
 import { autofillVariables, setVariable, variablesUsed } from "./variables.ts";
+import { canObserve, canReopen, canSign, isLocked, NO_SIGNING_ROLES, signErrorMessage, signStep } from "./workflow.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const types: DocumentType[] = ["Instructivo", "PlanEmergencia", "PoliticaSST", "PTS", "RIOHS"];
@@ -441,6 +442,27 @@ test("texto de la IA → párrafos, listas y campos", () => {
   assert.deepEqual(paragraphTexts(richFromAiText("")), [""]);
   const merged = appendRich(richFromAiText("Texto actual"), richFromAiText("Nuevo"));
   assert.deepEqual(paragraphTexts(merged), ["Texto actual", "Nuevo"]);
+});
+
+test("flujo de firmas: etapas, permisos y bloqueo", () => {
+  assert.equal(signStep("Borrador")?.role, "elaborado");
+  assert.equal(signStep("Observado")?.nextStatus, "En Revisión");
+  assert.equal(signStep("En Revisión")?.role, "revisado");
+  assert.equal(signStep("Revisado")?.nextStatus, "Vigente");
+  assert.equal(signStep("Vigente"), null);
+  assert.equal(signStep("Archivado"), null);
+  const reviewer = { ...NO_SIGNING_ROLES, revisar: true };
+  assert.equal(canSign("En Revisión", reviewer), true);
+  assert.equal(canSign("Revisado", reviewer), false);
+  assert.equal(canSign("Borrador", reviewer), false);
+  assert.equal(canObserve("En Revisión", reviewer), true);
+  assert.equal(canObserve("Revisado", reviewer), false);
+  assert.equal(canObserve("Revisado", { ...NO_SIGNING_ROLES, aprobar: true }), true);
+  assert.deepEqual(["Borrador", "Observado", "En Revisión", "Revisado", "Vigente", "Archivado"].map((s) => isLocked(s as never)), [false, false, true, true, true, false]);
+  assert.equal(canReopen("Vigente", { ...NO_SIGNING_ROLES, elaborar: true }), true);
+  assert.equal(canReopen("Vigente", reviewer), false);
+  assert.match(signErrorMessage("credencial_invalida", { remaining: 1 }), /1 intento\./);
+  assert.match(signErrorMessage("desconocido"), /No se pudo/);
 });
 
 let failed = 0;

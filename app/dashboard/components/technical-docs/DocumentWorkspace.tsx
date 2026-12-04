@@ -5,6 +5,7 @@ import clsx from "clsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuArrowLeft, LuCheck, LuCloudOff, LuLoader, LuPanelLeft, LuPanelRight, LuTriangleAlert } from "react-icons/lu";
 import Modal, { ModalActionButtons, ModalBody, ModalTitle } from "@/components/reusable/Modal";
+import { useDocumentSignatures } from "@/hooks/useDocumentSignatures";
 import { useDocumentWorkspace } from "@/hooks/useDocumentWorkspace";
 import { useLifeOnPreferences } from "@/hooks/useLifeOnPreferences";
 import type { GuardedSaveOutcome } from "@/lib/repositories/technicalDocumentsRepository";
@@ -18,6 +19,7 @@ import { isRichEmpty, replaceNodeWithText } from "@/lib/technicalDocs/richText";
 import { KIND_LABELS, type Zone } from "@/lib/technicalDocs/schema";
 import { addNode, allNodes, findNode, moveBy, removeNode, setBody, setExcluded, updateNode } from "@/lib/technicalDocs/tree";
 import { autofillVariables, setVariable, variablesUsed, type OrgAutofill } from "@/lib/technicalDocs/variables";
+import { canObserve, canReopen, isLocked, signErrorMessage, signStep } from "@/lib/technicalDocs/workflow";
 import type {
   DocNode,
   DocNodeKind,
@@ -36,7 +38,10 @@ import type { NodeActions } from "./NodeBlock";
 import NodeEditor from "./NodeEditor";
 import OutlinePanel from "./OutlinePanel";
 import PrintableDocument from "./PrintableDocument";
+import ObserveDocumentModal from "./ObserveDocumentModal";
 import { printTechnicalDocument } from "./printDocument";
+import SignDocumentModal from "./SignDocumentModal";
+import { STATUS_STYLES } from "./typeStyles";
 
 interface DocumentWorkspaceProps {
   document: TechnicalDocument;
@@ -48,6 +53,8 @@ interface DocumentWorkspaceProps {
   save: (docId: string, updates: Partial<TechnicalDocument>, options?: { force?: boolean }) => Promise<GuardedSaveOutcome>;
   reload: (docId: string) => Promise<StructuredDocumentV2 | null>;
   onClose: () => void;
+  /** El estado cambió por una firma, observación o nueva edición: el padre recarga el documento. */
+  onWorkflowChange: (message: string) => void;
 }
 
 interface PendingConfirm {
@@ -85,10 +92,18 @@ export default function DocumentWorkspace({
   save,
   reload,
   onClose,
+  onWorkflowChange,
 }: DocumentWorkspaceProps) {
   const ws = useDocumentWorkspace({ document, initial, orgId, save, reload });
   const { preferences } = useLifeOnPreferences();
-  const printExtras = { status: document.status, logoUrl: preferences.organizationLogo };
+  const flow = useDocumentSignatures(document.id, orgId);
+  const locked = isLocked(document.status);
+  const step = signStep(document.status);
+  const canSignStep = Boolean(step && flow.roles[step.permission]);
+  const printExtras = { status: document.status, logoUrl: preferences.organizationLogo, signatures: flow.workflow.signatures };
+  const [signOpen, setSignOpen] = useState(false);
+  const [observeOpen, setObserveOpen] = useState(false);
+  const [flowError, setFlowError] = useState<string | null>(null);
   const { doc, change } = ws;
 
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -98,7 +113,8 @@ export default function DocumentWorkspace({
   const [leftOpen, setLeftOpen] = useState(false);
   const [rightOpen, setRightOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
-  const [previewing, setPreviewing] = useState(false);
+  // Lo que está en revisión o vigente se lee como documento final: no se edita.
+  const [previewing, setPreviewing] = useState(locked);
   const [ai, setAi] = useState<AiNodeState | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -361,6 +377,60 @@ export default function DocumentWorkspace({
     });
   }, [onClose, ws]);
 
+  const startSigning = useCallback(async () => {
+    if (step?.role === "elaborado") {
+      if (pending.length > 0) {
+        const n = pending.length;
+        setMessage(`Completa ${n === 1 ? "el campo pendiente" : `los ${n} campos pendientes`} antes de enviar a revisión.`);
+        return;
+      }
+      if (!(await ws.flush()) && ws.isDirty()) {
+        setMessage("No se pudieron guardar los últimos cambios. Reintenta antes de firmar.");
+        return;
+      }
+    }
+    setFlowError(null);
+    setSignOpen(true);
+  }, [pending.length, step, ws]);
+
+  const submitSignature = useCallback(
+    async (method: "pin" | "password", secret: string) => {
+      const result = await flow.sign.mutateAsync({ method, secret });
+      if (!result.ok) {
+        setFlowError(signErrorMessage(result.error, { remaining: result.remaining, lockedUntil: result.lockedUntil }));
+        return;
+      }
+      setSignOpen(false);
+      onWorkflowChange(result.status === "Vigente" ? "Documento aprobado: ahora está VIGENTE." : `Documento firmado. Estado: ${result.status}.`);
+    },
+    [flow.sign, onWorkflowChange]
+  );
+
+  const submitObservation = useCallback(
+    async (text: string) => {
+      const result = await flow.observe.mutateAsync(text);
+      if (!result.ok) {
+        setFlowError(signErrorMessage(result.error));
+        return;
+      }
+      setObserveOpen(false);
+      onWorkflowChange("Documento devuelto al elaborador con tu observación.");
+    },
+    [flow.observe, onWorkflowChange]
+  );
+
+  const askReopen = useCallback(() => {
+    setConfirm({
+      title: "Crear nueva edición",
+      message: "El documento vuelve a borrador para editarlo y sus firmas actuales se anulan. Deberá firmarse de nuevo para quedar vigente.",
+      confirmLabel: "Crear nueva edición",
+      run: () =>
+        void flow.reopen.mutateAsync().then((result) =>
+          result.ok ? onWorkflowChange("Nueva edición creada: el documento está en borrador.") : setMessage(signErrorMessage(result.error))
+        ),
+    });
+  }, [flow.reopen, onWorkflowChange]);
+
   const statusIcon =
     ws.status === "saving" ? (
       <LuLoader className="size-3.5 animate-spin" />
@@ -385,10 +455,14 @@ export default function DocumentWorkspace({
           <input
             value={ws.name}
             onChange={(event) => ws.setName(event.target.value)}
+            readOnly={locked}
             aria-label="Nombre del documento"
             className="w-full truncate rounded-md border border-transparent bg-transparent px-1 text-base font-semibold text-gray-900 outline-none hover:border-gray-300 focus:border-secondary"
           />
-          <p className="px-1 text-[11px] text-gray-500">{typeLabel}</p>
+          <p className="flex items-center gap-2 px-1 text-[11px] text-gray-500">
+            {typeLabel}
+            <span className={clsx("rounded-full border px-2 py-px text-[10px] font-semibold", STATUS_STYLES[document.status])}>{document.status}</span>
+          </p>
         </div>
         <span
           role="status"
@@ -416,16 +490,18 @@ export default function DocumentWorkspace({
         >
           <LuPanelRight className="size-4" />
         </button>
-        <ActionButton
-          tone="outline"
-          size="sm"
-          onClick={() => {
-            setActiveId(null);
-            setPreviewing((value) => !value);
-          }}
-        >
-          {previewing ? "Volver a editar" : "Vista previa"}
-        </ActionButton>
+        {!locked && (
+          <ActionButton
+            tone="outline"
+            size="sm"
+            onClick={() => {
+              setActiveId(null);
+              setPreviewing((value) => !value);
+            }}
+          >
+            {previewing ? "Volver a editar" : "Vista previa"}
+          </ActionButton>
+        )}
         <ActionButton
           tone="outline"
           size="sm"
@@ -439,12 +515,54 @@ export default function DocumentWorkspace({
         >
           Descargar PDF
         </ActionButton>
-        <ActionButton size="sm" onClick={() => void ws.flush()} disabled={ws.status === "saving" || ws.status === "saved"}>
-          Guardar borrador
-        </ActionButton>
+        {!locked && (
+          <ActionButton
+            tone={canSignStep ? "outline" : "primary"}
+            size="sm"
+            onClick={() => void ws.flush()}
+            disabled={ws.status === "saving" || ws.status === "saved"}
+          >
+            Guardar borrador
+          </ActionButton>
+        )}
+        {canObserve(document.status, flow.roles) && (
+          <ActionButton
+            tone="outline"
+            size="sm"
+            onClick={() => {
+              setFlowError(null);
+              setObserveOpen(true);
+            }}
+          >
+            Observar
+          </ActionButton>
+        )}
+        {canReopen(document.status, flow.roles) && (
+          <ActionButton tone="outline" size="sm" onClick={askReopen}>
+            Crear nueva edición
+          </ActionButton>
+        )}
+        {step && canSignStep && (
+          <ActionButton size="sm" onClick={() => void startSigning()}>
+            {step.action}
+          </ActionButton>
+        )}
       </header>
 
-      {ws.draft && (
+      {document.status === "Observado" && flow.workflow.observation && (
+        <div role="alert" className="border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900">
+          <span className="font-semibold">Observación de la revisión:</span> {flow.workflow.observation}
+        </div>
+      )}
+      {locked && (
+        <div role="status" className="border-b border-gray-200 bg-white px-4 py-1.5 text-xs text-gray-600">
+          {document.status === "Vigente"
+            ? "Documento vigente: se muestra tal como quedó firmado. Para modificarlo, crea una nueva edición."
+            : `Documento ${document.status.toLowerCase()}: se muestra tal como fue enviado y no se puede editar.`}
+        </div>
+      )}
+
+      {ws.draft && !locked && (
         <div role="alert" className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-4 py-2 text-xs text-amber-900">
           <span>Encontramos cambios que no alcanzaron a guardarse la última vez que abriste este documento.</span>
           <span className="flex gap-3 font-semibold">
@@ -532,6 +650,27 @@ export default function DocumentWorkspace({
         </aside>}
       </div>
 
+      {signOpen && (
+        <SignDocumentModal
+          open
+          step={step}
+          documentName={ws.name}
+          hasPin={flow.hasPin}
+          busy={flow.sign.isPending}
+          error={flowError}
+          onClose={() => setSignOpen(false)}
+          onSubmit={(method, secret) => void submitSignature(method, secret)}
+        />
+      )}
+      {observeOpen && (
+        <ObserveDocumentModal
+          open
+          busy={flow.observe.isPending}
+          error={flowError}
+          onClose={() => setObserveOpen(false)}
+          onSubmit={(text) => void submitObservation(text)}
+        />
+      )}
       <AiNodeModal state={ai} onClose={() => setAi(null)} onRetry={() => void askAi()} onApply={applyAi} />
 
       {fieldEdit && (

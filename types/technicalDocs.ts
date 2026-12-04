@@ -5,7 +5,7 @@ export type DocumentType =
   | "PlanEmergencia"
   | "PoliticaSST";
 
-export type DocumentStatus = "Borrador" | "En Revisión" | "Vigente" | "Archivado";
+export type DocumentStatus = "Borrador" | "Observado" | "En Revisión" | "Revisado" | "Vigente" | "Archivado";
 
 export interface DocumentSection {
   key: string;
