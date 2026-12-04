@@ -14,7 +14,10 @@ import {
   deleteTechnicalDocument,
   fetchTechnicalDocuments,
   fetchTechnicalDocumentById,
+  fetchTechnicalDocumentRevision,
+  saveTechnicalDocumentGuarded,
   upsertTechnicalDocument,
+  type GuardedSaveOutcome,
 } from "@/lib/repositories/technicalDocumentsRepository";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 import { getSupabaseAuthUserId } from "@/lib/auth/lifeonAuth";
@@ -223,6 +226,52 @@ export function useTechnicalDocs() {
     [commit, syncDocument]
   );
 
+  /**
+   * Guardado del espacio de trabajo: control de revisión, sin disparar la sincronización masiva.
+   * `force` toma la revisión actual del servidor (el usuario decidió sobrescribir tras un conflicto).
+   */
+  const saveDocument = useCallback(
+    async (
+      docId: string,
+      updates: Partial<TechnicalDocument>,
+      options: { force?: boolean } = {}
+    ): Promise<GuardedSaveOutcome> => {
+      const current = documentsRef.current.find((d) => d.id === docId);
+      if (!current) return { ok: false, conflict: false };
+      const candidate: TechnicalDocument = { ...current, ...updates, updatedAt: new Date().toISOString() };
+      let expected = current.revision ?? 1;
+      if (options.force && isSupabaseConfigured()) {
+        expected = (await fetchTechnicalDocumentRevision(orgId, docId)) ?? expected;
+      }
+      const outcome = isSupabaseConfigured()
+        ? await saveTechnicalDocumentGuarded(orgId, candidate, expected)
+        : ({ ok: true, revision: expected + 1 } as GuardedSaveOutcome);
+      if (outcome.ok) {
+        const saved: TechnicalDocument = {
+          ...candidate,
+          revision: outcome.revision,
+          ...(outcome.summary ? { summary: outcome.summary } : {}),
+        };
+        mutationRef.current += 1;
+        commit(documentsRef.current.map((d) => (d.id === docId ? saved : d)));
+      }
+      return outcome;
+    },
+    [commit, orgId]
+  );
+
+  /** Trae la versión del servidor (tras un conflicto) y la deja como estado local. */
+  const reloadDocument = useCallback(
+    async (docId: string): Promise<TechnicalDocument | null> => {
+      const fresh = await fetchTechnicalDocumentById(orgId, docId);
+      if (!fresh) return null;
+      mutationRef.current += 1;
+      commit(documentsRef.current.map((d) => (d.id === docId ? fresh : d)));
+      return fresh;
+    },
+    [commit, orgId]
+  );
+
   const deleteDocument = useCallback(
     (docId: string) => {
       mutationRef.current += 1;
@@ -253,6 +302,8 @@ export function useTechnicalDocs() {
     clearSaveError,
     createDocument,
     updateDocument,
+    saveDocument,
+    reloadDocument,
     deleteDocument,
     getTypeDefinition,
     documentTypeDefinitions: DOCUMENT_TYPE_DEFINITIONS,

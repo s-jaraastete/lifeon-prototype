@@ -247,6 +247,9 @@ export interface TechnicalDocument {
   name: string;
   status: DocumentStatus;
   content: TechnicalDocumentContent;
+  /** Número de guardado del servidor. Sirve para detectar ediciones simultáneas. */
+  revision?: number;
+  summary?: DocumentSummary;
   createdBy?: string;
   createdAt: string;
   updatedAt: string;
