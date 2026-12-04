@@ -3,6 +3,7 @@ import type {
   DocSectionNode,
   DocumentSection,
   StructuredDocument,
+  StructuredDocumentV2,
   TechnicalDocumentContent,
   TechnicalTemplateFile,
   TemplateBlock,
@@ -62,8 +63,17 @@ export function isStructuredDocument(content: unknown): content is StructuredDoc
   return (content as StructuredDocument).format === "structured-v1" && Array.isArray((content as StructuredDocument).sections);
 }
 
+export function isStructuredV2Content(content: unknown): content is StructuredDocumentV2 {
+  return (
+    !!content &&
+    typeof content === "object" &&
+    !Array.isArray(content) &&
+    (content as StructuredDocumentV2).format === "structured-v2"
+  );
+}
+
 export function readTechnicalContent(raw: unknown): TechnicalDocumentContent {
-  if (isStructuredDocument(raw)) return raw;
+  if (isStructuredDocument(raw) || isStructuredV2Content(raw)) return raw;
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
     const record: Record<string, string> = {};
     for (const [key, value] of Object.entries(raw as Record<string, unknown>)) {
@@ -75,7 +85,7 @@ export function readTechnicalContent(raw: unknown): TechnicalDocumentContent {
 }
 
 export function asLegacyContent(content: TechnicalDocumentContent | undefined): Record<string, string> {
-  if (!content || isStructuredDocument(content)) return {};
+  if (!content || isStructuredDocument(content) || isStructuredV2Content(content)) return {};
   return content;
 }
 

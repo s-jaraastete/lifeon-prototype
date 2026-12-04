@@ -9,6 +9,7 @@
     "mobile:dev": "npm run web --prefix mobile",
     "start": "next start",
     "lint": "eslint",
+    "test:technical-docs": "node --experimental-strip-types lib/technicalDocs/documentModel.test.mts && node --experimental-strip-types lib/technicalDocs/v2.test.mts",
     "supabase:sql-bundle": "node scripts/build-sql-bundle.mjs",
     "supabase:bootstrap": "node scripts/apply-supabase-bootstrap.mjs",
     "supabase:security": "node scripts/apply-security-migrations.mjs",
