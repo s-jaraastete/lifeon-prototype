@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/adminClient";
+import { docSigningFlags } from "@/types/users";
 import { canAssignMemberRole, requireOrgEditor } from "@/lib/server/orgSessionGuard";
 import {
   provisionOrganizationMember,
@@ -32,6 +33,14 @@ export async function POST(request: Request) {
   if (!canAssignMemberRole(auth.ctx.role, member.role)) {
     return NextResponse.json(
       { error: "Solo un Administrador puede crear usuarios con rol Administrador" },
+      { status: 403 }
+    );
+  }
+
+  const signing = docSigningFlags(member.permissions);
+  if ((signing.elaborar || signing.revisar || signing.aprobar) && auth.ctx.role !== "Administrador") {
+    return NextResponse.json(
+      { error: "Solo un Administrador puede asignar permisos de firma de documentos" },
       { status: 403 }
     );
   }

@@ -7,6 +7,18 @@ export interface ModulePermission {
   crear?: boolean;
   editar?: boolean;
   eliminar?: boolean;
+  /** Documentación técnica: firmar como Elaborador, Revisor o Aprobador. */
+  elaborar?: boolean;
+  revisar?: boolean;
+  aprobar?: boolean;
+}
+
+export type DocSigningFlags = Required<Pick<ModulePermission, "elaborar" | "revisar" | "aprobar">>;
+
+/** Permisos de firma de documentos técnicos guardados en el miembro. */
+export function docSigningFlags(permissions?: UserPermissions): DocSigningFlags {
+  const doc = permissions?.documentacionTecnica;
+  return { elaborar: Boolean(doc?.elaborar), revisar: Boolean(doc?.revisar), aprobar: Boolean(doc?.aprobar) };
 }
 
 export interface UserPermissions {

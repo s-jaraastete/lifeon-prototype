@@ -1,5 +1,6 @@
 "use client";
 
+import SignaturePinSection from "./SignaturePinSection";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import clsx from "clsx";
@@ -1087,6 +1088,8 @@ export function AccountModal({
             </div>
           </form>
         </div>
+
+        <SignaturePinSection />
 
         {/* Botón Cerrar Modal */}
         <div className="flex justify-end pt-4 mt-4 border-t border-gray-100">

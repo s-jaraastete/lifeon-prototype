@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/adminClient";
 import { canAssignMemberRole, requireOrgEditor } from "@/lib/server/orgSessionGuard";
 import { ensureAreaForOrg, ensurePositionForOrg } from "@/lib/server/structureRefs";
-import type { PlatformUser } from "@/types/users";
+import { docSigningFlags, type PlatformUser, type UserPermissions } from "@/types/users";
 
 type UpdateBody = {
   organizationId?: string;
@@ -92,6 +92,22 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
   }
 
+  // Los permisos de firma de documentos solo los cambia un Administrador.
+  const existingPermissions = (existing.permissions ?? {}) as UserPermissions;
+  if (updates.permissions !== undefined) {
+    const before = docSigningFlags(existingPermissions);
+    const after = docSigningFlags({ ...existingPermissions, ...updates.permissions });
+    const changed = before.elaborar !== after.elaborar || before.revisar !== after.revisar || before.aprobar !== after.aprobar;
+    if (changed && auth.ctx.role !== "Administrador") {
+      return NextResponse.json(
+        { error: "Solo un Administrador puede asignar permisos de firma de documentos" },
+        { status: 403 }
+      );
+    }
+  }
+  const permissions =
+    updates.permissions !== undefined ? { ...existingPermissions, ...updates.permissions } : existingPermissions;
+
   const firstName =
     updates.firstName?.trim() ?? existing.first_name ?? existing.name?.split(" ")[0] ?? "";
   const lastName =
@@ -133,6 +149,7 @@ export async function PATCH(request: Request) {
     status: updates.status ?? existing.status,
     cargo_id,
     area_id,
+    permissions,
     auth_user_id: existing.auth_user_id,
     user_id: existing.user_id,
     updated_at: new Date().toISOString(),
@@ -185,6 +202,7 @@ export async function PATCH(request: Request) {
     status: saved.status === "Invitado" ? "Inactivo" : saved.status,
     cargoId: saved.cargo_id || undefined,
     areaId: saved.area_id || undefined,
+    permissions: (saved.permissions as UserPermissions) || undefined,
     organizationId,
     updatedAt: saved.updated_at,
     createdAt: saved.created_at,

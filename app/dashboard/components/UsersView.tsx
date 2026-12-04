@@ -22,6 +22,7 @@ import {
 import UserPreventiveDocsModal from "./UserPreventiveDocsModal";
 import { useUsers } from "@/hooks/useUsers";
 import { useOrgStructure } from "@/hooks/useOrgStructure";
+import { docSigningFlags, type DocSigningFlags } from "@/types/users";
 import {
   PlatformUser,
   UserRole,
@@ -46,6 +47,7 @@ type UserFormState = {
   status: UserStatus;
   cargoId: string;
   areaId: string;
+  docSigning: DocSigningFlags;
 };
 
 type UserFormFieldsProps = {
@@ -218,6 +220,36 @@ function UserFormFields({ form, setForm, positions, areas }: UserFormFieldsProps
           )}
         </div>
       )}
+
+      <fieldset className="rounded-xl border border-gray-200 p-3">
+        <legend className="px-1 text-xs font-bold text-gray-700">Firmas en Documentación técnica</legend>
+        {form.role === "Administrador" ? (
+          <p className="text-[11px] text-gray-500">El Administrador puede elaborar, revisar y aprobar todos los documentos.</p>
+        ) : (
+          <>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {(
+                [
+                  ["elaborar", "Elaborador"],
+                  ["revisar", "Revisor"],
+                  ["aprobar", "Aprobador"],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex items-center gap-2 text-xs text-gray-700">
+                  <input
+                    type="checkbox"
+                    checked={form.docSigning[key]}
+                    onChange={(e) => setForm((f) => ({ ...f, docSigning: { ...f.docSigning, [key]: e.target.checked } }))}
+                    className="size-4 rounded border-gray-300 accent-teal-600"
+                  />
+                  {label}
+                </label>
+              ))}
+            </div>
+            <p className="mt-1.5 text-[11px] text-gray-500">Solo un Administrador puede cambiar estos permisos.</p>
+          </>
+        )}
+      </fieldset>
     </div>
   );
 }
@@ -281,6 +313,7 @@ export default function UsersView() {
     status: "Activo",
     cargoId: "",
     areaId: "",
+    docSigning: docSigningFlags(),
   });
 
   const resetForm = () => {
@@ -295,6 +328,7 @@ export default function UsersView() {
       status: "Activo",
       cargoId: "",
       areaId: "",
+      docSigning: docSigningFlags(),
     });
   };
 
@@ -316,6 +350,7 @@ export default function UsersView() {
       status: user.status,
       cargoId: user.cargoId || "",
       areaId: user.areaId || "",
+      docSigning: docSigningFlags(user.permissions),
     });
     setIsEditModalOpen(true);
   };
@@ -377,6 +412,7 @@ export default function UsersView() {
         cargoName: cargo?.name || undefined,
         areaId: form.areaId || undefined,
         areaName: area?.name || undefined,
+        permissions: { documentacionTecnica: { ...form.docSigning } },
       });
       setIsAddModalOpen(false);
       resetForm();
@@ -411,6 +447,10 @@ export default function UsersView() {
         cargoName: cargo?.name || undefined,
         areaId: form.areaId || undefined,
         areaName: area?.name || undefined,
+        permissions: {
+          ...editingUser.permissions,
+          documentacionTecnica: { ...editingUser.permissions?.documentacionTecnica, ...form.docSigning },
+        },
       });
       setIsEditModalOpen(false);
       setEditingUser(null);

@@ -19,6 +19,7 @@ export type ProvisionMemberInput = {
   areaId?: string;
   cargoName?: string;
   areaName?: string;
+  permissions?: PlatformUser["permissions"];
 };
 
 export async function findAuthUserIdByEmail(
@@ -110,7 +111,7 @@ export async function provisionOrganizationMember(
     phone: input.phone?.trim() || null,
     role: input.role,
     status: input.status,
-    permissions: {},
+    permissions: input.permissions ?? {},
     cargo_id: cargo_id,
     area_id: area_id,
     updated_at: now,
