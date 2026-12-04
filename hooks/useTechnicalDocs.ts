@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import {
   TechnicalDocument,
   TechnicalDocumentContent,
@@ -113,77 +113,85 @@ export function useTechnicalDocs() {
   const { currentUser } = useLifeOnPreferences();
   const [documents, setDocuments] = useState<TechnicalDocument[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  // Fuente síncrona de verdad para las mutaciones: evita cierres obsoletos entre guardados consecutivos.
+  const documentsRef = useRef<TechnicalDocument[]>([]);
+  // Se incrementa en cada mutación local; una carga remota anterior a ella no puede pisar el estado.
+  const mutationRef = useRef(0);
 
   const orgId = currentUser?.orgId || "org_demo";
   const storageKey = useMemo(() => getScopedStorageKey(TECHNICAL_DOCS_STORAGE_KEY, orgId), [orgId]);
 
+  const commit = useCallback(
+    (next: TechnicalDocument[]) => {
+      documentsRef.current = next;
+      setDocuments(next);
+      try {
+        if (typeof window !== "undefined") {
+          const data: TechnicalDocsStorageData = { documents: next, lastUpdated: new Date().toISOString() };
+          window.localStorage.setItem(storageKey, JSON.stringify(data));
+        }
+      } catch {
+        // shortcut: cuota de localStorage excedida se ignora (Supabase es la fuente de verdad); se reemplaza con el borrador de recuperación de la etapa 3.
+      }
+    },
+    [storageKey]
+  );
+
   const loadDocs = useCallback(() => {
+    let local: TechnicalDocument[] = [];
     try {
       const stored = typeof window !== "undefined" ? window.localStorage.getItem(storageKey) : null;
       if (stored) {
         const parsed: TechnicalDocsStorageData = JSON.parse(stored);
-        setDocuments(parsed.documents || []);
-      } else {
-        setDocuments([]);
+        local = parsed.documents || [];
       }
     } catch {
-      setDocuments([]);
+      local = [];
     }
+    documentsRef.current = local;
+    setDocuments(local);
 
     if (isSupabaseConfigured()) {
+      const versionAtStart = mutationRef.current;
       void fetchTechnicalDocuments(orgId).then((cloudDocs) => {
-        if (cloudDocs.length > 0) {
-          setDocuments(cloudDocs);
-          try {
-            if (typeof window !== "undefined") {
-              window.localStorage.setItem(
-                storageKey,
-                JSON.stringify({ documents: cloudDocs, lastUpdated: new Date().toISOString() })
-              );
-            }
-          } catch {
-            /* noop */
-          }
-        }
+        if (cloudDocs.length === 0 || mutationRef.current !== versionAtStart) return;
+        commit(cloudDocs);
       });
     }
 
     setIsLoaded(true);
-  }, [storageKey, orgId]);
+  }, [storageKey, orgId, commit]);
 
   useEffect(() => {
     loadDocs();
   }, [loadDocs]);
 
+  // Solo señales externas (cierre de sesión, reinicio de cuenta de prueba). El hook ya no se emite a sí mismo.
   useEffect(() => {
     const handler = () => loadDocs();
     window.addEventListener(TECH_DOCS_CHANGE_EVENT, handler);
     return () => window.removeEventListener(TECH_DOCS_CHANGE_EVENT, handler);
   }, [loadDocs]);
 
-  const persistDocs = useCallback(
-    (updated: TechnicalDocument[]) => {
-      const data: TechnicalDocsStorageData = { documents: updated, lastUpdated: new Date().toISOString() };
-      try {
-        if (typeof window !== "undefined") {
-          window.localStorage.setItem(storageKey, JSON.stringify(data));
-          window.dispatchEvent(new CustomEvent(TECH_DOCS_CHANGE_EVENT, { detail: updated }));
-        }
-      } catch { /* noop */ }
-      setDocuments(updated);
-      if (isSupabaseConfigured()) {
-        void getSupabaseAuthUserId().then((authId) => {
-          void Promise.all(
-            updated.map((doc) => upsertTechnicalDocument(orgId, doc, authId))
-          );
-        });
+  const syncDocument = useCallback(
+    async (doc: TechnicalDocument, isNew: boolean) => {
+      if (!isSupabaseConfigured()) return;
+      // created_by solo se envía al crear; en actualizaciones queda intacto en la base.
+      const authId = isNew ? await getSupabaseAuthUserId() : undefined;
+      const ok = await upsertTechnicalDocument(orgId, doc, authId);
+      if (!ok) {
+        setSaveError(
+          "No se pudo guardar el documento en el servidor. Tus cambios siguen en este navegador; revisa tu conexión y tus permisos e inténtalo de nuevo."
+        );
       }
     },
-    [storageKey, orgId]
+    [orgId]
   );
 
   const createDocument = useCallback(
     (documentType: DocumentType, name: string, createdBy?: string, content: TechnicalDocumentContent = {}) => {
+      const now = new Date().toISOString();
       const newDoc: TechnicalDocument = {
         id: `doc-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         organizationId: orgId,
@@ -192,34 +200,43 @@ export function useTechnicalDocs() {
         status: "Borrador",
         content,
         createdBy,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        createdAt: now,
+        updatedAt: now,
       };
-      persistDocs([...documents, newDoc]);
+      mutationRef.current += 1;
+      commit([...documentsRef.current, newDoc]);
+      void syncDocument(newDoc, true);
       return newDoc;
     },
-    [documents, persistDocs, orgId]
+    [commit, syncDocument, orgId]
   );
 
   const updateDocument = useCallback(
     (docId: string, updates: Partial<TechnicalDocument>) => {
-      const updated = documents.map((d) =>
-        d.id === docId ? { ...d, ...updates, updatedAt: new Date().toISOString() } : d
-      );
-      persistDocs(updated);
+      const current = documentsRef.current.find((d) => d.id === docId);
+      if (!current) return;
+      const updatedDoc: TechnicalDocument = { ...current, ...updates, updatedAt: new Date().toISOString() };
+      mutationRef.current += 1;
+      commit(documentsRef.current.map((d) => (d.id === docId ? updatedDoc : d)));
+      void syncDocument(updatedDoc, false);
     },
-    [documents, persistDocs]
+    [commit, syncDocument]
   );
 
   const deleteDocument = useCallback(
     (docId: string) => {
-      persistDocs(documents.filter((d) => d.id !== docId));
+      mutationRef.current += 1;
+      commit(documentsRef.current.filter((d) => d.id !== docId));
       if (isSupabaseConfigured()) {
-        void deleteTechnicalDocument(orgId, docId);
+        void deleteTechnicalDocument(orgId, docId).then((ok) => {
+          if (!ok) setSaveError("No se pudo eliminar el documento en el servidor. Verifica tus permisos.");
+        });
       }
     },
-    [documents, persistDocs, orgId]
+    [commit, orgId]
   );
+
+  const clearSaveError = useCallback(() => setSaveError(null), []);
 
   const getTypeDefinition = useCallback((type: DocumentType) => {
     return DOCUMENT_TYPE_DEFINITIONS.find((d) => d.type === type);
@@ -232,6 +249,8 @@ export function useTechnicalDocs() {
   return {
     documents,
     isLoaded,
+    saveError,
+    clearSaveError,
     createDocument,
     updateDocument,
     deleteDocument,

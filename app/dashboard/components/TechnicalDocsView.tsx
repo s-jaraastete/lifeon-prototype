@@ -96,6 +96,8 @@ export default function TechnicalDocsView() {
     totalDocsCount,
     draftCount,
     vigentCount,
+    saveError,
+    clearSaveError,
   } = useTechnicalDocs();
   const { currentUser } = useLifeOnPreferences();
   const { workCenters, areas, positions, users: orgUsers } = useOrgStructure();
@@ -116,7 +118,8 @@ export default function TechnicalDocsView() {
   const [editorBody, setEditorBody] = useState<StructuredDocument | null>(null);
   const [activeTemplate, setActiveTemplate] = useState<TechnicalTemplateFile | null>(null);
   const [issueWarning, setIssueWarning] = useState<string[] | null>(null);
-  const [editorMode, setEditorMode] = useState<EditorMode>("create");
+  const [, setEditorMode] = useState<EditorMode>("create");
+  const [discardConfirmOpen, setDiscardConfirmOpen] = useState(false);
   const [editingDoc, setEditingDoc] = useState<TechnicalDocument | null>(null);
   const [editorContent, setEditorContent] = useState<Record<string, string>>({});
   const [editorStatus, setEditorStatus] = useState<DocumentStatus>("Borrador");
@@ -270,10 +273,16 @@ export default function TechnicalDocsView() {
     setActiveTemplate(null);
   };
 
-  const handleCloseEditor = () => {
-    if (editorMode === "create" && editingDoc) {
-      deleteDocument(editingDoc.id);
-    }
+  const hasUnsavedChanges = (): boolean => {
+    if (!editingDoc) return false;
+    if (editorStatus !== editingDoc.status) return true;
+    if (editorBody) return editorBody !== editingDoc.content;
+    return JSON.stringify(editorContent) !== JSON.stringify(asLegacyContent(editingDoc.content));
+  };
+
+  // Cerrar nunca elimina el documento: ya está guardado como borrador desde su creación.
+  const closeEditorNow = () => {
+    setDiscardConfirmOpen(false);
     setIsEditorOpen(false);
     setEditingDoc(null);
     setEditorBody(null);
@@ -281,6 +290,14 @@ export default function TechnicalDocsView() {
     setAiPreviewOpen(false);
     setAiPreviewContent({});
     setAiError(null);
+  };
+
+  const handleCloseEditor = () => {
+    if (hasUnsavedChanges()) {
+      setDiscardConfirmOpen(true);
+      return;
+    }
+    closeEditorNow();
   };
 
   const handleGenerateWithAi = async () => {
@@ -346,6 +363,15 @@ export default function TechnicalDocsView() {
           </div>
         </div>
       </section>
+
+      {saveError && (
+        <div role="alert" className="flex items-start justify-between gap-3 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs text-red-800">
+          <span>{saveError}</span>
+          <button type="button" onClick={clearSaveError} className="font-bold cursor-pointer" aria-label="Cerrar aviso">
+            <LuX className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* KPIs */}
       <section className="grid grid-cols-3 gap-3">
@@ -943,6 +969,33 @@ export default function TechnicalDocsView() {
                   Aplicar al editor
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {discardConfirmOpen && (
+        <div className="fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-lg border border-gray-100">
+            <h3 className="text-base font-bold text-gray-900">Cambios sin guardar</h3>
+            <p className="text-xs text-gray-600 mt-2">
+              Tienes cambios sin guardar en este registro. Si sales ahora, se perderán.
+            </p>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setDiscardConfirmOpen(false)}
+                className="px-4 py-2 text-xs font-bold text-white bg-teal-600 rounded-xl cursor-pointer"
+              >
+                Seguir editando
+              </button>
+              <button
+                type="button"
+                onClick={closeEditorNow}
+                className="px-4 py-2 text-xs font-semibold text-red-600 cursor-pointer"
+              >
+                Salir sin guardar
+              </button>
             </div>
           </div>
         </div>

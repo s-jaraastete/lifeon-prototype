@@ -75,7 +75,8 @@ export async function upsertTechnicalDocument(
     name: doc.name,
     status: doc.status,
     content: doc.content,
-    created_by: createdBy ?? doc.createdBy ?? null,
+    // Solo al crear: omitir la columna evita que un guardado posterior cambie al autor.
+    ...(createdBy ? { created_by: createdBy } : {}),
     updated_at: new Date().toISOString(),
   });
   if (error) {

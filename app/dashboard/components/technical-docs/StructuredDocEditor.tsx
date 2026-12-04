@@ -161,8 +161,12 @@ export default function StructuredDocEditor({
       URL.revokeObjectURL(url);
       return;
     }
-    const popup = window.open("", "_blank", "noopener,noreferrer");
-    if (!popup) return;
+    // Sin "noopener": con esa opción window.open devuelve null y la impresión nunca arrancaba.
+    const popup = window.open("", "_blank");
+    if (!popup) {
+      window.alert("El navegador bloqueó la ventana de impresión. Permite las ventanas emergentes para este sitio.");
+      return;
+    }
     popup.document.write(html);
     popup.document.close();
     popup.focus();
