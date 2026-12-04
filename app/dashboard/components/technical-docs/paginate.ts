@@ -29,14 +29,15 @@ function childIndex(parent: Element, el: Element): number {
   return Array.from(parent.children).findIndex((child) => child === el || child.contains(el));
 }
 
-/** Filas iniciales de la tabla formadas solo por celdas de encabezado. */
+/** Filas iniciales de la tabla formadas solo por celdas de encabezado, a repetir antes de `next`. */
 function headerRows(tbody: Element, next: Element): Element[] {
   const head: Element[] = [];
   for (const row of Array.from(tbody.children)) {
     if (row.children.length && Array.from(row.children).every((cell) => cell.tagName === "TH")) head.push(row);
     else break;
   }
-  return head.some((row) => row === next || row.contains(next)) ? [] : head;
+  // Solo se repiten si la tabla sigue desde la hoja anterior: no si lo que pasa a la hoja nueva es el propio encabezado o algo previo a la tabla.
+  return childIndex(tbody, next) < head.length ? [] : head;
 }
 
 /**

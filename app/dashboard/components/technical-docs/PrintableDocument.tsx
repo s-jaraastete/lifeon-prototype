@@ -65,12 +65,14 @@ interface HeaderProps {
   name: string;
   meta: StructuredDocumentV2["meta"];
   status?: DocumentStatus;
+  /** Fecha en que el documento quedó vigente (firma del aprobador). */
+  date: string;
 }
 
 /** Encabezado de todas las hojas: logo, documento y datos de control. */
-function RunningHeader({ logoUrl, company, typeLabel, name, meta, status }: HeaderProps) {
+function RunningHeader({ logoUrl, company, typeLabel, name, meta, status, date }: HeaderProps) {
   const rows = [
-    ["Fecha", meta.date],
+    ["Fecha", date],
     ["Código", meta.code],
     ["Versión", meta.version],
     ["Estado", status],
@@ -178,7 +180,10 @@ export default function PrintableDocument({ doc, name, typeLabel, onReady, statu
   const workCenter = resolve("centroTrabajo");
   const shortType = doc.templateId ? TYPE_STYLES[doc.templateId].short : null;
   const logo = doc.meta.logoUrl || logoUrl || null;
-  const header: HeaderProps = { logoUrl: logo, company, typeLabel, name, meta: doc.meta, status };
+  // La fecha del documento es la del día en que quedó vigente, es decir, la firma del aprobador.
+  const approval = signatures.find((s) => s.role === "aprobado");
+  const date = approval ? new Date(approval.signedAt).toLocaleDateString("es-CL") : status === "Vigente" ? "—" : "Pendiente";
+  const header: HeaderProps = { logoUrl: logo, company, typeLabel, name, meta: doc.meta, status, date };
   const footerLeft = [company, name].filter(Boolean).join(" · ");
 
   useEffect(() => {
@@ -241,7 +246,7 @@ export default function PrintableDocument({ doc, name, typeLabel, onReady, statu
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [doc, name, typeLabel, status, logo, company]);
+  }, [doc, name, typeLabel, status, logo, company, date]);
 
   const renderNode = (node: DocNode): React.ReactNode => {
     if (node.excluded || node === templateCover) return null;
@@ -272,7 +277,7 @@ export default function PrintableDocument({ doc, name, typeLabel, onReady, statu
 
   return (
     <div className="overflow-x-auto print:overflow-visible">
-      <div className="flex w-max flex-col items-center gap-6 px-2 pb-6 print:block print:gap-0 print:p-0">
+      <div className="mx-auto flex w-max flex-col items-center gap-6 px-2 pb-6 print:block print:gap-0 print:p-0">
         <div data-sheet="" data-first="" className={SHEET_CLASSES}>
           <div className="absolute inset-x-[16mm] top-[10mm]">
             <RunningHeader {...header} />

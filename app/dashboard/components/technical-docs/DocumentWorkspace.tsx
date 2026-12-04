@@ -37,7 +37,7 @@ import FieldPopover, { type FieldEditTarget } from "./FieldPopover";
 import type { NodeActions } from "./NodeBlock";
 import NodeEditor from "./NodeEditor";
 import OutlinePanel from "./OutlinePanel";
-import PrintableDocument from "./PrintableDocument";
+import DocumentPreview from "./DocumentPreview";
 import ObserveDocumentModal from "./ObserveDocumentModal";
 import { printTechnicalDocument } from "./printDocument";
 import SignDocumentModal from "./SignDocumentModal";
@@ -617,7 +617,7 @@ export default function DocumentWorkspace({
 
         <main ref={scrollRef} className="min-w-0 flex-1 overflow-y-auto px-3 py-6 sm:px-6">
           {previewing ? (
-            <PrintableDocument doc={doc} name={ws.name} typeLabel={typeLabel} {...printExtras} />
+            <DocumentPreview scrollRef={scrollRef} doc={doc} name={ws.name} typeLabel={typeLabel} {...printExtras} />
           ) : (
             <DocumentCanvas
               doc={doc}
