@@ -12,6 +12,7 @@ import type {
 import { instantiateTemplate, parseTemplateFile } from "./documentModel.ts";
 import { instantiateV2, originalBody, parseTemplateV2 } from "./instantiate.ts";
 import { fromFlat, fromStructuredV1, toV2 } from "./legacy.ts";
+import { appendRich, richFromAiText } from "./aiText.ts";
 import { applyArticleRenumber, articleBeforeInsertion, computeLabels, headingText, planArticleRenumber, proposeArticleLabel } from "./numbering.ts";
 import { listPending, summarize } from "./progress.ts";
 import { normalizeShade, paragraphTexts, replaceNodeWithText } from "./richText.ts";
@@ -429,6 +430,17 @@ test("los colores de celda del .docx se convierten a CSS válido", () => {
   allNodes(doc).forEach((node) => node.body.content.forEach(visit));
   assert.ok(shades.length > 0);
   assert.ok(shades.every((s) => s.startsWith("#")), shades.join(","));
+});
+
+test("texto de la IA → párrafos, listas y campos", () => {
+  const doc = richFromAiText("Introducción a [COMPLETAR].\n\n1. Primero\n2. Segundo\n\n- Uno\n- Dos\nCierre");
+  assert.deepEqual(doc.content.map((n) => n.type), ["paragraph", "orderedList", "bulletList", "paragraph"]);
+  assert.equal(doc.content[1].content?.length, 2);
+  assert.ok(doc.content[0].content?.some((n) => n.type === "field"));
+  assert.deepEqual(paragraphTexts(doc), ["Introducción a [COMPLETAR].", "Primero", "Segundo", "Uno", "Dos", "Cierre"]);
+  assert.deepEqual(paragraphTexts(richFromAiText("")), [""]);
+  const merged = appendRich(richFromAiText("Texto actual"), richFromAiText("Nuevo"));
+  assert.deepEqual(paragraphTexts(merged), ["Texto actual", "Nuevo"]);
 });
 
 let failed = 0;

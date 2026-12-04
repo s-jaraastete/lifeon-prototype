@@ -21,7 +21,7 @@ const ARTICLE_START = /^\s*art[íi]culo\s+(?:n[º°o]\s*)?(\d+)\s*(bis|ter|quát
 const NUMBER_PREFIX = /^\s*\d+(?:\.\d+)*\.?\s+/;
 
 /** Texto con marcadores `[...]` → nodos en línea con campos. */
-function inlineWithFields(text: string): RichNode[] {
+export function inlineWithFields(text: string): RichNode[] {
   const out: RichNode[] = [];
   let last = 0;
   for (const match of text.matchAll(PLACEHOLDER)) {

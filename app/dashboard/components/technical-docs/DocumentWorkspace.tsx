@@ -7,12 +7,14 @@ import { LuArrowLeft, LuCheck, LuCloudOff, LuLoader, LuPanelLeft, LuPanelRight, 
 import Modal, { ModalActionButtons, ModalBody, ModalTitle } from "@/components/reusable/Modal";
 import { useDocumentWorkspace } from "@/hooks/useDocumentWorkspace";
 import type { GuardedSaveOutcome } from "@/lib/repositories/technicalDocumentsRepository";
+import { postGenerateTechnicalDocument } from "@/lib/ai/aprVirtualClient";
+import { appendRich, richFromAiText } from "@/lib/technicalDocs/aiText";
 import { guidanceFor } from "@/lib/technicalDocs/guidance";
 import { originalBody, templateNodeFor } from "@/lib/technicalDocs/instantiate";
 import { articleBeforeInsertion, computeLabels, parseArticleNumber, proposeArticleLabel } from "@/lib/technicalDocs/numbering";
 import { listPending, pendingByNode as countPendingByNode, summarize } from "@/lib/technicalDocs/progress";
-import { replaceNodeWithText } from "@/lib/technicalDocs/richText";
-import type { Zone } from "@/lib/technicalDocs/schema";
+import { isRichEmpty, replaceNodeWithText } from "@/lib/technicalDocs/richText";
+import { KIND_LABELS, type Zone } from "@/lib/technicalDocs/schema";
 import { addNode, allNodes, findNode, moveBy, removeNode, setBody, setExcluded, updateNode } from "@/lib/technicalDocs/tree";
 import { autofillVariables, setVariable, variablesUsed, type OrgAutofill } from "@/lib/technicalDocs/variables";
 import type {
@@ -24,6 +26,7 @@ import type {
   TemplateV2File,
 } from "@/types/technicalDocs";
 import ActionButton from "./ActionButton";
+import AiNodeModal, { type AiNodeState } from "./AiNodeModal";
 import AssistPanel from "./AssistPanel";
 import DocumentCanvas from "./DocumentCanvas";
 import EditorToolbar from "./EditorToolbar";
@@ -93,6 +96,7 @@ export default function DocumentWorkspace({
   const [rightOpen, setRightOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const [previewing, setPreviewing] = useState(false);
+  const [ai, setAi] = useState<AiNodeState | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // --- derivados del documento
@@ -301,6 +305,48 @@ export default function DocumentWorkspace({
     [change, goTo]
   );
 
+  const askAi = useCallback(async () => {
+    const node = activeId ? nodesById.get(activeId) : undefined;
+    if (!node) {
+      setMessage("Selecciona primero la parte del documento que quieres redactar.");
+      return;
+    }
+    if (node.kind === "cover" || node.kind === "record" || node.kind === "changelog" || node.kind === "approval") {
+      setMessage("APR Virtual redacta textos; esta parte es un formulario de la plantilla.");
+      return;
+    }
+    const heading = [labels.get(node.id) ?? node.label, node.title].filter(Boolean).join(" ") || KIND_LABELS[node.kind];
+    const base = { nodeId: node.id, heading, hasExistingText: !isRichEmpty(node.body) };
+    setAi({ ...base, status: "loading" });
+    try {
+      const result = await postGenerateTechnicalDocument({
+        documentType: typeLabel,
+        documentName: ws.name,
+        sections: [{ key: node.id, label: heading, placeholder: guidance?.summary }],
+      });
+      setAi({ ...base, status: "ready", text: result.sections[node.id] ?? "", disclaimer: result.disclaimer });
+    } catch (error) {
+      setAi({ ...base, status: "error", error: error instanceof Error ? error.message : "No se pudo generar la propuesta." });
+    }
+  }, [activeId, guidance, labels, nodesById, typeLabel, ws.name]);
+
+  const applyAi = useCallback(
+    (mode: "replace" | "append") => {
+      if (!ai?.text) return;
+      const extra = richFromAiText(ai.text);
+      change(
+        (current) => {
+          const node = findNode(current, ai.nodeId)?.node;
+          if (!node) return current;
+          return setBody(current, ai.nodeId, mode === "append" ? appendRich(node.body, extra) : extra);
+        },
+        { structural: true }
+      );
+      setAi(null);
+    },
+    [ai, change]
+  );
+
   const handleClose = useCallback(async () => {
     const saved = await ws.flush();
     if (saved || !ws.isDirty()) onClose();
@@ -480,9 +526,12 @@ export default function DocumentWorkspace({
             onAutofill={() => change((current) => autofillVariables(current, autofill))}
             canAutofill={canAutofill}
             onSelect={goTo}
+            onAskAi={() => void askAi()}
           />
         </aside>}
       </div>
+
+      <AiNodeModal state={ai} onClose={() => setAi(null)} onRetry={() => void askAi()} onApply={applyAi} />
 
       {fieldEdit && (
         <FieldPopover
