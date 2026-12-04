@@ -141,7 +141,7 @@ function renderNode(
         </div>
       );
     case "pageBreak":
-      return print ? <div key={key} className="break-after-page" /> : (
+      return print ? <div key={key} data-force-break="" /> : (
         <div key={key} data-page-break="">
           Salto de página
         </div>

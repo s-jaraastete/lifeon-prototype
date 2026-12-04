@@ -491,9 +491,7 @@ export default function DocumentWorkspace({
 
         <main ref={scrollRef} className="min-w-0 flex-1 overflow-y-auto px-3 py-6 sm:px-6">
           {previewing ? (
-            <div className="mx-auto max-w-[820px] rounded-xl border border-gray-200 bg-white shadow-xs">
-              <PrintableDocument doc={doc} name={ws.name} typeLabel={typeLabel} />
-            </div>
+            <PrintableDocument doc={doc} name={ws.name} typeLabel={typeLabel} />
           ) : (
             <DocumentCanvas
               doc={doc}
