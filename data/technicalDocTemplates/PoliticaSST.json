@@ -1,0 +1,169 @@
+{
+  "documentType": "PoliticaSST",
+  "version": 1,
+  "sourceFile": "Politica SST - Plantilla DS44.docx",
+  "sections": [
+    {
+      "templateSectionId": "s0",
+      "title": "1. Propósito",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[NOMBRE DE LA EMPRESA] se dedica a [ACTIVIDAD ECONÓMICA] y cuenta con [N°] personas trabajadoras en [N°] centros de trabajo. Para nosotros, ninguna meta de producción o de costos justifica poner en riesgo la vida o la salud de quienes trabajan aquí. Por eso la prevención de riesgos es responsabilidad de toda la línea de mando, no solo del área de prevención."
+        },
+        {
+          "type": "p",
+          "text": "Esta política se basa en el artículo 184 del Código del Trabajo, la Ley N°16.744, el D.S. N°44 de 2024 del Ministerio del Trabajo y Previsión Social y la Ley N°21.643, y recoge los lineamientos de la Política Nacional de Seguridad y Salud en el Trabajo 2024-2028."
+        }
+      ],
+      "normativeNote": "La política declara el compromiso de la empresa con la vida y la salud de las personas trabajadoras (DS 44)."
+    },
+    {
+      "templateSectionId": "s1",
+      "title": "2. Alcance",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aplica a todas las personas que trabajan en [NOMBRE DE LA EMPRESA], sin importar su cargo, su tipo de contrato o si trabajan en forma presencial, a distancia o en teletrabajo, y a todas nuestras instalaciones, faenas y sucursales. Las empresas contratistas, subcontratistas y de servicios transitorios, los proveedores y las visitas también deben respetarla mientras estén en nuestros lugares de trabajo."
+        }
+      ],
+      "normativeNote": "La política debe indicar a quiénes aplica."
+    },
+    {
+      "templateSectionId": "s2",
+      "title": "3. Compromisos",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "La Gerencia, en representación de [NOMBRE DE LA EMPRESA], se compromete a:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Proteger la vida y la salud de todas las personas trabajadoras. Primero buscaremos eliminar los riesgos. Si no es posible, los controlaremos en su origen con medidas de ingeniería; si aún queda riesgo, aplicaremos medidas organizacionales y, como último recurso, entregaremos sin costo elementos de protección personal certificados.",
+            "Cumplir la normativa vigente en seguridad y salud en el trabajo y las medidas que nos indiquen la Dirección del Trabajo, la SEREMI de Salud, nuestro organismo administrador [ACHS / IST / Mutual de Seguridad CChC / ISL], el Comité Paritario y el Departamento de Prevención de Riesgos.",
+            "Mantener al día la matriz de identificación de peligros y evaluación de riesgos de cada puesto de trabajo, con enfoque de género y considerando los riesgos ergonómicos y psicosociales. La revisaremos todos los años, y también cuando cambien los procesos, ocurra un accidente o se diagnostique una enfermedad profesional. Sobre esa base elaboraremos el programa de trabajo preventivo.",
+            "Consultar a las personas trabajadoras y hacerlas parte de la prevención, por medio del [Comité Paritario de Higiene y Seguridad / Delegado de Seguridad y Salud en el Trabajo], de los sindicatos y de canales directos donde cualquiera pueda proponer mejoras o reclamar por sus condiciones de trabajo.",
+            "No tolerar el acoso laboral, el acoso sexual ni la violencia en el trabajo, venga de compañeros, jefaturas, clientes o proveedores. Las denuncias se investigarán según nuestro protocolo y la Ley N°21.643, con reserva y sin represalias para quien denuncie.",
+            "Reconocer que los riesgos no afectan a todas las personas por igual. Adaptaremos las medidas según el género y protegeremos de manera especial a personas con discapacidad, trabajadoras embarazadas o en período de lactancia, adolescentes con edad para trabajar y personas mayores.",
+            "Informar a cada persona, antes de que empiece a trabajar, sobre los riesgos de su puesto, cómo controlarlos y la forma correcta de hacer su trabajo, y capacitarla periódicamente.",
+            "Tener un plan de emergencias, catástrofes y desastres, y ensayarlo al menos una vez al año. Ante un riesgo grave e inminente, toda persona puede detener su trabajo y retirarse del lugar sin sufrir perjuicio alguno.",
+            "Cuidar también la salud mental y el bienestar: gestionar los riesgos psicosociales, cumplir los programas de vigilancia de la salud que correspondan, prevenir el consumo de alcohol y drogas, y promover hábitos saludables y la conducción segura, también en los trayectos entre la casa y el trabajo.",
+            "Coordinarnos con las empresas contratistas y subcontratistas que comparten nuestros lugares de trabajo, para que todos conozcan los riesgos, las medidas preventivas y los planes de emergencia.",
+            "Investigar cada accidente, incidente peligroso y enfermedad profesional para evitar que se repita, y llevar registros e indicadores separados por sexo.",
+            "Evaluar cada año los resultados del programa preventivo, fijar nuevas metas y destinar los recursos necesarios para cumplirlas."
+          ]
+        }
+      ],
+      "normativeNote": "Los compromisos son la declaración sustantiva que la alta dirección debe aprobar y difundir."
+    },
+    {
+      "templateSectionId": "s3",
+      "title": "4. Responsabilidades",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Gerencia General",
+              "Aprueba esta política y el programa de trabajo preventivo, y asigna los recursos para cumplirlos."
+            ],
+            [
+              "Jefaturas y supervisores",
+              "Aplican la prevención en el trabajo diario de su equipo y detienen cualquier tarea que no se pueda hacer de forma segura."
+            ],
+            [
+              "Personas trabajadoras",
+              "Cumplen las normas e instrucciones de seguridad, usan sus elementos de protección, avisan de peligros, incidentes o síntomas y participan en las actividades preventivas."
+            ],
+            [
+              "[Comité Paritario / Delegado(a) de SST]",
+              "Vigila que se cumplan las medidas preventivas, investiga los accidentes y participa en la matriz, el programa y el mapa de riesgos."
+            ],
+            [
+              "[Depto. de Prevención de Riesgos / Encargado(a) de prevención]",
+              "Asesora a la empresa, propone el programa preventivo y controla su avance."
+            ],
+            [
+              "Contratistas y subcontratistas",
+              "Cumplen esta política y la normativa aplicable, y coordinan con nosotros la prevención en los lugares de trabajo compartidos."
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La política debe distinguir las responsabilidades de la gerencia, las jefaturas y las personas trabajadoras."
+    },
+    {
+      "templateSectionId": "s4",
+      "title": "5. Difusión y revisión",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Esta política se entrega en la inducción, se publica en lugares visibles y en [intranet / correo electrónico] y está disponible para quien la solicite. La revisaremos al menos una vez al año junto al [Comité Paritario / Delegado de SST], y antes si cambian los procesos, la organización o la normativa, o si ocurre un accidente grave o fatal."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s5",
+      "title": "6. Aprobación",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "",
+              "Elaborado por",
+              "Revisado por",
+              "Aprobado por"
+            ],
+            [
+              "Nombre",
+              "[Nombre]",
+              "[Nombre]",
+              "[Nombre]"
+            ],
+            [
+              "Cargo",
+              "[Experto(a) en Prevención de Riesgos]",
+              "[Presidente(a) CPHS / Delegado(a) de SST]",
+              "[Gerente General / Representante legal]"
+            ],
+            [
+              "Firma",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fecha",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La política queda vigente cuando la aprueba quien representa a la empresa."
+    }
+  ]
+}

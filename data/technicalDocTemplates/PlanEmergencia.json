@@ -1,0 +1,1579 @@
+{
+  "documentType": "PlanEmergencia",
+  "version": 1,
+  "sourceFile": "Plan de Emergencias - Plantilla.docx",
+  "sections": [
+    {
+      "templateSectionId": "s0",
+      "title": "1. Objetivo",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "instruction",
+          "text": "[Instrucción: elabore un plan por cada centro de trabajo. Complete el texto en gris, elimine las amenazas y procedimientos que no apliquen y adjunte el plano de evacuación. Borre esta nota antes de publicar.]"
+        },
+        {
+          "type": "p",
+          "text": "Definir cómo [NOMBRE DE LA EMPRESA] previene, enfrenta y se recupera de las emergencias, catástrofes y desastres que pueden afectar a [NOMBRE DEL CENTRO DE TRABAJO], para proteger la vida y la salud de las personas trabajadoras, contratistas y visitas, y reducir los daños a las instalaciones y al medio ambiente."
+        },
+        {
+          "type": "p",
+          "text": "Este documento corresponde al plan de gestión, reducción y respuesta de riesgos en caso de emergencias, catástrofes o desastres que exige el artículo 19 del D.S. N°44 de 2024 del Ministerio del Trabajo y Previsión Social."
+        }
+      ],
+      "normativeNote": "El artículo 19 del DS 44 exige un plan de emergencias, catástrofes y desastres por centro de trabajo."
+    },
+    {
+      "templateSectionId": "s1",
+      "title": "2. Alcance",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aplica a todas las personas que se encuentren en [NOMBRE DEL CENTRO DE TRABAJO], ubicado en [DIRECCIÓN], en todos los turnos: personal propio, contratistas, subcontratistas, personal de servicios transitorios, proveedores y visitas."
+        }
+      ],
+      "normativeNote": "El plan debe identificar el centro de trabajo y a las personas que cubre."
+    },
+    {
+      "templateSectionId": "s2",
+      "title": "3. Marco normativo",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Norma o documento",
+              "Materia"
+            ],
+            [
+              "Código del Trabajo, arts. 184 y 184 bis",
+              "Deber de protección y actuación ante riesgo grave e inminente o ante emergencias, catástrofes o desastres."
+            ],
+            [
+              "Ley N°16.744, art. 76",
+              "Notificación de accidentes del trabajo graves y fatales."
+            ],
+            [
+              "D.S. N°44/2024 MINTRAB, arts. 18, 19 y 20",
+              "Riesgo grave e inminente, plan de emergencias con simulacro anual y coordinación entre empresas que comparten un lugar de trabajo."
+            ],
+            [
+              "Ley N°21.364",
+              "Sistema Nacional de Prevención y Respuesta ante Desastres (SINAPRED)."
+            ],
+            [
+              "Guía para la implementación del Plan para la Reducción del Riesgo de Desastres en Centros de Trabajo (SENAPRED)",
+              "Metodología de diagnóstico, planificación y respuesta. Las micro, pequeñas y medianas empresas pueden usar la guía MIPYME de la Subsecretaría de Previsión Social."
+            ],
+            [
+              "D.S. N°594/1999 MINSAL",
+              "Condiciones sanitarias y ambientales básicas, extintores (arts. 44 a 52) y altas temperaturas (art. 98 bis)."
+            ],
+            [
+              "D.S. N°44/2015 MINECON",
+              "Requisitos de seguridad y rotulación de extintores portátiles."
+            ],
+            [
+              "[D.S. N°43/2015 MINSAL]",
+              "[Almacenamiento de sustancias peligrosas, si aplica.]"
+            ],
+            [
+              "[Ley N°21.156]",
+              "[Desfibriladores externos automáticos en los establecimientos que la ley indica, si aplica.]"
+            ],
+            [
+              "[Otra norma sectorial]",
+              "[Ej.: reglamento SEC, normativa de faenas mineras o portuarias.]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s3",
+      "title": "4. Definiciones",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Término",
+              "Significado"
+            ],
+            [
+              "Amenaza",
+              "Evento de origen natural o humano que puede causar daño a las personas, las instalaciones o el entorno (sismo, incendio, inundación, etc.)."
+            ],
+            [
+              "Vulnerabilidad",
+              "Condición que hace más probable o más grave el daño frente a una amenaza (por ejemplo, salidas obstruidas o personal sin capacitación)."
+            ],
+            [
+              "Emergencia",
+              "Situación que altera el funcionamiento normal y requiere actuar de inmediato para proteger a las personas."
+            ],
+            [
+              "Riesgo grave e inminente",
+              "Situación que, por circunstancias objetivas, puede causar en lo inmediato un daño serio a la vida o la salud."
+            ],
+            [
+              "Evacuación",
+              "Salida ordenada de las personas desde un lugar de peligro hacia una zona de seguridad."
+            ],
+            [
+              "Zona de seguridad / punto de encuentro",
+              "Lugar definido y señalizado donde se reúnen las personas evacuadas para su conteo."
+            ],
+            [
+              "Vía de evacuación",
+              "Recorrido continuo, señalizado y sin obstáculos hacia una salida o zona de seguridad."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s4",
+      "title": "5. Antecedentes del centro de trabajo",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Razón social / RUT",
+              "[RAZÓN SOCIAL] / [XX.XXX.XXX-X]"
+            ],
+            [
+              "Centro de trabajo y dirección",
+              "[Nombre] / [Dirección, comuna, región]"
+            ],
+            [
+              "Actividad",
+              "[Giro o actividad principal]"
+            ],
+            [
+              "Tipo de construcción y pisos",
+              "[Ej.: hormigón armado, 3 pisos y 1 subterráneo]"
+            ],
+            [
+              "Superficie",
+              "[m²]"
+            ],
+            [
+              "Turnos y horarios",
+              "[Ej.: lunes a viernes 08:00 a 18:00; turno noche 22:00 a 06:00]"
+            ],
+            [
+              "N° de personas por turno",
+              "[Propias: N° / contratistas: N° / visitas promedio: N°]"
+            ],
+            [
+              "Personas que requieren apoyo para evacuar",
+              "[N° y ubicación habitual, sin datos de salud. Ej.: movilidad reducida, embarazo avanzado]"
+            ],
+            [
+              "Otras empresas en el mismo lugar",
+              "[Nombre de contratistas o empresas vecinas con las que se coordina este plan]"
+            ],
+            [
+              "Organismo administrador",
+              "[ACHS / IST / Mutual de Seguridad CChC / ISL]"
+            ],
+            [
+              "Zona costera / zona de interfaz forestal",
+              "[Sí / No]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s5",
+      "title": "6. Diagnóstico de amenazas y vulnerabilidades",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El diagnóstico se basa en la historia del lugar, la matriz IPER, las inspecciones y la información de SENAPRED y del municipio. Se actualiza cada vez que cambien las instalaciones o los procesos."
+        },
+        {
+          "type": "p",
+          "text": "[Probabilidad y consecuencia: Baja (1), Media (2), Alta (3). Nivel de riesgo = probabilidad × consecuencia. Elimine las filas que no apliquen.]"
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Amenaza",
+              "Aplica",
+              "Prob.",
+              "Cons.",
+              "Nivel",
+              "Medidas para reducir el riesgo"
+            ],
+            [
+              "Sismo",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Anclar estanterías y equipos; revisar estructura]"
+            ],
+            [
+              "Tsunami",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Ruta a zona segura definida por SENAPRED]"
+            ],
+            [
+              "Incendio",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Mantención de instalaciones eléctricas; control de inflamables]"
+            ],
+            [
+              "Incendio forestal",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Cortafuegos; limpieza de pastizales]"
+            ],
+            [
+              "Altas temperaturas",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Sombra, agua fresca, pausas y reprogramación de tareas]"
+            ],
+            [
+              "Lluvias, inundaciones, viento",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Limpieza de canaletas; fijar objetos sueltos]"
+            ],
+            [
+              "Fuga de gas o derrame de sustancias",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Detectores; kits antiderrames; HDS disponibles]"
+            ],
+            [
+              "Corte de energía",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Luces de emergencia; generador]"
+            ],
+            [
+              "Asalto o violencia externa",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Control de acceso; protocolo de violencia externa]"
+            ],
+            [
+              "Aviso de artefacto explosivo",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Protocolo de recepción de llamadas]"
+            ],
+            [
+              "Emergencia médica / accidente grave",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[Botiquín; DEA; brigada de primeros auxilios]"
+            ],
+            [
+              "[Erupción volcánica / aluvión / otra]",
+              "[Sí/No]",
+              "",
+              "",
+              "",
+              "[...]"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Vulnerabilidades detectadas: [Ej.: una sola salida en el segundo piso; extintores sin mantención; personal de turno noche sin capacitación; bodega de inflamables cerca del comedor]. Cada vulnerabilidad debe tener una acción en el programa de trabajo preventivo, con responsable y plazo."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s6",
+      "title": "7. Recursos para emergencias",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Recurso",
+              "Cantidad",
+              "Ubicación",
+              "Última revisión / mantención"
+            ],
+            [
+              "Extintores [PQS / CO₂ / agua / clase K]",
+              "[N°]",
+              "[Ver plano]",
+              "[dd-mm-aaaa]"
+            ],
+            [
+              "Red húmeda / red seca",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Sistema de alarma y detectores de humo",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Luces de emergencia",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Botiquín de primeros auxilios",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Desfibrilador externo automático (DEA)",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Camilla / silla de evacuación",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Kit antiderrames",
+              "[N°]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "Señalética de evacuación y zonas de seguridad",
+              "—",
+              "[Todo el recinto]",
+              "[...]"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Los extintores se mantienen visibles, señalizados, sin obstáculos y con su mantención preventiva al día, al menos una vez al año, por un servicio técnico autorizado. Además, se revisan visualmente cada [mes] (Anexo 4)."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s7",
+      "title": "8. Organización para emergencias",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El plan es dirigido por un Comité de Gestión del Riesgo de Desastres del centro de trabajo, en el que participa al menos un integrante del [Comité Paritario de Higiene y Seguridad / Delegado de SST]. Cada rol tiene un titular y un suplente por turno."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Rol",
+              "Titular",
+              "Suplente",
+              "Teléfono / anexo"
+            ],
+            [
+              "Líder de emergencia",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ],
+            [
+              "Coordinador(a) de [piso / área 1]",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ],
+            [
+              "Coordinador(a) de [piso / área 2]",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ],
+            [
+              "Brigada de primeros auxilios",
+              "[Nombres]",
+              "[Nombres]",
+              "[...]"
+            ],
+            [
+              "Brigada de uso de extintores",
+              "[Nombres]",
+              "[Nombres]",
+              "[...]"
+            ],
+            [
+              "Corte de suministros (energía, gas, agua)",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ],
+            [
+              "Apoyo a personas con movilidad reducida",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ],
+            [
+              "Comunicaciones y portería",
+              "[Nombre]",
+              "[Nombre]",
+              "[...]"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Rol",
+              "Antes",
+              "Durante",
+              "Después"
+            ],
+            [
+              "Líder de emergencia",
+              "Mantiene el plan al día, organiza capacitaciones y simulacros.",
+              "Evalúa la situación, da la orden de evacuar y se comunica con Bomberos, Carabineros o SAMU.",
+              "Autoriza el regreso, informa a la gerencia y organiza la evaluación del evento."
+            ],
+            [
+              "Coordinadores de área",
+              "Revisan que las vías de evacuación estén despejadas y conocen la nómina de su área.",
+              "Guían la evacuación, revisan que no quede nadie (baños, bodegas, salas) y llevan al grupo a la zona de seguridad.",
+              "Cuentan a las personas e informan al líder quién falta."
+            ],
+            [
+              "Brigadas",
+              "Se capacitan y revisan sus equipos (botiquín, extintores).",
+              "Atienden a lesionados o atacan un fuego incipiente sin exponerse.",
+              "Reponen materiales y reportan lo ocurrido."
+            ],
+            [
+              "Personas trabajadoras",
+              "Conocen las vías, la alarma y su zona de seguridad.",
+              "Siguen las instrucciones, no corren y no regresan por objetos.",
+              "Permanecen en la zona de seguridad hasta que el líder lo indique."
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "El plan debe definir quién dirige la respuesta y cuáles son los roles."
+    },
+    {
+      "templateSectionId": "s8",
+      "title": "9. Alarma y comunicaciones",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Señal de alarma: [Ej.: sirena continua de 30 segundos / timbre intermitente / aviso por altoparlante]. Señal de fin de la emergencia: [describir].",
+            "Quien detecte una emergencia avisa de inmediato al líder de emergencia o a portería al [anexo], indicando qué ocurre, dónde y si hay personas lesionadas.",
+            "Solo el líder de emergencia o su suplente da la orden de evacuar, salvo que el peligro sea evidente.",
+            "Portería [o recepción] lleva el registro diario de visitas y contratistas para el conteo."
+          ]
+        },
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Servicio",
+              "Teléfono"
+            ],
+            [
+              "Ambulancia (SAMU)",
+              "131"
+            ],
+            [
+              "Bomberos",
+              "132"
+            ],
+            [
+              "Carabineros",
+              "133"
+            ],
+            [
+              "Policía de Investigaciones",
+              "134"
+            ],
+            [
+              "Organismo administrador: [nombre]",
+              "[Teléfono de rescate]"
+            ],
+            [
+              "[Empresa de gas / electricidad / agua]",
+              "[Teléfono de emergencias]"
+            ],
+            [
+              "[Municipalidad / SENAPRED regional]",
+              "[Teléfono]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s9",
+      "title": "10. Procedimiento general de evacuación",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Al escuchar la alarma o la orden de evacuar, detenga su trabajo, apague o deje en condición segura los equipos y siga las instrucciones de su coordinador(a).",
+            "Salga caminando rápido, sin correr, por la vía de evacuación señalizada. Use las escaleras, nunca el ascensor.",
+            "No regrese a buscar objetos personales. Si hay humo, avance agachado(a) y cubra nariz y boca.",
+            "Las visitas y contratistas salen acompañados por la persona que los recibió o por el coordinador(a) del área.",
+            "Las personas que requieren apoyo salen con su acompañante asignado(a).",
+            "Diríjase a la zona de seguridad [nombre o ubicación] y espere el conteo.",
+            "Nadie vuelve a ingresar hasta que el líder de emergencia lo autorice. Las labores solo se reanudan cuando existan condiciones seguras (art. 18, D.S. N°44)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Si la autoridad ordena evacuar el lugar por una emergencia, catástrofe o desastre, las labores se suspenden de inmediato y se evacúa a todas las personas."
+        }
+      ],
+      "normativeNote": "La evacuación es parte de la respuesta exigida por el plan de emergencias."
+    },
+    {
+      "templateSectionId": "s10",
+      "title": "11. Procedimientos según el tipo de emergencia",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Mantenga solo los procedimientos de las amenazas que aplican según el diagnóstico de la sección 6.]"
+        }
+      ],
+      "normativeNote": "Debe mantenerse al menos el procedimiento de las emergencias que el diagnóstico haya identificado."
+    },
+    {
+      "templateSectionId": "s11",
+      "title": "11.1 Sismo",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Durante"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Mantenga la calma y aléjese de ventanas, estanterías y objetos que puedan caer.",
+            "Agáchese, cúbrase y afírmese junto a una estructura firme o bajo un mueble resistente.",
+            "No corra hacia las salidas mientras dure el movimiento. Si opera una máquina y es seguro, deténgala."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Después"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Evacúe a la zona de seguridad cuando lo indique el líder, o antes si hay daños evidentes.",
+            "Si sospecha una fuga de gas, no encienda fósforos ni accione interruptores.",
+            "Si el sismo fue tan fuerte que costó mantenerse en pie, o SENAPRED emite una alerta de tsunami, el centro de trabajo costero evacúa de inmediato hacia [zona segura definida por SENAPRED]."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s12",
+      "title": "11.2 Incendio",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Quien detecte el fuego"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Active la alarma y avise al líder de emergencia.",
+            "Si está capacitado(a), el fuego es pequeño y tiene una salida a su espalda, use el extintor adecuado. Si no lo controla en pocos segundos, retírese.",
+            "Cierre puertas al salir, sin llave, para retardar el avance del fuego y el humo."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Líder de emergencia"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Ordena la evacuación y llama a Bomberos (132).",
+            "Dispone el corte de energía y gas si es seguro hacerlo.",
+            "Recibe a Bomberos con la información del lugar, el plano y las personas que faltan."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s13",
+      "title": "11.3 Fuga de gas o derrame de sustancias peligrosas",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Aléjese del lugar y avise de inmediato. No accione interruptores ni use equipos que generen chispas.",
+            "Si es seguro, corte el suministro y ventile.",
+            "Para derrames, consulte la hoja de datos de seguridad y use el kit antiderrames solo con los EPP indicados.",
+            "Si la fuga o el derrame no se controla, evacúe y llame a Bomberos (132)."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s14",
+      "title": "11.4 Altas temperaturas",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prevención"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Una persona designada revisa a diario las alertas por calor de la Dirección Meteorológica de Chile y de SENAPRED, e informa a las jefaturas y al personal (art. 98 bis, D.S. N°594).",
+            "Las tareas expuestas al calor están identificadas y evaluadas en la matriz IPER, con medidas definidas: agua fresca disponible, sombra, pausas, ropa adecuada y tareas pesadas en las horas de menor temperatura.",
+            "Las personas que recién se incorporan a trabajos expuestos al calor se aclimatan de forma gradual."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ante síntomas"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Si alguien presenta mareo, dolor de cabeza, náuseas, confusión o deja de sudar, llévelo a la sombra, aflójele la ropa, enfríelo con agua y avise de inmediato.",
+            "Si está confuso(a) o pierde el conocimiento, llame al 131 o al organismo administrador. Puede ser un golpe de calor."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s15",
+      "title": "11.5 Incendio forestal (zonas de interfaz)",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Siga las alertas de SENAPRED y las órdenes de la autoridad.",
+            "Si se ordena evacuar, suspenda las labores y evacúe por la ruta definida: [ruta y destino].",
+            "Si hay humo en el ambiente, reduzca o suspenda el trabajo al aire libre."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s16",
+      "title": "11.6 Lluvias intensas, inundación o viento fuerte",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Revise las alertas meteorológicas y asegure techos, objetos sueltos y materiales al aire libre.",
+            "Corte la energía en las zonas inundadas y no transite por áreas con agua sobre cables o equipos eléctricos.",
+            "Suspenda los trabajos en altura y con grúas cuando el viento supere [xx km/h]."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s17",
+      "title": "11.7 Asalto o violencia externa",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "No oponga resistencia, siga las instrucciones y evite movimientos bruscos.",
+            "Cuando sea seguro, llame a Carabineros (133) y avise a la jefatura.",
+            "No toque nada en el lugar hasta que llegue la policía.",
+            "La empresa ofrecerá apoyo psicológico a las personas afectadas a través del organismo administrador y aplicará el protocolo de prevención de la violencia en el trabajo (Ley N°21.643)."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s18",
+      "title": "11.8 Aviso de artefacto explosivo",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Quien reciba el aviso anota la hora, lo que se dijo y las características de la voz, y avisa al líder de emergencia.",
+            "Ante un objeto sospechoso, no lo toque ni lo mueva. Aleje a las personas.",
+            "El líder ordena la evacuación y llama a Carabineros (133)."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s19",
+      "title": "11.9 Corte de energía",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Detenga los equipos de forma segura y espere instrucciones.",
+            "Verifique que nadie haya quedado atrapado en ascensores o espacios cerrados.",
+            "No conecte equipos de forma provisoria sin autorización de mantención."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s20",
+      "title": "11.10 Emergencia médica, accidente grave o fatal",
+      "level": 2,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Qué hacer"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Avise al líder y a la brigada de primeros auxilios. Llame al organismo administrador o al 131.",
+            "Si la persona no responde y no respira con normalidad, inicie reanimación y use el DEA si está disponible.",
+            "Si el accidente es grave o fatal, se suspende de inmediato la faena, se evacúa si es necesario y no se modifica el lugar.",
+            "La empresa notifica de inmediato a la Inspección del Trabajo y a la SEREMI de Salud, y denuncia el accidente al organismo administrador (art. 76, Ley N°16.744).",
+            "El Comité Paritario sesiona en forma extraordinaria (art. 39, D.S. N°44)."
+          ]
+        }
+      ],
+      "normativeNote": "Procedimiento de una amenaza específica. Elimínelo si ese escenario no existe en el centro de trabajo."
+    },
+    {
+      "templateSectionId": "s21",
+      "title": "12. Riesgo grave e inminente",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Si en el lugar de trabajo surge un riesgo grave e inminente, la empresa informa de inmediato a las personas afectadas y las medidas adoptadas. Si el riesgo no se puede eliminar o atenuar, suspende las faenas y evacúa. Toda persona puede interrumpir sus labores y abandonar el lugar si considera, por motivos razonables, que continuar implica un riesgo grave e inminente para su vida o salud; debe avisar a su jefatura lo antes posible y no puede sufrir perjuicio por ello. La empresa informa la suspensión a la Inspección del Trabajo y revisa este plan y el programa preventivo (arts. 18 y 19, D.S. N°44)."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s22",
+      "title": "13. Coordinación con otras empresas",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cuando en este centro de trabajo presten servicios contratistas, subcontratistas u otras empresas, [NOMBRE DE LA EMPRESA] les entrega este plan, se informa de sus propios planes de emergencia y acuerda con ellas las vías de evacuación, las alarmas, las zonas de seguridad y el conteo de su personal (art. 20, D.S. N°44). [Registrar los acuerdos en el acta de coordinación.]"
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s23",
+      "title": "14. Capacitación, simulacros y difusión",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Todas las personas conocen este plan en su inducción. La capacitación periódica en prevención de riesgos incluye el plan de emergencias y el uso de extintores (art. 16, D.S. N°44).",
+            "Las brigadas reciben capacitación específica: [primeros auxilios, uso de extintores, evacuación], con una frecuencia [anual].",
+            "Se realiza al menos un simulacro al año que reproduzca una emergencia real (art. 19, D.S. N°44). Cada simulacro se registra y evalúa (Anexo 3), y las mejoras se incorporan al plan.",
+            "El plano de evacuación (Anexo 1) se publica en [accesos, pasillos y comedores]."
+          ]
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Fecha programada",
+              "Escenario",
+              "Alcance",
+              "Responsable",
+              "Observador(a)"
+            ],
+            [
+              "[dd-mm-aaaa]",
+              "[Ej.: sismo con evacuación]",
+              "[Todo el recinto / un piso]",
+              "[Nombre]",
+              "[Organismo administrador / CPHS]"
+            ],
+            [
+              "[dd-mm-aaaa]",
+              "[Ej.: amago de incendio en bodega]",
+              "[...]",
+              "[Nombre]",
+              "[...]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s24",
+      "title": "15. Revisión del plan",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El plan se revisa al menos una vez al año con el [Comité Paritario / Delegado de SST], y también después de cada emergencia o simulacro, cuando cambien las instalaciones, los procesos o la dotación, y cada vez que se detecte un riesgo grave e inminente."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s25",
+      "title": "16. Control de cambios",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Versión",
+              "Fecha",
+              "Descripción del cambio",
+              "Responsable"
+            ],
+            [
+              "01",
+              "[dd-mm-aaaa]",
+              "Emisión inicial del documento.",
+              "[Nombre]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s26",
+      "title": "17. Aprobación",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "",
+              "Elaborado por",
+              "Revisado por",
+              "Aprobado por"
+            ],
+            [
+              "Nombre",
+              "[Nombre]",
+              "[Nombre]",
+              "[Nombre]"
+            ],
+            [
+              "Cargo",
+              "[Experto(a) en Prevención de Riesgos]",
+              "[Jefatura de área / CPHS / Delegado(a) de SST]",
+              "[Gerente General / Representante legal]"
+            ],
+            [
+              "Firma",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fecha",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La aprobación deja constancia de la vigencia del plan."
+    },
+    {
+      "templateSectionId": "s27",
+      "title": "Anexo 1. Plano de evacuación",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Inserte aquí el plano del centro de trabajo. Debe indicar: ubicación de \"usted está aquí\", vías de evacuación, salidas de emergencia, zonas de seguridad, extintores, red húmeda, botiquín, DEA, tableros eléctricos y llaves de corte de gas y agua.]"
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s28",
+      "title": "Anexo 2. Nómina de evacuación por área",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Área / piso: [nombre]. Coordinador(a): [nombre]. Actualizada al: [dd-mm-aaaa]."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Nombre",
+              "Cargo",
+              "Turno",
+              "¿Requiere apoyo para evacuar?"
+            ],
+            [
+              "1",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s29",
+      "title": "Anexo 3. Registro y evaluación de simulacro",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Fecha y hora de inicio",
+              ""
+            ],
+            [
+              "Escenario simulado",
+              ""
+            ],
+            [
+              "Alcance (áreas / pisos)",
+              ""
+            ],
+            [
+              "Observador(es)",
+              ""
+            ],
+            [
+              "N° de personas presentes / evacuadas",
+              ""
+            ],
+            [
+              "Tiempo total de evacuación",
+              "[minutos y segundos]"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Aspecto evaluado",
+              "Cumple",
+              "No cumple",
+              "Observaciones"
+            ],
+            [
+              "La alarma se escuchó en todas las áreas",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Los coordinadores asumieron su rol",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Las vías de evacuación estaban despejadas",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Nadie usó ascensores ni regresó por objetos",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Se apoyó a personas con movilidad reducida y visitas",
+              "",
+              "",
+              ""
+            ],
+            [
+              "El conteo en la zona de seguridad fue completo",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Las brigadas actuaron según su rol",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Las comunicaciones funcionaron",
+              "",
+              "",
+              ""
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Acción de mejora",
+              "Responsable",
+              "Plazo"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s30",
+      "title": "Anexo 4. Inspección visual de extintores",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mes: [mes / año]. Inspeccionado por: [nombre]. Marque \"Sí\" o \"No\"."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Ubicación",
+              "Tipo y capacidad",
+              "Mantención vigente hasta",
+              "Presión correcta",
+              "Sello y pasador",
+              "Señalizado y sin obstáculos",
+              "Observ."
+            ],
+            [
+              "1",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "",
+              "",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s31",
+      "title": "Anexo 5. Registro de toma de conocimiento",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Declaro haber recibido y comprendido el Plan de Emergencias de [NOMBRE DEL CENTRO DE TRABAJO], código [SST-PE-001], versión [01]; conozco mi zona de seguridad y las vías de evacuación."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Nombre completo",
+              "RUT",
+              "Cargo",
+              "Firma",
+              "Fecha"
+            ],
+            [
+              "1",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "13",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "14",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "15",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "16",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "17",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "18",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

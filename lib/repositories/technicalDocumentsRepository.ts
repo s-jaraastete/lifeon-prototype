@@ -1,9 +1,10 @@
 import { getSupabaseClient } from "@/lib/supabaseClient";
 import { logPersistenceError } from "@/lib/supabase/persistenceError";
+import { readTechnicalContent } from "@/lib/technicalDocs/documentModel";
 import type { TechnicalDocument } from "@/types/technicalDocs";
 
 const TECH_DOC_LIST_COLUMNS =
-  "id, organization_id, document_type, name, status, created_by, created_at, updated_at";
+  "id, organization_id, document_type, name, status, content, created_by, created_at, updated_at";
 
 export async function fetchTechnicalDocuments(orgId: string): Promise<TechnicalDocument[]> {
   const client = getSupabaseClient();
@@ -23,7 +24,7 @@ export async function fetchTechnicalDocuments(orgId: string): Promise<TechnicalD
     documentType: row.document_type as TechnicalDocument["documentType"],
     name: row.name as string,
     status: row.status as TechnicalDocument["status"],
-    content: {},
+    content: readTechnicalContent(row.content),
     createdBy: (row.created_by as string | null) ?? undefined,
     createdAt: String(row.created_at ?? ""),
     updatedAt: String(row.updated_at ?? ""),
@@ -53,7 +54,7 @@ export async function fetchTechnicalDocumentById(
     documentType: data.document_type,
     name: data.name,
     status: data.status,
-    content: data.content || {},
+    content: readTechnicalContent(data.content),
     createdBy: data.created_by,
     createdAt: data.created_at,
     updatedAt: data.updated_at,

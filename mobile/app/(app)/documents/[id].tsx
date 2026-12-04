@@ -198,14 +198,50 @@ export default function DocumentDetailScreen() {
   );
 }
 
+function blockPlainText(block: { type?: string; text?: string; items?: string[]; rows?: string[][] }): string {
+  if (block.type === "instruction") return "";
+  if (block.type === "list") return (block.items ?? []).filter(Boolean).map((item) => `• ${item}`).join("\n");
+  if (block.type === "table") {
+    return (block.rows ?? []).map((row) => row.filter(Boolean).join(" · ")).filter(Boolean).join("\n");
+  }
+  return block.text ?? "";
+}
+
 function TechnicalSnapshotBody({ snapshot }: { snapshot: Record<string, unknown> }) {
   if (snapshot.kind !== "technical_document") {
     return (
       <Text style={styles.meta}>Contenido no disponible en formato reconocido.</Text>
     );
   }
-  const content = (snapshot.content as Record<string, string>) ?? {};
-  const sections = Object.entries(content);
+  const content = snapshot.content;
+  if (
+    content &&
+    typeof content === "object" &&
+    (content as { format?: string }).format === "structured-v1" &&
+    Array.isArray((content as { sections?: unknown[] }).sections)
+  ) {
+    const sections = (content as { sections: Array<{ id?: string; title?: string; blocks?: Array<{ type?: string; text?: string; items?: string[]; rows?: string[][] }> }> }).sections;
+    return (
+      <View style={styles.block}>
+        <Text style={styles.section}>Contenido del documento</Text>
+        {sections.map((section, index) => {
+          const text = (section.blocks ?? [])
+            .map(blockPlainText)
+            .filter((part) => part.trim())
+            .join("\n\n");
+          if (!section.title && !text) return null;
+          return (
+            <Card key={section.id ?? String(index)} style={styles.riskCard}>
+              <Text style={styles.riskTitle}>{section.title || "Sección"}</Text>
+              {text ? <Text style={styles.meta}>{text}</Text> : null}
+            </Card>
+          );
+        })}
+      </View>
+    );
+  }
+  const legacy = (content as Record<string, string>) ?? {};
+  const sections = Object.entries(legacy).filter((entry) => typeof entry[1] === "string");
   return (
     <View style={styles.block}>
       <Text style={styles.section}>Contenido del documento</Text>

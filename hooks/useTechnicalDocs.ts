@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import {
   TechnicalDocument,
+  TechnicalDocumentContent,
   DocumentType,
   DocumentTypeDefinition,
   TechnicalDocsStorageData,
@@ -182,14 +183,14 @@ export function useTechnicalDocs() {
   );
 
   const createDocument = useCallback(
-    (documentType: DocumentType, name: string, createdBy?: string) => {
+    (documentType: DocumentType, name: string, createdBy?: string, content: TechnicalDocumentContent = {}) => {
       const newDoc: TechnicalDocument = {
         id: `doc-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
         organizationId: orgId,
         documentType,
         name,
         status: "Borrador",
-        content: {},
+        content,
         createdBy,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

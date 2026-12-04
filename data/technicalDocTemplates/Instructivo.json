@@ -1,0 +1,549 @@
+{
+  "documentType": "Instructivo",
+  "version": 1,
+  "sourceFile": "Instructivo de Seguridad - Plantilla.docx",
+  "sections": [
+    {
+      "templateSectionId": "s0",
+      "title": "Identificación",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "instruction",
+          "text": "[Instrucción: un instructivo es una guía corta para el puesto de trabajo. Procure que las secciones 1 a 7 quepan en dos páginas para poder imprimirlas y dejarlas junto al equipo. Borre esta nota antes de publicar.]"
+        },
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Equipo o actividad",
+              "[NOMBRE DEL EQUIPO / ACTIVIDAD]"
+            ],
+            [
+              "Área / lugar",
+              "[Área, instalación o faena]"
+            ],
+            [
+              "Dirigido a",
+              "[Cargos que usan el equipo o realizan la actividad]"
+            ],
+            [
+              "Procedimiento asociado",
+              "[Código del Procedimiento de Trabajo Seguro, si existe]"
+            ],
+            [
+              "Documentos de apoyo",
+              "[Manual del fabricante / Hoja de datos de seguridad / Matriz IPER]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "Sin la identificación del equipo o la actividad, el instructivo no puede asignarse a un puesto de trabajo."
+    },
+    {
+      "templateSectionId": "s1",
+      "title": "1. Para qué sirve este instructivo",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Entrega las instrucciones básicas para [usar el equipo / realizar la actividad] de forma segura. Complementa el procedimiento [código] y la información de riesgos que la empresa entrega a cada persona antes de comenzar a trabajar (art. 15, D.S. N°44 de 2024). Incluye lo esencial del manual del fabricante (art. 10, D.S. N°44)."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s2",
+      "title": "2. Antes de empezar, confirme que",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Está autorizado(a) por su jefatura para [operar el equipo / realizar la tarea].",
+            "Recibió la capacitación [nombre del curso] y conoce este instructivo.",
+            "Tiene puestos los EPP indicados en el punto 3, en buen estado.",
+            "El equipo pasó la inspección previa y no tiene fallas visibles.",
+            "El área está despejada y sabe dónde están la salida de emergencia, el extintor y el botiquín más cercanos."
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s3",
+      "title": "3. Elementos de protección personal obligatorios",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "EPP",
+              "Cuándo usarlo",
+              "Observaciones"
+            ],
+            [
+              "[Ej.: Lentes de seguridad]",
+              "[Siempre que el equipo esté en funcionamiento]",
+              "[Reemplazar si están rayados]"
+            ],
+            [
+              "[Ej.: Guantes de cabritilla]",
+              "[Al manipular piezas]",
+              "[No usar cerca de partes rotatorias]"
+            ],
+            [
+              "[Ej.: Protector auditivo]",
+              "[Toda la jornada en el área]",
+              "[...]"
+            ],
+            [
+              "[EPP]",
+              "[...]",
+              "[...]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "El DS 44 exige informar los riesgos del puesto y las medidas de control, incluido el EPP, antes de ejecutar la tarea."
+    },
+    {
+      "templateSectionId": "s4",
+      "title": "4. Principales riesgos y cómo evitarlos",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Riesgo",
+              "Cómo evitarlo"
+            ],
+            [
+              "[Ej.: Atrapamiento en partes móviles]",
+              "[No retirar protecciones; no usar ropa suelta, joyas ni pelo suelto; detener el equipo antes de limpiar]"
+            ],
+            [
+              "[Ej.: Contacto eléctrico]",
+              "[Revisar cable y enchufe; no operar con manos mojadas; bloquear la energía antes de intervenir]"
+            ],
+            [
+              "[Ej.: Proyección de partículas]",
+              "[Usar lentes de seguridad y mantener la pantalla protectora en su lugar]"
+            ],
+            [
+              "[Riesgo]",
+              "[...]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s5",
+      "title": "5. Instrucciones",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [],
+      "normativeNote": "Las instrucciones son el contenido mínimo que justifica el instructivo de trabajo seguro."
+    },
+    {
+      "templateSectionId": "s6",
+      "title": "5.1 Antes de usar",
+      "level": 2,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Revise visualmente [cables, protecciones, mangueras, nivel de aceite u otras partes críticas].",
+            "Pruebe que la parada de emergencia funcione.",
+            "[Instrucción específica del equipo o actividad.]",
+            "Si encuentra una falla, no use el equipo: rotúlelo como \"fuera de servicio\" y avise a su jefatura."
+          ]
+        }
+      ],
+      "normativeNote": "Las instrucciones son el contenido mínimo que justifica el instructivo de trabajo seguro."
+    },
+    {
+      "templateSectionId": "s7",
+      "title": "5.2 Durante el uso",
+      "level": 2,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "[Instrucción de operación 1.]",
+            "[Instrucción de operación 2.]",
+            "Mantenga la atención en la tarea. [No use el celular mientras opera.]",
+            "No deje el equipo funcionando sin supervisión.",
+            "Si nota ruidos, olores, vibraciones o temperaturas fuera de lo normal, detenga el equipo y avise."
+          ]
+        }
+      ],
+      "normativeNote": "Las instrucciones son el contenido mínimo que justifica el instructivo de trabajo seguro."
+    },
+    {
+      "templateSectionId": "s8",
+      "title": "5.3 Al terminar",
+      "level": 2,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Apague y desconecte el equipo. [Bloquee la fuente de energía si corresponde.]",
+            "Limpie el equipo y el área, y guarde las herramientas en su lugar.",
+            "Informe a su jefatura cualquier falla o novedad."
+          ]
+        }
+      ],
+      "normativeNote": "Las instrucciones son el contenido mínimo que justifica el instructivo de trabajo seguro."
+    },
+    {
+      "templateSectionId": "s9",
+      "title": "6. Está prohibido",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Retirar, anular o modificar protecciones y dispositivos de seguridad.",
+            "Operar el equipo sin autorización o sin la capacitación requerida.",
+            "Usar el equipo con fallas o para una tarea distinta de aquella para la que fue diseñado.",
+            "Trabajar bajo los efectos del alcohol o las drogas.",
+            "Hacer mantención o limpieza con el equipo energizado.",
+            "[Otra prohibición propia del equipo o actividad.]"
+          ]
+        }
+      ],
+      "normativeNote": "Las prohibiciones específicas forman parte de la información que la persona debe conocer antes de la tarea."
+    },
+    {
+      "templateSectionId": "s10",
+      "title": "7. Qué hacer si...",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Situación",
+              "Qué hacer"
+            ],
+            [
+              "El equipo falla o se comporta de forma extraña",
+              "Detenerlo con la parada de emergencia, no intentar repararlo y avisar a la jefatura o a mantención."
+            ],
+            [
+              "Alguien se lesiona",
+              "Detener el equipo, no mover a la persona si hay sospecha de lesión grave, avisar al supervisor y llamar a [teléfono de rescate del organismo administrador] o al 131."
+            ],
+            [
+              "Se produce un derrame de [sustancia]",
+              "Aislar el área, revisar la hoja de datos de seguridad y usar el kit antiderrames con los EPP indicados."
+            ],
+            [
+              "Se inicia un amago de incendio",
+              "Dar la alarma, usar el extintor solo si está capacitado(a) y es seguro hacerlo, y evacuar si el fuego no se controla."
+            ],
+            [
+              "Existe un riesgo grave e inminente",
+              "Interrumpir el trabajo, alejarse del lugar y avisar a la jefatura lo antes posible. Nadie puede sufrir perjuicio por hacerlo (art. 184 bis, Código del Trabajo)."
+            ],
+            [
+              "[Otra situación]",
+              "[...]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s11",
+      "title": "8. Contactos",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Contacto",
+              "Nombre",
+              "Teléfono / anexo"
+            ],
+            [
+              "Supervisor(a) / jefatura",
+              "[Nombre]",
+              "[Teléfono]"
+            ],
+            [
+              "Prevención de riesgos",
+              "[Nombre]",
+              "[Teléfono]"
+            ],
+            [
+              "Emergencias internas",
+              "[Líder de emergencia]",
+              "[Teléfono]"
+            ],
+            [
+              "Organismo administrador",
+              "[ACHS / IST / Mutual de Seguridad CChC / ISL]",
+              "[Teléfono de rescate]"
+            ],
+            [
+              "SAMU / Bomberos / Carabineros",
+              "",
+              "131 / 132 / 133"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s12",
+      "title": "9. Control de cambios",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Versión",
+              "Fecha",
+              "Descripción del cambio",
+              "Responsable"
+            ],
+            [
+              "01",
+              "[dd-mm-aaaa]",
+              "Emisión inicial del documento.",
+              "[Nombre]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s13",
+      "title": "10. Aprobación",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "",
+              "Elaborado por",
+              "Revisado por",
+              "Aprobado por"
+            ],
+            [
+              "Nombre",
+              "[Nombre]",
+              "[Nombre]",
+              "[Nombre]"
+            ],
+            [
+              "Cargo",
+              "[Experto(a) en Prevención de Riesgos]",
+              "[Jefatura de área / CPHS / Delegado(a) de SST]",
+              "[Gerente General / Representante legal]"
+            ],
+            [
+              "Firma",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fecha",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s14",
+      "title": "Anexo 1. Registro de toma de conocimiento",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Declaro haber recibido y comprendido el instructivo [NOMBRE DEL EQUIPO / ACTIVIDAD], código [SST-INS-001], versión [01], y me comprometo a cumplirlo. Relator(a): [nombre]."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Nombre completo",
+              "RUT",
+              "Cargo",
+              "Firma",
+              "Fecha"
+            ],
+            [
+              "1",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "13",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "14",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "15",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

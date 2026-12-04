@@ -19,16 +19,32 @@ import {
   LuSend,
 } from "react-icons/lu";
 import { useTechnicalDocs, DOCUMENT_TYPE_DEFINITIONS } from "@/hooks/useTechnicalDocs";
+import { useLifeOnPreferences } from "@/hooks/useLifeOnPreferences";
+import { useOrgStructure } from "@/hooks/useOrgStructure";
 import { fetchTechnicalDocumentById } from "@/lib/repositories/technicalDocumentsRepository";
 import { isSupabaseConfigured } from "@/lib/supabaseClient";
 import { useUsers } from "@/hooks/useUsers";
+import {
+  asLegacyContent,
+  documentProgressLabel,
+  isStructuredDocument,
+  instantiateTemplate,
+  legacyMissingRequired,
+  listPendingFields,
+  stripInstructionNotes,
+  type AutofillContext,
+} from "@/lib/technicalDocs/documentModel";
+import { loadTechnicalTemplate } from "@/lib/technicalDocs/loadTemplates";
+import StructuredDocEditor from "@/app/dashboard/components/technical-docs/StructuredDocEditor";
 import { getActiveUser } from "@/lib/auth/authService";
 import { assignDocumentDelivery } from "@/lib/repositories/documentDeliveriesRepository";
 import { postGenerateTechnicalDocument } from "@/lib/ai/aprVirtualClient";
 import {
   DocumentType,
   DocumentStatus,
+  StructuredDocument,
   TechnicalDocument,
+  TechnicalTemplateFile,
 } from "@/types/technicalDocs";
 
 const STATUS_OPTIONS: DocumentStatus[] = ["Borrador", "En Revisión", "Vigente", "Archivado"];
@@ -81,6 +97,8 @@ export default function TechnicalDocsView() {
     draftCount,
     vigentCount,
   } = useTechnicalDocs();
+  const { currentUser } = useLifeOnPreferences();
+  const { workCenters, areas, positions, users: orgUsers } = useOrgStructure();
   const { users } = useUsers();
 
   const [sendDoc, setSendDoc] = useState<TechnicalDocument | null>(null);
@@ -91,7 +109,13 @@ export default function TechnicalDocsView() {
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [selectedTypeForCreate, setSelectedTypeForCreate] = useState<DocumentType | null>(null);
   const [newDocName, setNewDocName] = useState("");
+  const [createOrigin, setCreateOrigin] = useState<"template" | "blank">("template");
+  const [createBusy, setCreateBusy] = useState(false);
+  const [createError, setCreateError] = useState<string | null>(null);
   const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const [editorBody, setEditorBody] = useState<StructuredDocument | null>(null);
+  const [activeTemplate, setActiveTemplate] = useState<TechnicalTemplateFile | null>(null);
+  const [issueWarning, setIssueWarning] = useState<string[] | null>(null);
   const [editorMode, setEditorMode] = useState<EditorMode>("create");
   const [editingDoc, setEditingDoc] = useState<TechnicalDocument | null>(null);
   const [editorContent, setEditorContent] = useState<Record<string, string>>({});
@@ -143,44 +167,107 @@ export default function TechnicalDocsView() {
     }
   };
 
+  const autofillContext = useMemo<AutofillContext>(() => {
+    const active = <T extends { status?: string }>(items: T[]) => items.filter((item) => item.status !== "Inactivo");
+    return {
+      organizationName: currentUser?.orgName?.trim() || undefined,
+      workCenters: active(workCenters).map((center) => ({ name: center.name, address: center.address })),
+      areas: active(areas).map((area) => area.name),
+      processes: active(areas).flatMap((area) =>
+        (area.processes ?? []).filter((process) => process.status !== "Inactivo").map((process) => process.name)
+      ),
+      positions: active(positions).map((position) => position.name),
+      people: active(orgUsers).map((person) => person.name),
+    };
+  }, [areas, currentUser?.orgName, orgUsers, positions, workCenters]);
+
   const handleOpenCreate = (type: DocumentType) => {
     setSelectedTypeForCreate(type);
     setNewDocName("");
+    setCreateOrigin("template");
+    setCreateError(null);
     setIsCreateModalOpen(true);
   };
 
-  const handleConfirmCreate = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedTypeForCreate || !newDocName.trim()) return;
-    const doc = createDocument(selectedTypeForCreate, newDocName.trim());
-    setIsCreateModalOpen(false);
-    setSelectedTypeForCreate(null);
-    setNewDocName("");
-    openEditor("create", doc);
+  const handleConfirmCreate = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!selectedTypeForCreate || !newDocName.trim() || createBusy) return;
+    setCreateBusy(true);
+    setCreateError(null);
+    try {
+      let content: TechnicalDocument["content"] = {};
+      if (createOrigin === "template") {
+        const template = await loadTechnicalTemplate(selectedTypeForCreate);
+        content = instantiateTemplate(template, autofillContext);
+      }
+      const doc = createDocument(selectedTypeForCreate, newDocName.trim(), undefined, content);
+      setIsCreateModalOpen(false);
+      setSelectedTypeForCreate(null);
+      setNewDocName("");
+      await openEditor("create", doc);
+    } catch (error) {
+      setCreateError(error instanceof Error ? error.message : "No se pudo preparar la plantilla.");
+    } finally {
+      setCreateBusy(false);
+    }
   };
 
   const openEditor = async (mode: EditorMode, doc: TechnicalDocument) => {
     let resolved = doc;
-    if (
-      isSupabaseConfigured() &&
-      (!doc.content || Object.keys(doc.content).length === 0)
-    ) {
+    const contentIsEmpty =
+      !doc.content ||
+      (!isStructuredDocument(doc.content) && Object.keys(doc.content).length === 0);
+    if (isSupabaseConfigured() && contentIsEmpty) {
       const full = await fetchTechnicalDocumentById(doc.organizationId, doc.id);
       if (full) resolved = full;
     }
     setEditorMode(mode);
     setEditingDoc(resolved);
-    setEditorContent(resolved.content || {});
     setEditorStatus(resolved.status);
     setOpenSectionKey(null);
+    if (isStructuredDocument(resolved.content)) {
+      setEditorBody(resolved.content);
+      setEditorContent({});
+      try {
+        setActiveTemplate(await loadTechnicalTemplate(resolved.documentType));
+      } catch {
+        setActiveTemplate(null);
+      }
+    } else {
+      setEditorBody(null);
+      setActiveTemplate(null);
+      setEditorContent(asLegacyContent(resolved.content));
+    }
     setIsEditorOpen(true);
   };
 
   const handleSaveEditor = () => {
     if (!editingDoc) return;
-    updateDocument(editingDoc.id, { content: editorContent, status: editorStatus });
+    if (editorStatus === "Vigente") {
+      if (editorBody) {
+        const pending = listPendingFields(editorBody);
+        if (pending.length > 0) {
+          setIssueWarning(pending.slice(0, 10).map((field) => `${field.sectionTitle}: ${field.label}`));
+          return;
+        }
+      } else if (typeDef) {
+        const missing = legacyMissingRequired(editorContent, typeDef.sections);
+        if (missing.length > 0) {
+          setIssueWarning(missing.map((section) => section.label));
+          return;
+        }
+      }
+    }
+    const content = editorBody
+      ? editorStatus === "Vigente"
+        ? stripInstructionNotes(editorBody)
+        : editorBody
+      : editorContent;
+    updateDocument(editingDoc.id, { content, status: editorStatus });
     setIsEditorOpen(false);
     setEditingDoc(null);
+    setEditorBody(null);
+    setActiveTemplate(null);
   };
 
   const handleCloseEditor = () => {
@@ -189,6 +276,8 @@ export default function TechnicalDocsView() {
     }
     setIsEditorOpen(false);
     setEditingDoc(null);
+    setEditorBody(null);
+    setActiveTemplate(null);
     setAiPreviewOpen(false);
     setAiPreviewContent({});
     setAiError(null);
@@ -390,10 +479,6 @@ export default function TechnicalDocsView() {
                 {filteredDocs.map((doc) => {
                   const def = getTypeDefinition(doc.documentType);
                   const colors = def ? COLOR_MAP[def.colorClass] || COLOR_MAP.blue : COLOR_MAP.blue;
-                  const sectionsFilled = def
-                    ? def.sections.filter((s) => doc.content?.[s.key]?.trim()).length
-                    : 0;
-                  const totalSections = def?.sections.length || 0;
 
                   return (
                     <tr key={doc.id} className="hover:bg-gray-50/50 transition">
@@ -405,7 +490,7 @@ export default function TechnicalDocsView() {
                           <div>
                             <p className="font-bold text-gray-900">{doc.name}</p>
                             <p className="text-[11px] text-gray-400 mt-0.5">
-                              {sectionsFilled}/{totalSections} secciones completadas
+                              {documentProgressLabel(doc.content, def?.sections ?? [])}
                             </p>
                           </div>
                         </div>
@@ -471,7 +556,7 @@ export default function TechnicalDocsView() {
       {/* CREATE DOC NAME MODAL */}
       {isCreateModalOpen && selectedTypeForCreate && (
         <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-lg border border-gray-100">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-lg border border-gray-100">
             <div className="flex items-center justify-between pb-3 border-b border-gray-100 mb-4">
               <h3 className="text-base font-bold text-gray-900">Nuevo Documento</h3>
               <button
@@ -519,6 +604,40 @@ export default function TechnicalDocsView() {
                       required
                       className="w-full px-3.5 py-2.5 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-500/20 focus:border-teal-500 mb-4"
                     />
+                    <p className="text-xs font-bold text-gray-700 mb-2">¿Cómo quieres empezar?</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-4">
+                      <button
+                        type="button"
+                        onClick={() => setCreateOrigin("template")}
+                        className={clsx(
+                          "text-left rounded-2xl border p-3 cursor-pointer",
+                          createOrigin === "template" ? "border-teal-500 bg-teal-50 ring-2 ring-teal-500/15" : "border-gray-200 bg-white"
+                        )}
+                      >
+                        <p className="text-xs font-bold text-gray-900">Utilizar plantilla base</p>
+                        <p className="text-[11px] text-gray-500 mt-1">
+                          Parte con la estructura y los textos de referencia. Todo queda editable.
+                        </p>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCreateOrigin("blank")}
+                        className={clsx(
+                          "text-left rounded-2xl border p-3 cursor-pointer",
+                          createOrigin === "blank" ? "border-teal-500 bg-teal-50 ring-2 ring-teal-500/15" : "border-gray-200 bg-white"
+                        )}
+                      >
+                        <p className="text-xs font-bold text-gray-900">Crear desde cero</p>
+                        <p className="text-[11px] text-gray-500 mt-1">
+                          Abre las secciones vacías del tipo de documento, sin contenido predefinido.
+                        </p>
+                      </button>
+                    </div>
+                    {createError && (
+                      <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mb-3">
+                        {createError}
+                      </p>
+                    )}
                     <div className="flex justify-end gap-2">
                       <button
                         type="button"
@@ -529,10 +648,10 @@ export default function TechnicalDocsView() {
                       </button>
                       <button
                         type="submit"
-                        disabled={!newDocName.trim()}
+                        disabled={!newDocName.trim() || createBusy}
                         className="px-5 py-2 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl disabled:opacity-50 transition cursor-pointer shadow-xs"
                       >
-                        Crear y editar
+                        {createBusy ? "Preparando…" : createOrigin === "template" ? "Crear desde plantilla" : "Crear desde cero"}
                       </button>
                     </div>
                   </form>
@@ -580,7 +699,23 @@ export default function TechnicalDocsView() {
       )}
 
       {/* DOCUMENT EDITOR MODAL */}
-      {isEditorOpen && editingDoc && typeDef && (
+      {isEditorOpen && editingDoc && editorBody && (
+        <StructuredDocEditor
+          docName={editingDoc.name}
+          typeLabel={typeDef?.label || editingDoc.documentType}
+          icon={TYPE_ICONS[editingDoc.documentType]}
+          body={editorBody}
+          template={activeTemplate}
+          context={autofillContext}
+          status={editorStatus}
+          onStatusChange={setEditorStatus}
+          onChange={setEditorBody}
+          onClose={handleCloseEditor}
+          onSave={handleSaveEditor}
+        />
+      )}
+
+      {isEditorOpen && editingDoc && typeDef && !editorBody && (
         <div className="fixed inset-0 z-50 bg-black/50 flex items-start justify-center p-4 overflow-y-auto">
           <div className="bg-white rounded-3xl w-full max-w-2xl my-8 shadow-lg border border-gray-100">
             {/* Editor header */}
@@ -808,6 +943,46 @@ export default function TechnicalDocsView() {
                   Aplicar al editor
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {issueWarning && (
+        <div className="fixed inset-0 z-[70] bg-black/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-lg border border-gray-100">
+            <h3 className="text-base font-bold text-gray-900">No se puede dejar vigente</h3>
+            <p className="text-xs text-gray-600 mt-2">
+              Faltan datos por completar o revisar. Un documento vigente no debe conservar marcadores de la plantilla ni secciones obligatorias vacías. Puedes seguir editándolo o guardarlo como borrador.
+            </p>
+            <ul className="mt-3 max-h-40 overflow-y-auto text-[11px] text-amber-950 bg-amber-50 border border-amber-200 rounded-xl p-3 flex flex-col gap-1">
+              {issueWarning.map((item, index) => (
+                <li key={`${item}-${index}`}>{item}</li>
+              ))}
+            </ul>
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setIssueWarning(null)}
+                className="px-4 py-2 text-xs font-semibold text-gray-500 cursor-pointer"
+              >
+                Volver a editar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  if (!editingDoc) return;
+                  updateDocument(editingDoc.id, { content: editorBody ?? editorContent, status: "Borrador" });
+                  setIssueWarning(null);
+                  setIsEditorOpen(false);
+                  setEditingDoc(null);
+                  setEditorBody(null);
+                  setActiveTemplate(null);
+                }}
+                className="px-4 py-2 text-xs font-bold text-white bg-teal-600 rounded-xl cursor-pointer"
+              >
+                Guardar como borrador
+              </button>
             </div>
           </div>
         </div>

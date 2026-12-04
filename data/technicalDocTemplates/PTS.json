@@ -1,0 +1,776 @@
+{
+  "documentType": "PTS",
+  "version": 1,
+  "sourceFile": "Procedimiento de Trabajo Seguro - Plantilla.docx",
+  "sections": [
+    {
+      "templateSectionId": "s0",
+      "title": "Identificación del procedimiento",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "instruction",
+          "text": "[Instrucción: complete o reemplace todo el texto en gris y elimine lo que no aplique a la tarea. Borre esta nota antes de publicar.]"
+        },
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Tarea o actividad",
+              "[NOMBRE DE LA TAREA]"
+            ],
+            [
+              "Área / proceso",
+              "[Área o proceso]"
+            ],
+            [
+              "Lugar(es) de trabajo",
+              "[Instalación, faena o sucursal]"
+            ],
+            [
+              "Cargos que la realizan",
+              "[Cargo 1, cargo 2]"
+            ],
+            [
+              "Frecuencia",
+              "[Diaria / semanal / ocasional]"
+            ],
+            [
+              "N° mínimo de personas",
+              "[N°]"
+            ],
+            [
+              "Matriz IPER asociada",
+              "[Código y fecha de la matriz de identificación de peligros y evaluación de riesgos]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La identificación vincula el procedimiento con la tarea, el lugar y los cargos que lo ejecutan."
+    },
+    {
+      "templateSectionId": "s1",
+      "title": "1. Objetivo",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Establecer la forma correcta y segura de realizar [NOMBRE DE LA TAREA], para que quienes la ejecutan conozcan sus riesgos, las medidas que los controlan y los pasos que deben seguir. Este procedimiento forma parte de la gestión preventiva exigida por el D.S. N°44 de 2024 del Ministerio del Trabajo y Previsión Social."
+        }
+      ],
+      "normativeNote": "El objetivo delimita la tarea que el procedimiento regula."
+    },
+    {
+      "templateSectionId": "s2",
+      "title": "2. Alcance",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aplica a todas las personas de [NOMBRE DE LA EMPRESA] y de empresas contratistas o subcontratistas que realicen esta tarea en [LUGAR / ÁREA / FAENA]. No incluye [ACTIVIDADES EXCLUIDAS], que se rigen por su propio procedimiento."
+        }
+      ],
+      "normativeNote": "El alcance define a quiénes aplica el procedimiento, incluidas empresas contratistas cuando corresponda."
+    },
+    {
+      "templateSectionId": "s3",
+      "title": "3. Documentos de referencia",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Deje solo las normas que aplican a esta tarea y agregue las específicas de su rubro.]"
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Documento",
+              "Qué regula para esta tarea"
+            ],
+            [
+              "Código del Trabajo, arts. 184 y 184 bis",
+              "Deber del empleador de proteger la vida y salud de las personas trabajadoras; derecho a interrumpir labores ante un riesgo grave e inminente."
+            ],
+            [
+              "Ley N°16.744",
+              "Seguro social contra accidentes del trabajo y enfermedades profesionales."
+            ],
+            [
+              "D.S. N°44/2024 MINTRAB",
+              "Matriz de riesgos y programa preventivo (arts. 7 y 8), prelación de medidas (art. 9), máquinas y equipos (art. 10), EPP (art. 13) e información de riesgos (art. 15)."
+            ],
+            [
+              "D.S. N°594/1999 MINSAL",
+              "Condiciones sanitarias y ambientales básicas en los lugares de trabajo, incluido el art. 98 bis sobre altas temperaturas."
+            ],
+            [
+              "[Ley N°20.001 y D.S. N°63/2005 MINTRAB]",
+              "[Manejo manual de carga.]"
+            ],
+            [
+              "[Ley N°20.096 y D.S. N°594, art. 109 a) y siguientes]",
+              "[Exposición a radiación UV de origen solar.]"
+            ],
+            [
+              "[Norma técnica, protocolo MINSAL o guía ISP]",
+              "[Indicar cuál y para qué.]"
+            ],
+            [
+              "Reglamento Interno de Orden, Higiene y Seguridad",
+              "Obligaciones, prohibiciones y sanciones."
+            ],
+            [
+              "[Manual del fabricante / Hoja de datos de seguridad]",
+              "[Equipo o sustancia utilizada.]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s4",
+      "title": "4. Definiciones",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Término",
+              "Significado"
+            ],
+            [
+              "Peligro",
+              "Fuente, situación o condición que puede causar lesiones o dañar la salud."
+            ],
+            [
+              "Riesgo",
+              "Posibilidad de que una persona sufra un daño por un peligro, según la probabilidad de que ocurra y su gravedad."
+            ],
+            [
+              "Riesgo grave e inminente",
+              "Situación que, por circunstancias objetivas, puede causar en lo inmediato un daño serio a la vida o la salud."
+            ],
+            [
+              "Medida de control",
+              "Acción que elimina un peligro o reduce su riesgo a un nivel aceptable."
+            ],
+            [
+              "EPP",
+              "Elemento de protección personal."
+            ],
+            [
+              "AST",
+              "Análisis seguro de trabajo: revisión breve de los riesgos que hace el equipo antes de comenzar."
+            ],
+            [
+              "[Término propio de la tarea]",
+              "[Definición.]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s5",
+      "title": "5. Responsabilidades",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Rol",
+              "Responsabilidad"
+            ],
+            [
+              "Gerencia / administrador(a) de contrato",
+              "Aprueba el procedimiento y entrega los recursos, equipos y EPP necesarios."
+            ],
+            [
+              "Jefatura de área",
+              "Vela por que el procedimiento se difunda, se cumpla y se mantenga al día. Autoriza a las personas que realizan la tarea."
+            ],
+            [
+              "Supervisor(a) a cargo",
+              "Explica el procedimiento antes de comenzar, revisa las condiciones del lugar y los EPP, controla la ejecución y detiene la tarea si aparece un riesgo no controlado."
+            ],
+            [
+              "Personas trabajadoras",
+              "Siguen el procedimiento, usan sus EPP, revisan sus equipos antes de usarlos y avisan de inmediato cualquier condición insegura, incidente o síntoma."
+            ],
+            [
+              "Prevención de riesgos",
+              "Asesora en la elaboración del procedimiento, revisa que sea coherente con la matriz IPER, apoya la capacitación y hace seguimiento en terreno."
+            ],
+            [
+              "[CPHS / Delegado(a) de SST]",
+              "Revisa el procedimiento, observa su aplicación y propone mejoras."
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "El DS 44 exige asignar responsabilidades de la gestión preventiva. Esta sección fija quién ejecuta y quién verifica."
+    },
+    {
+      "templateSectionId": "s6",
+      "title": "6. Requisitos de las personas que realizan la tarea",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Haber recibido la información de riesgos de su puesto antes de comenzar a trabajar (art. 15, D.S. N°44) y conocer este procedimiento, con registro firmado (Anexo 1).",
+            "Contar con la capacitación específica: [nombre del curso, duración y vigencia].",
+            "Tener la autorización interna o la licencia que exige la tarea: [ej.: licencia de operador, certificación de soldador, acreditación SEC].",
+            "[Tener al día los exámenes ocupacionales del programa de vigilancia de la salud, si la tarea lo exige.]",
+            "Antes de asignar la tarea a una persona especialmente sensible a algún riesgo (por ejemplo, embarazo, discapacidad o edad), la jefatura debe revisar con Prevención de Riesgos si se requieren medidas adicionales (art. 11, D.S. N°44)."
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s7",
+      "title": "7. Equipos, herramientas y materiales",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "Equipo / herramienta / material",
+              "Condición o inspección requerida"
+            ],
+            [
+              "[Equipo 1]",
+              "[Ej.: protecciones instaladas, parada de emergencia operativa, inspección diaria con lista de verificación]"
+            ],
+            [
+              "[Herramienta 1]",
+              "[Ej.: mango sin fisuras, cable y enchufe sin daños]"
+            ],
+            [
+              "[Sustancia o material]",
+              "[Ej.: envase rotulado, hoja de datos de seguridad disponible en el lugar]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s8",
+      "title": "8. Elementos de protección personal",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Los EPP se entregan sin costo para la persona trabajadora, deben estar certificados o registrados en el Instituto de Salud Pública y se usan cuando el riesgo no se ha podido eliminar o controlar con otras medidas (art. 13, D.S. N°44)."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "EPP",
+              "Especificación / certificación",
+              "Cuándo se usa"
+            ],
+            [
+              "Casco de seguridad",
+              "[Clase / tipo]",
+              "[Toda la tarea / etapa específica]"
+            ],
+            [
+              "Calzado de seguridad",
+              "[Tipo]",
+              "[...]"
+            ],
+            [
+              "Lentes de seguridad",
+              "[Claro / oscuro / antiempañante]",
+              "[...]"
+            ],
+            [
+              "Guantes",
+              "[Material y nivel de protección]",
+              "[...]"
+            ],
+            [
+              "Protector auditivo",
+              "[Tipo y atenuación]",
+              "[...]"
+            ],
+            [
+              "[Otro EPP]",
+              "[...]",
+              "[...]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s9",
+      "title": "9. Peligros, riesgos y medidas de control",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Las medidas se definen en este orden: eliminar el riesgo, controlarlo en su fuente con medidas de ingeniería, reducirlo con medidas administrativas y procedimientos, y por último usar EPP para el riesgo que quede (art. 9, D.S. N°44). Esta tabla debe coincidir con la matriz IPER de la tarea."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Etapa",
+              "Peligro",
+              "Riesgo",
+              "Medidas de control"
+            ],
+            [
+              "[Ej.: Traslado de materiales]",
+              "[Carga de más de [xx] kg]",
+              "[Lesión musculoesquelética]",
+              "[Usar carro de transporte; levantar entre dos personas; capacitación en manejo manual de carga]"
+            ],
+            [
+              "[Etapa 2]",
+              "[...]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "[Etapa 3]",
+              "[...]",
+              "[...]",
+              "[...]"
+            ],
+            [
+              "[Etapa 4]",
+              "[...]",
+              "[...]",
+              "[...]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La información de peligros y medidas de control es contenido mínimo antes de realizar la tarea (DS 44)."
+    },
+    {
+      "templateSectionId": "s10",
+      "title": "10. Desarrollo de la tarea",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [],
+      "normativeNote": "La secuencia de trabajo es el núcleo del procedimiento de trabajo seguro."
+    },
+    {
+      "templateSectionId": "s11",
+      "title": "10.1 Antes de comenzar",
+      "level": 2,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "El supervisor revisa con el equipo este procedimiento y los riesgos del día en la charla de inicio. [Se completa el AST, si aplica.]",
+            "Verificar que el área esté despejada, ordenada, con iluminación suficiente y [delimitada con conos o cinta].",
+            "Inspeccionar equipos y herramientas con la lista de verificación [código]. Lo que esté dañado no se usa: se rotula \"fuera de servicio\" y se avisa a la jefatura.",
+            "Revisar el estado de los EPP y ponérselos.",
+            "Obtener los permisos de trabajo que correspondan: [trabajo en altura, trabajo en caliente, espacio confinado, intervención eléctrica].",
+            "Si la tarea se hace al aire libre, revisar las alertas del día por calor, radiación UV, lluvia o viento, y aplicar las medidas definidas para esas condiciones.",
+            "Confirmar que todos conocen la vía de evacuación, la ubicación del extintor más cercano y el punto de encuentro."
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s12",
+      "title": "10.2 Ejecución",
+      "level": 2,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "[Describa cada paso con un verbo al inicio (ej.: \"Fijar\", \"Revisar\", \"Retirar\"). Si un paso tiene un riesgo alto, indíquelo en la columna de puntos críticos.]"
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Paso",
+              "Cómo hacerlo de forma segura / puntos críticos",
+              "Responsable"
+            ],
+            [
+              "1",
+              "[Paso]",
+              "[Detalle y precauciones]",
+              "[Cargo]"
+            ],
+            [
+              "2",
+              "[Paso]",
+              "[Detalle y precauciones]",
+              "[Cargo]"
+            ],
+            [
+              "3",
+              "[Paso]",
+              "[Detalle y precauciones]",
+              "[Cargo]"
+            ],
+            [
+              "4",
+              "[Paso]",
+              "[Detalle y precauciones]",
+              "[Cargo]"
+            ],
+            [
+              "5",
+              "[Paso]",
+              "[Detalle y precauciones]",
+              "[Cargo]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s13",
+      "title": "10.3 Al terminar",
+      "level": 2,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Detener, desenergizar y [bloquear] los equipos, y guardarlos en su lugar.",
+            "Ordenar y limpiar el área. Disponer los residuos según [procedimiento de residuos].",
+            "Informar al supervisor que la tarea terminó y cualquier novedad, falla o incidente.",
+            "[Completar el registro de la tarea, si corresponde.]"
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s14",
+      "title": "11. Cuándo detener la tarea",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cualquier persona debe detener la tarea y avisar a su supervisor si cambian las condiciones del lugar, falta un equipo o EPP, aparece un peligro que no está considerado en este procedimiento o no se siente en condiciones de seguir trabajando."
+        },
+        {
+          "type": "p",
+          "text": "Ante un riesgo grave e inminente para su vida o salud, toda persona puede interrumpir sus labores y, si es necesario, abandonar el lugar. Debe informarlo a la jefatura lo antes posible y no puede sufrir ningún perjuicio por hacerlo. La empresa comunicará la suspensión a la Inspección del Trabajo (art. 184 bis del Código del Trabajo y art. 18 del D.S. N°44)."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s15",
+      "title": "12. Incidentes, accidentes y emergencias",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "Detener la tarea y, si es seguro, aislar el área.",
+            "Avisar al supervisor y llamar a [anexo o teléfono interno de emergencia]. Si hay personas lesionadas, pedir atención a [organismo administrador y teléfono de rescate] o al SAMU (131).",
+            "Prestar primeros auxilios solo si se está capacitado para hacerlo.",
+            "Si el accidente es grave o fatal, suspender de inmediato la faena, evacuar si es necesario y no modificar el lugar. La empresa debe notificar de inmediato a la Inspección del Trabajo y a la SEREMI de Salud (art. 76, Ley N°16.744).",
+            "Todo accidente se denuncia al organismo administrador y se investiga para evitar que se repita (art. 71, D.S. N°44). Los incidentes peligrosos también se registran."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Para otras emergencias (sismo, incendio, fuga, evacuación) se aplica el Plan de Emergencias [código]."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s16",
+      "title": "13. Capacitación y difusión",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Antes de realizar la tarea por primera vez, cada persona recibe instrucción sobre este procedimiento y firma el registro de toma de conocimiento (Anexo 1). La instrucción se repite [una vez al año] y cada vez que el procedimiento cambie. Los registros se guardan en [ubicación o sistema] y quedan disponibles para la fiscalización (art. 72, D.S. N°44)."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s17",
+      "title": "14. Control y revisión",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "El supervisor verifica el cumplimiento mediante [observaciones de tarea / inspecciones] con una frecuencia [mensual]. Prevención de Riesgos revisa este procedimiento al menos una vez al año junto con la matriz IPER, y también cuando cambian los equipos, materiales, métodos o el lugar de trabajo, después de un accidente o incidente relacionado con la tarea, o cuando lo indique el organismo administrador, el Comité Paritario o una entidad fiscalizadora."
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s18",
+      "title": "15. Control de cambios",
+      "level": 1,
+      "optional": false,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "Versión",
+              "Fecha",
+              "Descripción del cambio",
+              "Responsable"
+            ],
+            [
+              "01",
+              "[dd-mm-aaaa]",
+              "Emisión inicial del documento.",
+              "[Nombre]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "templateSectionId": "s19",
+      "title": "16. Aprobación",
+      "level": 1,
+      "optional": false,
+      "normative": true,
+      "blocks": [
+        {
+          "type": "table",
+          "header": false,
+          "rows": [
+            [
+              "",
+              "Elaborado por",
+              "Revisado por",
+              "Aprobado por"
+            ],
+            [
+              "Nombre",
+              "[Nombre]",
+              "[Nombre]",
+              "[Nombre]"
+            ],
+            [
+              "Cargo",
+              "[Experto(a) en Prevención de Riesgos]",
+              "[Jefatura de área / CPHS / Delegado(a) de SST]",
+              "[Gerente General / Representante legal]"
+            ],
+            [
+              "Firma",
+              "",
+              "",
+              ""
+            ],
+            [
+              "Fecha",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]",
+              "[dd-mm-aaaa]"
+            ]
+          ]
+        }
+      ],
+      "normativeNote": "La aprobación deja constancia de quién autoriza el procedimiento."
+    },
+    {
+      "templateSectionId": "s20",
+      "title": "Anexo 1. Registro de toma de conocimiento",
+      "level": 1,
+      "optional": true,
+      "normative": false,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Declaro haber recibido, leído y comprendido el procedimiento [NOMBRE DE LA TAREA], código [SST-PTS-001], versión [01], y me comprometo a cumplirlo. Relator(a): [nombre]. Duración de la instrucción: [minutos]."
+        },
+        {
+          "type": "table",
+          "header": true,
+          "rows": [
+            [
+              "N°",
+              "Nombre completo",
+              "RUT",
+              "Cargo",
+              "Firma",
+              "Fecha"
+            ],
+            [
+              "1",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "2",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "3",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "4",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "5",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "6",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "7",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "8",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "9",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "10",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "11",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "12",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "13",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "14",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ],
+            [
+              "15",
+              "",
+              "",
+              "",
+              "",
+              ""
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
