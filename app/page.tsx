@@ -13,6 +13,7 @@ import frequentlyQuestions from "./components/landing/data/frequentlyQuestions";
 import infoCardsData from "./components/landing/data/infoCardsData";
 
 import { getServerData } from "@/lib/requests";
+import VideoSection from "./components/landing/VideoSection";
 
 
 const HomePage = async () => {
@@ -47,24 +48,28 @@ const HomePage = async () => {
     <>
       <HeroSection />
       <AssociatedCompanies />
+      <VideoSection videoSrc={"/videos/video-intro.mp4"} />
       <InfoCardsSection
         title={<><span className="text-secondary">Más control</span>, menos carga y mejores decisiones.</>}
         cardsData={infoCardsData}
+        revealOnScroll
       />
       <ManagementMap />
-      <PlansPricing plans={plansData} />
+      <PlansPricing plans={plansData} revealOnScroll />
       <InfoPack />
       <BannerSection
         title="Crece junto a tu organización"
         description="LifeOn evoluciona contigo. Incorpora nuevas herramientas sin cambiar de plataforma ni migrar tu información."
         buttonUrl="/precios"
+        revealOnScroll
       />
       <Comments />
-      <FrequentlyQuestions items={frequentlyQuestions} />
+      <FrequentlyQuestions items={frequentlyQuestions} revealOnScroll />
       <ContactSection 
         allSlots={allSlots} 
         title="Lleva la seguridad de tu empresa al siguiente nivel"
         description="¿Tienes dudas sobre cómo implementar el Paquete Base o los próximos módulos especializados? Elige el día y la hora que más te acomoden para una videollamada personalizada con nuestro equipo."
+        revealOnScroll
       />
     </>
   );

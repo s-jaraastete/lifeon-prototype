@@ -1,5 +1,7 @@
 import { LuCheck, LuX } from 'react-icons/lu';
 
+import Reveal from '@/app/components/landing/Reveal';
+
 type ComparisonRow = {
   feature: string;
   free: string | boolean;
@@ -103,14 +105,16 @@ const PlanComparisonTable = () => {
     <section className="w-full py-15 px-4 xl:px-0">
       <div className="max-w-325 mx-auto">
         {/* Section Header */}
-        <div className="flex flex-col items-center justify-center gap-2.5 mb-12">
-          <h2 className="text-3xl lg:text-5xl font-semibold text-base-black text-center">
-            Compara los planes en detalle
-          </h2>
-          <p className="lg:text-lg text-center text-primary-text">
-            Descubre las diferencias entre cada plan y encuentra el que mejor se adapta a las necesidades de tu organización.
-          </p>
-        </div>
+        <Reveal>
+          <div className="flex flex-col items-center justify-center gap-2.5 mb-12">
+            <h2 className="text-3xl lg:text-5xl font-semibold text-base-black text-center">
+              Compara los planes en detalle
+            </h2>
+            <p className="lg:text-lg text-center text-primary-text">
+              Descubre las diferencias entre cada plan y encuentra el que mejor se adapta a las necesidades de tu organización.
+            </p>
+          </div>
+        </Reveal>
 
         {/* Table Container */}
         <div className="bg-white rounded-[22px] border border-gray-200 overflow-hidden">

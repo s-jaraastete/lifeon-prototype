@@ -14,19 +14,17 @@ const ModuleHero = () => {
             <p className="text-lg lg:text-2xl font-semibold text-base-black">Matriz IPER</p>
           </div>
           <h1 className="text-3xl lg:text-5xl font-semibold text-base-black text-center leading-tight">
-            Gestiona tu Matriz IPER de forma centralizada y conforme al DS44
+            Gestiona tu Matriz IPER en un solo lugar y conforme al DS44
           </h1>
           <p className="lg:text-[22px] text-center text-base-black leading-tight">
-            El módulo MIPER permite identificar peligros, evaluar riesgos, definir
-            medidas de control y mantener un registro actualizado de toda la
-            gestión preventiva. Diseñado para facilitar el cumplimiento normativo
-            y entregar trazabilidad en cada etapa del proceso.
+          El módulo MIPER reúne la identificación de peligros, la evaluación de riesgos y el seguimiento de las medidas de control en un mismo registro. 
+          Deja atrás las planillas Excel con versiones perdidas y mantén el respaldo listo para auditorías y revisiones del DS44.
           </p>
         </div>
-        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row">
+        <div className="flex flex-col gap-2.5 lg:gap-4 mt-8 sm:flex-row w-full justify-center">
           <Link href="/precios">
             <button className="w-full bg-secondary text-white py-3 rounded-xl hover:bg-teal-700 transition cursor-pointer sm:w-59.25">
-              Comienza gratis ahora
+              Ver planes
             </button>
           </Link>
           <Link href="/contacto">
@@ -36,12 +34,12 @@ const ModuleHero = () => {
           </Link>
         </div>
       </div>
-      <div className="h-181 max-w-325 mx-auto relative mt-20">
+      <div className="lg:h-181 h-80 sm:h-120 lg:mt-20 mt-10 max-w-325 mx-auto relative">
         <Image
           src="/images/miper-hero-image.png"
           alt="Matriz IPER"
           fill
-          className="object-contain"
+          className="rounded-xl"
         />
       </div>
     </section>

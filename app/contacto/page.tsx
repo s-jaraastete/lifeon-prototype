@@ -12,6 +12,7 @@ const ContactPage = () => {
         description="¿Tienes dudas sobre cómo implementar el Paquete Base o los próximos módulos especializados? Elige el día y la hora que más te acomoden para una videollamada personalizada con nustro equipo."
         allSlots={allSlots}
         padding={false}
+        revealOnScroll
       />
       <ContactCards />
     </div>

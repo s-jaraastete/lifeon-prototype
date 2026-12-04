@@ -10,6 +10,7 @@ import Switch from '../ui/Switch';
 import CardSlider from './CardSlider';
 import PlanPricingCard, { PlanPricingCardProps } from './PlanPricingCard';
 import { AprIcon, DocumentacionIcon, MiperIcon, PlanificacionIcon } from './baseModules';
+import Reveal from '../landing/Reveal';
 
 // Icons
 import { LuCheck } from 'react-icons/lu';
@@ -265,7 +266,7 @@ const packToCartItem = (pack: Pack, billingPeriod: CartBillingPeriod): CartItem 
   };
 };
 
-const PlansPricing = ({ plans, compact = false }: PlansPricingProps & { compact?: boolean }) => {
+const PlansPricing = ({ plans, compact = false, revealOnScroll = false }: PlansPricingProps & { compact?: boolean; revealOnScroll?: boolean }) => {
   const router = useRouter();
   const { addItem } = useCart();
   const [billingPeriod, setBillingPeriod] = useState<CartBillingPeriod>('monthly')
@@ -312,37 +313,76 @@ const PlansPricing = ({ plans, compact = false }: PlansPricingProps & { compact?
     <section className="w-full py-15 px-4 xl:px-0">
       <div className="max-w-325 mx-auto">
         {!compact && (
-          <div className="flex flex-col items-center justify-center gap-2.5">
-            <h3 className="lg:text-2xl font-semibold text-secondary">Planes</h3>
-            <h2 className="text-3xl lg:text-5xl font-semibold text-base-black text-center">
-              Un plan para cada etapa de tu organización
-            </h2>
-            <p className="lg:text-lg text-center lg:mx-30">
-              Elige un plan y accede a los módulos esenciales para digitalizar tu
-              gestión preventiva. Tu plataforma estará preparada para incorporar
-              nuevos módulos cuando los necesites.
-            </p>
-          </div>
+          revealOnScroll ? (
+            <Reveal>
+              <div className="flex flex-col items-center justify-center gap-2.5">
+                <h3 className="lg:text-2xl font-semibold text-secondary">Planes</h3>
+                <h2 className="text-3xl lg:text-5xl font-semibold text-base-black text-center">
+                  Un plan para cada etapa de tu organización
+                </h2>
+                <p className="lg:text-lg text-center lg:mx-30">
+                  Elige un plan y accede a los módulos esenciales para digitalizar tu
+                  gestión preventiva. Tu plataforma estará preparada para incorporar
+                  nuevos módulos cuando los necesites.
+                </p>
+              </div>
+            </Reveal>
+          ) : (
+            <div className="flex flex-col items-center justify-center gap-2.5">
+              <h3 className="lg:text-2xl font-semibold text-secondary">Planes</h3>
+              <h2 className="text-3xl lg:text-5xl font-semibold text-base-black text-center">
+                Un plan para cada etapa de tu organización
+              </h2>
+              <p className="lg:text-lg text-center lg:mx-30">
+                Elige un plan y accede a los módulos esenciales para digitalizar tu
+                gestión preventiva. Tu plataforma estará preparada para incorporar
+                nuevos módulos cuando los necesites.
+              </p>
+            </div>
+          )
         )}
 
-        <div className="flex items-center justify-end gap-2 text-sm mt-12">
-          <p>
-            Anual (Ahorra un
-            <span className="text-secondary px-1">15%</span>
-            con un compromiso de un año)
-          </p>
-          <Switch
-            checked={billingPeriod === 'yearly'}
-            onChange={(checked) => {
-              setBillingPeriod(
-                checked ? 'yearly' : 'monthly'
-              )
-            }}
-            ariaLabel="Cambiar entre plan mensual y anual"
-          />
-        </div>
-
-        <CardSlider cardData={cardData} CardComponent={PlanPricingCard} />
+        {revealOnScroll ? (
+          <Reveal delay={120}>
+            <div className="flex items-center justify-end gap-2 text-sm mt-12">
+              <p>
+                Anual (Ahorra un
+                <span className="text-secondary px-1">15%</span>
+                con un compromiso de un año)
+              </p>
+              <Switch
+                checked={billingPeriod === 'yearly'}
+                onChange={(checked) => {
+                  setBillingPeriod(
+                    checked ? 'yearly' : 'monthly'
+                  )
+                }}
+                ariaLabel="Cambiar entre plan mensual y anual"
+              />
+            </div>
+            <CardSlider cardData={cardData} CardComponent={PlanPricingCard} />
+          </Reveal>
+        ) : (
+          <>
+            <div className="flex items-center justify-end gap-2 text-sm mt-12">
+              <p>
+                Anual (Ahorra un
+                <span className="text-secondary px-1">15%</span>
+                con un compromiso de un año)
+              </p>
+              <Switch
+                checked={billingPeriod === 'yearly'}
+                onChange={(checked) => {
+                  setBillingPeriod(
+                    checked ? 'yearly' : 'monthly'
+                  )
+                }}
+                ariaLabel="Cambiar entre plan mensual y anual"
+              />
+            </div>
+            <CardSlider cardData={cardData} CardComponent={PlanPricingCard} />
+          </>
+        )}
 
         <div className="mt-5.5">
           <p className="text-[10px] lg:text-xs text-secondary-text font-light text-justify">

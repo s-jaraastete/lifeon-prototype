@@ -1,6 +1,8 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { ReactNode } from 'react'
+
+import Reveal from '@/app/components/landing/Reveal';
+import EcoSystemSectionVisual from './EcoSystemSectionVisual';
 
 
 type EcoSystemProps = {
@@ -14,21 +16,27 @@ const EcoSystemSection = ({title, description, image}: EcoSystemProps) => {
     <section className="w-full py-18 px-4 xl:px-0">
       <div className="max-w-325 mx-auto flex flex-col lg:flex-row">
         <div className='w-full flex justify-center mt-10 mr-10'>
-          <Image className='object-cover w-112.5 border' src={image} alt='img-module' width={1000}  height={1000} />
+          <EcoSystemSectionVisual fallbackImage={image} />
         </div>
 
         <div className='flex flex-col justify-center'>
-          <h2 className="text-[30px] font-semibold mb-4 text-base-black lg:leading-14 lg:w-165.75 lg:text-5xl">
-            {title}
-          </h2>
-          <p className="text-lg text-primary-text lg:w-185">
-            {description}
-          </p>
-          <Link className='mt-7.5' href={"/modulos"}>
-            <button className="w-full border border-secondary text-secondary py-3 rounded-xl hover:bg-gray-300 transition cursor-pointer sm:w-59.25">
-              Conoce todos los módulos
-            </button>
-          </Link>
+          <Reveal>
+            <h2 className="text-[30px] font-semibold mb-4 text-base-black lg:leading-14 lg:w-165.75 lg:text-5xl">
+              {title}
+            </h2>
+          </Reveal>
+          <Reveal delay={100}>
+            <p className="text-lg text-primary-text lg:w-185">
+              {description}
+            </p>
+          </Reveal>
+          <Reveal delay={160}>
+            <Link href={"/modulos"}>
+              <button className="w-full border border-secondary text-secondary py-3 rounded-xl hover:bg-gray-300 transition cursor-pointer mt-7.5 sm:w-59.25">
+                Conoce todos los módulos
+              </button>
+            </Link>
+          </Reveal>
         </div>
       </div>
     </section>

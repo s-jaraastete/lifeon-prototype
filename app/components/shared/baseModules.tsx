@@ -12,7 +12,7 @@ export const BASE_MODULES = {
     renderIcon: (size: number) => <LuTable size={size} className="text-black" />,
   },
   planificacion: {
-    bgClass: "bg-red-100",
+    bgClass: "bg-module-planificacion",
     renderIcon: (size: number) => <LuChartBar size={size} className="text-black" />,
   },
   documentacion: {

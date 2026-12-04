@@ -13,10 +13,12 @@ import UserMenu from "@/app/components/ui/UserMenu";
 // Icons
 import {
   LuChevronDown,
+  LuChevronRight,
   LuMenu,
   LuUserRound,
   LuX,
 } from "react-icons/lu";
+import Image from "next/image";
 
 
 const Header = () => {
@@ -50,7 +52,24 @@ const Header = () => {
 
   const renderAuthControls = () => {
     if (status === "authenticated") {
-      return <UserMenu />;
+      return (
+      <div className="flex items-center gap-2">
+        <Link href={process.env.NEXT_PUBLIC_MIPER_MODULE_FRONTEND ?? "http://localhost:3001"} className="mr-2">
+          <button
+          className="
+            font-medium bg-primary px-2 lg:px-4 py-1 rounded-xl text-white
+            enabled:hover:bg-red-600 enabled:cursor-pointer
+            disabled:opacity-60 disabled:cursor-wait
+            transition duration-200 text-xs md:text-base
+          "
+          >
+            Ir a la plataforma
+            <LuChevronRight className="w-5 h-5 inline-block mr-1 mb-1" />
+          </button>
+        </Link>
+        <UserMenu />
+      </div>
+      );
     }
 
     return (
@@ -97,10 +116,7 @@ const Header = () => {
                 </button>
               )}
               <Link href="/">
-                <p className="text-3xl font-semibold text-primary">
-                  Life
-                  <span className="text-secondary font-extrabold">On</span>
-                </p>
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
               </Link>
             </div>
 
@@ -119,26 +135,12 @@ const Header = () => {
           <div className="max-w-325 mx-auto py-4 flex justify-between items-center">
             {pathname === "/basket" || pathname.startsWith("/checkout") ? (
               <Link href="/" className="flex items-center py-1">
-                {/* <Image
-                    src="/"
-                    alt="LifeOn"
-                    width={120}
-                    height={40}
-                    className="w-30 h-10"
-                  /> */}
-                <p className="text-3xl font-semibold text-primary">Life<span className="text-secondary font-extrabold">On</span></p>
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
               </Link>
             ) : (
               <>
                 <Link href="/" className="flex items-center">
-                  {/* <Image
-                    src="/"
-                    alt="LifeOn"
-                    width={120}
-                    height={40}
-                    className="w-30 h-10"
-                  /> */}
-                  <p className="text-3xl font-semibold text-primary">Life<span className="text-secondary font-extrabold">On</span></p>
+                  <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
                 </Link>
 
                 <nav aria-label="Main" className="flex items-center gap-6">

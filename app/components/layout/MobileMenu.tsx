@@ -144,12 +144,12 @@ const MobileMenu = ({ isOpen, onClose }: {
             </div>
 
             {/* Footer Close */}
-            <button
+            {/* <button
               onClick={onClose}
               className="mt-auto self-end text-sm text-primary-text mb-4"
             >
               CERRAR
-            </button>
+            </button> */}
           </DialogPanel>
         </div>
       </TransitionChild>

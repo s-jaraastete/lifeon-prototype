@@ -265,6 +265,13 @@ body {
   --color-emerald-900: #044E2C;
   --color-emerald-950: #011D10;
 
+  /* --- MODULES COLOR --- */
+  --color-module-miper: #D8B4FE;
+  --color-module-planificacion: #FFB5B5;
+  --color-module-documentacion: #99CAFF;
+  --color-module-apr-from: #BDE7FF;
+  --color-module-apr-to: #ADF2D3;
+
   /* --- AZURE --- */
   --color-azure-50: #F0F9FF;
   --color-azure-100: #BDE7FF;
@@ -797,5 +804,36 @@ body {
   .irl-a4-document-stack .irl-a4-sheet:last-child {
     break-after: auto;
     page-break-after: auto;
+  }
+}
+
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(1.25rem);
+}
+
+.reveal-on-scroll.is-revealed {
+  animation: reveal-up 800ms ease-out both;
+  animation-delay: var(--reveal-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-on-scroll,
+  .reveal-on-scroll.is-revealed {
+    opacity: 1;
+    transform: none;
+    animation: none;
   }
 }
