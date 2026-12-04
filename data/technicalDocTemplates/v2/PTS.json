@@ -1,0 +1,4402 @@
+{
+ "format": "template-v2",
+ "documentType": "PTS",
+ "templateVersion": 2,
+ "source": {
+  "file": "Procedimiento de Trabajo Seguro - Plantilla.docx",
+  "sha256": "24a3d591437f64a3bbf880c982764b297a11d1f2a9a4fa8f3d0fe4daeb001f22"
+ },
+ "meta": {
+  "header": [
+   {
+    "type": "table",
+    "headerRows": 0,
+    "rows": [
+     {
+      "cells": [
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "[LOGO EMPRESA]",
+            "bold": true
+           }
+          ],
+          "align": "center"
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "PROCEDIMIENTO DE TRABAJO SEGURO",
+            "bold": true
+           }
+          ],
+          "align": "center"
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "[NOMBRE DE LA TAREA]",
+            "field": {
+             "kind": "required",
+             "hint": "NOMBRE DE LA TAREA"
+            }
+           },
+           {
+            "text": " · "
+           },
+           {
+            "text": "[NOMBRE DE LA EMPRESA]",
+            "field": {
+             "kind": "required",
+             "hint": "NOMBRE DE LA EMPRESA",
+             "variable": "empresa"
+            }
+           }
+          ],
+          "align": "center"
+         }
+        ],
+        "shade": "EEF3FA"
+       },
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Código: "
+           },
+           {
+            "text": "[SST-PTS-001]",
+            "field": {
+             "kind": "required",
+             "hint": "SST-PTS-001"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Versión: "
+           },
+           {
+            "text": "[01]",
+            "field": {
+             "kind": "required",
+             "hint": "01"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Fecha: "
+           },
+           {
+            "text": "[dd-mm-aaaa]",
+            "field": {
+             "kind": "required",
+             "hint": "dd-mm-aaaa"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Página {PAGE} de {NUMPAGES}"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "colWidths": [
+     2200,
+     5280,
+     2600
+    ]
+   }
+  ],
+  "footer": [
+   {
+    "type": "paragraph",
+    "runs": [
+     {
+      "text": "Documento de uso interno de "
+     },
+     {
+      "text": "[NOMBRE DE LA EMPRESA]",
+      "field": {
+       "kind": "required",
+       "hint": "NOMBRE DE LA EMPRESA",
+       "variable": "empresa"
+      }
+     },
+     {
+      "text": ". La versión vigente está en "
+     },
+     {
+      "text": "[intranet / carpeta compartida]",
+      "field": {
+       "kind": "required",
+       "hint": "intranet / carpeta compartida"
+      }
+     },
+     {
+      "text": "; toda copia impresa se considera no controlada."
+     }
+    ],
+    "align": "center"
+   }
+  ],
+  "parts": {
+   "footer1": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Documento de uso interno de "
+      },
+      {
+       "text": "[NOMBRE DE LA EMPRESA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA EMPRESA",
+        "variable": "empresa"
+       }
+      },
+      {
+       "text": ". La versión vigente está en "
+      },
+      {
+       "text": "[intranet / carpeta compartida]",
+       "field": {
+        "kind": "required",
+        "hint": "intranet / carpeta compartida"
+       }
+      },
+      {
+       "text": "; toda copia impresa se considera no controlada."
+      }
+     ],
+     "align": "center"
+    }
+   ],
+   "header1": [
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[LOGO EMPRESA]",
+             "bold": true
+            }
+           ],
+           "align": "center"
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "PROCEDIMIENTO DE TRABAJO SEGURO",
+             "bold": true
+            }
+           ],
+           "align": "center"
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[NOMBRE DE LA TAREA]",
+             "field": {
+              "kind": "required",
+              "hint": "NOMBRE DE LA TAREA"
+             }
+            },
+            {
+             "text": " · "
+            },
+            {
+             "text": "[NOMBRE DE LA EMPRESA]",
+             "field": {
+              "kind": "required",
+              "hint": "NOMBRE DE LA EMPRESA",
+              "variable": "empresa"
+             }
+            }
+           ],
+           "align": "center"
+          }
+         ],
+         "shade": "EEF3FA"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Código: "
+            },
+            {
+             "text": "[SST-PTS-001]",
+             "field": {
+              "kind": "required",
+              "hint": "SST-PTS-001"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Versión: "
+            },
+            {
+             "text": "[01]",
+             "field": {
+              "kind": "required",
+              "hint": "01"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha: "
+            },
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Página {PAGE} de {NUMPAGES}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      2200,
+      5280,
+      2600
+     ]
+    }
+   ]
+  },
+  "code": "SST-PTS-001",
+  "version": "01",
+  "date": "dd-mm-aaaa",
+  "guidance": [
+   "[Instrucción: complete o reemplace todo el texto en gris y elimine lo que no aplique a la tarea. Borre esta nota antes de publicar.]"
+  ]
+ },
+ "front": [
+  {
+   "id": "cover-identificacion-del-procedimiento",
+   "kind": "cover",
+   "label": "",
+   "numbering": "fixed",
+   "title": "Identificación del procedimiento",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tarea o actividad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[NOMBRE DE LA TAREA]",
+             "field": {
+              "kind": "required",
+              "hint": "NOMBRE DE LA TAREA"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Área / proceso",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Área o proceso]",
+             "field": {
+              "kind": "required",
+              "hint": "Área o proceso"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Lugar(es) de trabajo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Instalación, faena o sucursal]",
+             "field": {
+              "kind": "required",
+              "hint": "Instalación, faena o sucursal"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargos que la realizan",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Cargo 1, cargo 2]",
+             "field": {
+              "kind": "required",
+              "hint": "Cargo 1, cargo 2"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Frecuencia",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Diaria / semanal / ocasional]",
+             "field": {
+              "kind": "required",
+              "hint": "Diaria / semanal / ocasional"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N° mínimo de personas",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Matriz IPER asociada",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Código y fecha de la matriz de identificación de peligros y evaluación de riesgos]",
+             "field": {
+              "kind": "required",
+              "hint": "Código y fecha de la matriz de identificación de peligros y evaluación de riesgos"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      7056
+     ],
+     "role": "keyvalue"
+    }
+   ],
+   "children": []
+  }
+ ],
+ "body": [
+  {
+   "id": "section-1",
+   "kind": "section",
+   "label": "1.",
+   "numbering": "auto",
+   "title": "Objetivo",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Establecer la forma correcta y segura de realizar "
+      },
+      {
+       "text": "[NOMBRE DE LA TAREA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA TAREA"
+       }
+      },
+      {
+       "text": ", para que quienes la ejecutan conozcan sus riesgos, las medidas que los controlan y los pasos que deben seguir. Este procedimiento forma parte de la gestión preventiva exigida por el D.S. N°44 de 2024 del Ministerio del Trabajo y Previsión Social."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-2",
+   "kind": "section",
+   "label": "2.",
+   "numbering": "auto",
+   "title": "Alcance",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Aplica a todas las personas de "
+      },
+      {
+       "text": "[NOMBRE DE LA EMPRESA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA EMPRESA",
+        "variable": "empresa"
+       }
+      },
+      {
+       "text": " y de empresas contratistas o subcontratistas que realicen esta tarea en "
+      },
+      {
+       "text": "[LUGAR / ÁREA / FAENA]",
+       "field": {
+        "kind": "required",
+        "hint": "LUGAR / ÁREA / FAENA"
+       }
+      },
+      {
+       "text": ". No incluye "
+      },
+      {
+       "text": "[ACTIVIDADES EXCLUIDAS]",
+       "field": {
+        "kind": "required",
+        "hint": "ACTIVIDADES EXCLUIDAS"
+       }
+      },
+      {
+       "text": ", que se rigen por su propio procedimiento."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-3",
+   "kind": "section",
+   "label": "3.",
+   "numbering": "auto",
+   "title": "Documentos de referencia",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Documento",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Qué regula para esta tarea",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Código del Trabajo, arts. 184 y 184 bis"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Deber del empleador de proteger la vida y salud de las personas trabajadoras; derecho a interrumpir labores ante un riesgo grave e inminente."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ley N°16.744"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Seguro social contra accidentes del trabajo y enfermedades profesionales."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "D.S. N°44/2024 MINTRAB"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Matriz de riesgos y programa preventivo (arts. 7 y 8), prelación de medidas (art. 9), máquinas y equipos (art. 10), EPP (art. 13) e información de riesgos (art. 15)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "D.S. N°594/1999 MINSAL"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Condiciones sanitarias y ambientales básicas en los lugares de trabajo, incluido el art. 98 bis sobre altas temperaturas."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ley N°20.001 y D.S. N°63/2005 MINTRAB]",
+             "field": {
+              "kind": "required",
+              "hint": "Ley N°20.001 y D.S. N°63/2005 MINTRAB"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Manejo manual de carga.]",
+             "field": {
+              "kind": "required",
+              "hint": "Manejo manual de carga."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ley N°20.096 y D.S. N°594, art. 109 a) y siguientes]",
+             "field": {
+              "kind": "required",
+              "hint": "Ley N°20.096 y D.S. N°594, art. 109 a) y siguientes"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Exposición a radiación UV de origen solar.]",
+             "field": {
+              "kind": "required",
+              "hint": "Exposición a radiación UV de origen solar."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Norma técnica, protocolo MINSAL o guía ISP]",
+             "field": {
+              "kind": "required",
+              "hint": "Norma técnica, protocolo MINSAL o guía ISP"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Indicar cuál y para qué.]",
+             "field": {
+              "kind": "required",
+              "hint": "Indicar cuál y para qué."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Reglamento Interno de Orden, Higiene y Seguridad"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Obligaciones, prohibiciones y sanciones."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Manual del fabricante / Hoja de datos de seguridad]",
+             "field": {
+              "kind": "required",
+              "hint": "Manual del fabricante / Hoja de datos de seguridad"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Equipo o sustancia utilizada.]",
+             "field": {
+              "kind": "required",
+              "hint": "Equipo o sustancia utilizada."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      4032,
+      6048
+     ]
+    }
+   ],
+   "children": [],
+   "guidance": [
+    "[Deje solo las normas que aplican a esta tarea y agregue las específicas de su rubro.]"
+   ]
+  },
+  {
+   "id": "section-4",
+   "kind": "section",
+   "label": "4.",
+   "numbering": "auto",
+   "title": "Definiciones",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Término",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Significado",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Peligro",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fuente, situación o condición que puede causar lesiones o dañar la salud."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Riesgo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Posibilidad de que una persona sufra un daño por un peligro, según la probabilidad de que ocurra y su gravedad."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Riesgo grave e inminente",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Situación que, por circunstancias objetivas, puede causar en lo inmediato un daño serio a la vida o la salud."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Medida de control",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Acción que elimina un peligro o reduce su riesgo a un nivel aceptable."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "EPP",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Elemento de protección personal."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "AST",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Análisis seguro de trabajo: revisión breve de los riesgos que hace el equipo antes de comenzar."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Término propio de la tarea]",
+             "field": {
+              "kind": "required",
+              "hint": "Término propio de la tarea"
+             },
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Definición.]",
+             "field": {
+              "kind": "required",
+              "hint": "Definición."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      2520,
+      7560
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-5",
+   "kind": "section",
+   "label": "5.",
+   "numbering": "auto",
+   "title": "Responsabilidades",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Rol",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Responsabilidad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Gerencia / administrador(a) de contrato",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aprueba el procedimiento y entrega los recursos, equipos y EPP necesarios."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Jefatura de área",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Vela por que el procedimiento se difunda, se cumpla y se mantenga al día. Autoriza a las personas que realizan la tarea."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Supervisor(a) a cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Explica el procedimiento antes de comenzar, revisa las condiciones del lugar y los EPP, controla la ejecución y detiene la tarea si aparece un riesgo no controlado."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Personas trabajadoras",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Siguen el procedimiento, usan sus EPP, revisan sus equipos antes de usarlos y avisan de inmediato cualquier condición insegura, incidente o síntoma."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Prevención de riesgos",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Asesora en la elaboración del procedimiento, revisa que sea coherente con la matriz IPER, apoya la capacitación y hace seguimiento en terreno."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[CPHS / Delegado(a) de SST]",
+             "field": {
+              "kind": "required",
+              "hint": "CPHS / Delegado(a) de SST"
+             },
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Revisa el procedimiento, observa su aplicación y propone mejoras."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      7056
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-6",
+   "kind": "section",
+   "label": "6.",
+   "numbering": "auto",
+   "title": "Requisitos de las personas que realizan la tarea",
+   "body": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Haber recibido la información de riesgos de su puesto antes de comenzar a trabajar (art. 15, D.S. N°44) y conocer este procedimiento, con registro firmado (Anexo 1)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Contar con la capacitación específica: "
+        },
+        {
+         "text": "[nombre del curso, duración y vigencia]",
+         "field": {
+          "kind": "required",
+          "hint": "nombre del curso, duración y vigencia"
+         }
+        },
+        {
+         "text": "."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Tener la autorización interna o la licencia que exige la tarea: "
+        },
+        {
+         "text": "[ej.: licencia de operador, certificación de soldador, acreditación SEC]",
+         "field": {
+          "kind": "example",
+          "hint": "ej.: licencia de operador, certificación de soldador, acreditación SEC"
+         }
+        },
+        {
+         "text": "."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "[Tener al día los exámenes ocupacionales del programa de vigilancia de la salud, si la tarea lo exige.]",
+         "field": {
+          "kind": "required",
+          "hint": "Tener al día los exámenes ocupacionales del programa de vigilancia de la salud, si la tarea lo exige."
+         }
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Antes de asignar la tarea a una persona especialmente sensible a algún riesgo (por ejemplo, embarazo, discapacidad o edad), la jefatura debe revisar con Prevención de Riesgos si se requieren medidas adicionales (art. 11, D.S. N°44)."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-7",
+   "kind": "section",
+   "label": "7.",
+   "numbering": "auto",
+   "title": "Equipos, herramientas y materiales",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Equipo / herramienta / material",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Condición o inspección requerida",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Equipo 1]",
+             "field": {
+              "kind": "required",
+              "hint": "Equipo 1"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: protecciones instaladas, parada de emergencia operativa, inspección diaria con lista de verificación]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: protecciones instaladas, parada de emergencia operativa, inspección diaria con lista de verificación"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Herramienta 1]",
+             "field": {
+              "kind": "required",
+              "hint": "Herramienta 1"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: mango sin fisuras, cable y enchufe sin daños]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: mango sin fisuras, cable y enchufe sin daños"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sustancia o material]",
+             "field": {
+              "kind": "required",
+              "hint": "Sustancia o material"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: envase rotulado, hoja de datos de seguridad disponible en el lugar]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: envase rotulado, hoja de datos de seguridad disponible en el lugar"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      4032,
+      6048
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-8",
+   "kind": "section",
+   "label": "8.",
+   "numbering": "auto",
+   "title": "Elementos de protección personal",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Los EPP se entregan sin costo para la persona trabajadora, deben estar certificados o registrados en el Instituto de Salud Pública y se usan cuando el riesgo no se ha podido eliminar o controlar con otras medidas (art. 13, D.S. N°44)."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "EPP",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Especificación / certificación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cuándo se usa",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Casco de seguridad"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Clase / tipo]",
+             "field": {
+              "kind": "required",
+              "hint": "Clase / tipo"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Toda la tarea / etapa específica]",
+             "field": {
+              "kind": "required",
+              "hint": "Toda la tarea / etapa específica"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Calzado de seguridad"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Tipo]",
+             "field": {
+              "kind": "required",
+              "hint": "Tipo"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Lentes de seguridad"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Claro / oscuro / antiempañante]",
+             "field": {
+              "kind": "required",
+              "hint": "Claro / oscuro / antiempañante"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Guantes"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Material y nivel de protección]",
+             "field": {
+              "kind": "required",
+              "hint": "Material y nivel de protección"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Protector auditivo"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Tipo y atenuación]",
+             "field": {
+              "kind": "required",
+              "hint": "Tipo y atenuación"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Otro EPP]",
+             "field": {
+              "kind": "required",
+              "hint": "Otro EPP"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      3528,
+      3528
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-9",
+   "kind": "section",
+   "label": "9.",
+   "numbering": "auto",
+   "title": "Peligros, riesgos y medidas de control",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Las medidas se definen en este orden: eliminar el riesgo, controlarlo en su fuente con medidas de ingeniería, reducirlo con medidas administrativas y procedimientos, y por último usar EPP para el riesgo que quede (art. 9, D.S. N°44). Esta tabla debe coincidir con la matriz IPER de la tarea."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Etapa",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Peligro",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Riesgo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Medidas de control",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: Traslado de materiales]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: Traslado de materiales"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Carga de más de [xx]",
+             "field": {
+              "kind": "required",
+              "hint": "Carga de más de [xx"
+             }
+            },
+            {
+             "text": " kg]"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Lesión musculoesquelética]",
+             "field": {
+              "kind": "required",
+              "hint": "Lesión musculoesquelética"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Usar carro de transporte; levantar entre dos personas; capacitación en manejo manual de carga]",
+             "field": {
+              "kind": "required",
+              "hint": "Usar carro de transporte; levantar entre dos personas; capacitación en manejo manual de carga"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Etapa 2]",
+             "field": {
+              "kind": "required",
+              "hint": "Etapa 2"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Etapa 3]",
+             "field": {
+              "kind": "required",
+              "hint": "Etapa 3"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Etapa 4]",
+             "field": {
+              "kind": "required",
+              "hint": "Etapa 4"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      2016,
+      2217,
+      2217,
+      3630
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-10",
+   "kind": "section",
+   "label": "10.",
+   "numbering": "auto",
+   "title": "Desarrollo de la tarea",
+   "body": [],
+   "children": [
+    {
+     "id": "subsection-10-1",
+     "kind": "subsection",
+     "label": "10.1",
+     "numbering": "auto",
+     "title": "Antes de comenzar",
+     "body": [
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        {
+         "runs": [
+          {
+           "text": "El supervisor revisa con el equipo este procedimiento y los riesgos del día en la charla de inicio. "
+          },
+          {
+           "text": "[Se completa el AST, si aplica.]",
+           "field": {
+            "kind": "required",
+            "hint": "Se completa el AST, si aplica."
+           }
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Verificar que el área esté despejada, ordenada, con iluminación suficiente y "
+          },
+          {
+           "text": "[delimitada con conos o cinta]",
+           "field": {
+            "kind": "required",
+            "hint": "delimitada con conos o cinta"
+           }
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Inspeccionar equipos y herramientas con la lista de verificación "
+          },
+          {
+           "text": "[código]",
+           "field": {
+            "kind": "required",
+            "hint": "código"
+           }
+          },
+          {
+           "text": ". Lo que esté dañado no se usa: se rotula \"fuera de servicio\" y se avisa a la jefatura."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Revisar el estado de los EPP y ponérselos."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Obtener los permisos de trabajo que correspondan: "
+          },
+          {
+           "text": "[trabajo en altura, trabajo en caliente, espacio confinado, intervención eléctrica]",
+           "field": {
+            "kind": "required",
+            "hint": "trabajo en altura, trabajo en caliente, espacio confinado, intervención eléctrica"
+           }
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Si la tarea se hace al aire libre, revisar las alertas del día por calor, radiación UV, lluvia o viento, y aplicar las medidas definidas para esas condiciones."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Confirmar que todos conocen la vía de evacuación, la ubicación del extintor más cercano y el punto de encuentro."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "children": []
+    },
+    {
+     "id": "subsection-10-2",
+     "kind": "subsection",
+     "label": "10.2",
+     "numbering": "auto",
+     "title": "Ejecución",
+     "body": [
+      {
+       "type": "table",
+       "headerRows": 1,
+       "rows": [
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "N°",
+               "bold": true
+              }
+             ]
+            }
+           ],
+           "shade": "1F3864"
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "Paso",
+               "bold": true
+              }
+             ]
+            }
+           ],
+           "shade": "1F3864"
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "Cómo hacerlo de forma segura / puntos críticos",
+               "bold": true
+              }
+             ]
+            }
+           ],
+           "shade": "1F3864"
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "Responsable",
+               "bold": true
+              }
+             ]
+            }
+           ],
+           "shade": "1F3864"
+          }
+         ]
+        },
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "1"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Paso]",
+               "field": {
+                "kind": "required",
+                "hint": "Paso"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Detalle y precauciones]",
+               "field": {
+                "kind": "required",
+                "hint": "Detalle y precauciones"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Cargo]",
+               "field": {
+                "kind": "required",
+                "hint": "Cargo"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "2"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Paso]",
+               "field": {
+                "kind": "required",
+                "hint": "Paso"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Detalle y precauciones]",
+               "field": {
+                "kind": "required",
+                "hint": "Detalle y precauciones"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Cargo]",
+               "field": {
+                "kind": "required",
+                "hint": "Cargo"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "3"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Paso]",
+               "field": {
+                "kind": "required",
+                "hint": "Paso"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Detalle y precauciones]",
+               "field": {
+                "kind": "required",
+                "hint": "Detalle y precauciones"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Cargo]",
+               "field": {
+                "kind": "required",
+                "hint": "Cargo"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "4"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Paso]",
+               "field": {
+                "kind": "required",
+                "hint": "Paso"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Detalle y precauciones]",
+               "field": {
+                "kind": "required",
+                "hint": "Detalle y precauciones"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Cargo]",
+               "field": {
+                "kind": "required",
+                "hint": "Cargo"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "cells": [
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "5"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Paso]",
+               "field": {
+                "kind": "required",
+                "hint": "Paso"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Detalle y precauciones]",
+               "field": {
+                "kind": "required",
+                "hint": "Detalle y precauciones"
+               }
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "blocks": [
+            {
+             "type": "paragraph",
+             "runs": [
+              {
+               "text": "[Cargo]",
+               "field": {
+                "kind": "required",
+                "hint": "Cargo"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "colWidths": [
+        604,
+        2620,
+        5040,
+        1816
+       ]
+      }
+     ],
+     "children": [],
+     "guidance": [
+      "[Describa cada paso con un verbo al inicio (ej.: \"Fijar\", \"Revisar\", \"Retirar\"). Si un paso tiene un riesgo alto, indíquelo en la columna de puntos críticos.]"
+     ]
+    },
+    {
+     "id": "subsection-10-3",
+     "kind": "subsection",
+     "label": "10.3",
+     "numbering": "auto",
+     "title": "Al terminar",
+     "body": [
+      {
+       "type": "list",
+       "ordered": true,
+       "items": [
+        {
+         "runs": [
+          {
+           "text": "Detener, desenergizar y "
+          },
+          {
+           "text": "[bloquear]",
+           "field": {
+            "kind": "required",
+            "hint": "bloquear"
+           }
+          },
+          {
+           "text": " los equipos, y guardarlos en su lugar."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Ordenar y limpiar el área. Disponer los residuos según "
+          },
+          {
+           "text": "[procedimiento de residuos]",
+           "field": {
+            "kind": "required",
+            "hint": "procedimiento de residuos"
+           }
+          },
+          {
+           "text": "."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "Informar al supervisor que la tarea terminó y cualquier novedad, falla o incidente."
+          }
+         ]
+        },
+        {
+         "runs": [
+          {
+           "text": "[Completar el registro de la tarea, si corresponde.]",
+           "field": {
+            "kind": "required",
+            "hint": "Completar el registro de la tarea, si corresponde."
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "children": []
+    }
+   ]
+  },
+  {
+   "id": "section-11",
+   "kind": "section",
+   "label": "11.",
+   "numbering": "auto",
+   "title": "Cuándo detener la tarea",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Cualquier persona debe detener la tarea y avisar a su supervisor si cambian las condiciones del lugar, falta un equipo o EPP, aparece un peligro que no está considerado en este procedimiento o no se siente en condiciones de seguir trabajando."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Ante un riesgo grave e inminente para su vida o salud, toda persona puede interrumpir sus labores y, si es necesario, abandonar el lugar. Debe informarlo a la jefatura lo antes posible y no puede sufrir ningún perjuicio por hacerlo. La empresa comunicará la suspensión a la Inspección del Trabajo (art. 184 bis del Código del Trabajo y art. 18 del D.S. N°44)."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-12",
+   "kind": "section",
+   "label": "12.",
+   "numbering": "auto",
+   "title": "Incidentes, accidentes y emergencias",
+   "body": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Detener la tarea y, si es seguro, aislar el área."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Avisar al supervisor y llamar a "
+        },
+        {
+         "text": "[anexo o teléfono interno de emergencia]",
+         "field": {
+          "kind": "required",
+          "hint": "anexo o teléfono interno de emergencia"
+         }
+        },
+        {
+         "text": ". Si hay personas lesionadas, pedir atención a "
+        },
+        {
+         "text": "[organismo administrador y teléfono de rescate]",
+         "field": {
+          "kind": "required",
+          "hint": "organismo administrador y teléfono de rescate"
+         }
+        },
+        {
+         "text": " o al SAMU (131)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Prestar primeros auxilios solo si se está capacitado para hacerlo."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Si el accidente es grave o fatal, suspender de inmediato la faena, evacuar si es necesario y no modificar el lugar. La empresa debe notificar de inmediato a la Inspección del Trabajo y a la SEREMI de Salud (art. 76, Ley N°16.744)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Todo accidente se denuncia al organismo administrador y se investiga para evitar que se repita (art. 71, D.S. N°44). Los incidentes peligrosos también se registran."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Para otras emergencias (sismo, incendio, fuga, evacuación) se aplica el Plan de Emergencias "
+      },
+      {
+       "text": "[código]",
+       "field": {
+        "kind": "required",
+        "hint": "código"
+       }
+      },
+      {
+       "text": "."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-13",
+   "kind": "section",
+   "label": "13.",
+   "numbering": "auto",
+   "title": "Capacitación y difusión",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Antes de realizar la tarea por primera vez, cada persona recibe instrucción sobre este procedimiento y firma el registro de toma de conocimiento (Anexo 1). La instrucción se repite "
+      },
+      {
+       "text": "[una vez al año]",
+       "field": {
+        "kind": "required",
+        "hint": "una vez al año"
+       }
+      },
+      {
+       "text": " y cada vez que el procedimiento cambie. Los registros se guardan en "
+      },
+      {
+       "text": "[ubicación o sistema]",
+       "field": {
+        "kind": "required",
+        "hint": "ubicación o sistema"
+       }
+      },
+      {
+       "text": " y quedan disponibles para la fiscalización (art. 72, D.S. N°44)."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-14",
+   "kind": "section",
+   "label": "14.",
+   "numbering": "auto",
+   "title": "Control y revisión",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "El supervisor verifica el cumplimiento mediante "
+      },
+      {
+       "text": "[observaciones de tarea / inspecciones]",
+       "field": {
+        "kind": "required",
+        "hint": "observaciones de tarea / inspecciones"
+       }
+      },
+      {
+       "text": " con una frecuencia "
+      },
+      {
+       "text": "[mensual]",
+       "field": {
+        "kind": "required",
+        "hint": "mensual"
+       }
+      },
+      {
+       "text": ". Prevención de Riesgos revisa este procedimiento al menos una vez al año junto con la matriz IPER, y también cuando cambian los equipos, materiales, métodos o el lugar de trabajo, después de un accidente o incidente relacionado con la tarea, o cuando lo indique el organismo administrador, el Comité Paritario o una entidad fiscalizadora."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  }
+ ],
+ "back": [
+  {
+   "id": "changelog-15",
+   "kind": "changelog",
+   "label": "15.",
+   "numbering": "auto",
+   "title": "Control de cambios",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Versión",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Descripción del cambio",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Responsable",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "01"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Emisión inicial del documento."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      1049,
+      1469,
+      5249,
+      2313
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "approval-16",
+   "kind": "approval",
+   "label": "16.",
+   "numbering": "auto",
+   "title": "Aprobación",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Elaborado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Revisado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aprobado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nombre",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Experto(a) en Prevención de Riesgos]",
+             "field": {
+              "kind": "required",
+              "hint": "Experto(a) en Prevención de Riesgos"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Jefatura de área / CPHS / Delegado(a) de SST]",
+             "field": {
+              "kind": "required",
+              "hint": "Jefatura de área / CPHS / Delegado(a) de SST"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Gerente General / Representante legal]",
+             "field": {
+              "kind": "required",
+              "hint": "Gerente General / Representante legal"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Firma",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      }
+     ],
+     "colWidths": [
+      1527,
+      2850,
+      2850,
+      2853
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-1",
+   "kind": "annex",
+   "label": "Anexo 1.",
+   "numbering": "fixed",
+   "title": "Registro de toma de conocimiento",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Declaro haber recibido, leído y comprendido el procedimiento "
+      },
+      {
+       "text": "[NOMBRE DE LA TAREA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA TAREA"
+       }
+      },
+      {
+       "text": ", código "
+      },
+      {
+       "text": "[SST-PTS-001]",
+       "field": {
+        "kind": "required",
+        "hint": "SST-PTS-001"
+       }
+      },
+      {
+       "text": ", versión "
+      },
+      {
+       "text": "[01]",
+       "field": {
+        "kind": "required",
+        "hint": "01"
+       }
+      },
+      {
+       "text": ", y me comprometo a cumplirlo. Relator(a): "
+      },
+      {
+       "text": "[nombre]",
+       "field": {
+        "kind": "required",
+        "hint": "nombre"
+       }
+      },
+      {
+       "text": ". Duración de la instrucción: "
+      },
+      {
+       "text": "[minutos]",
+       "field": {
+        "kind": "required",
+        "hint": "minutos"
+       }
+      },
+      {
+       "text": "."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N°",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nombre completo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "RUT",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Firma",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "3"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "4"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "6"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "7"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "8"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "9"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "10"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "11"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "12"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "13"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "14"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      }
+     ],
+     "colWidths": [
+      570,
+      3043,
+      1616,
+      1901,
+      1711,
+      1239
+     ]
+    }
+   ],
+   "children": []
+  }
+ ]
+}

@@ -1,0 +1,8220 @@
+{
+ "format": "template-v2",
+ "documentType": "PlanEmergencia",
+ "templateVersion": 2,
+ "source": {
+  "file": "Plan de Emergencias - Plantilla.docx",
+  "sha256": "997b9746dc038962e12bcaa74ea550b559d82c435f49456f0faec1d9a9382d91"
+ },
+ "meta": {
+  "header": [
+   {
+    "type": "table",
+    "headerRows": 0,
+    "rows": [
+     {
+      "cells": [
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "[LOGO EMPRESA]",
+            "bold": true
+           }
+          ],
+          "align": "center"
+         }
+        ]
+       },
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "PLAN DE EMERGENCIAS",
+            "bold": true
+           }
+          ],
+          "align": "center"
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "[NOMBRE DEL CENTRO DE TRABAJO]",
+            "field": {
+             "kind": "required",
+             "hint": "NOMBRE DEL CENTRO DE TRABAJO"
+            }
+           },
+           {
+            "text": " · "
+           },
+           {
+            "text": "[NOMBRE DE LA EMPRESA]",
+            "field": {
+             "kind": "required",
+             "hint": "NOMBRE DE LA EMPRESA",
+             "variable": "empresa"
+            }
+           }
+          ],
+          "align": "center"
+         }
+        ],
+        "shade": "EEF3FA"
+       },
+       {
+        "blocks": [
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Código: "
+           },
+           {
+            "text": "[SST-PE-001]",
+            "field": {
+             "kind": "required",
+             "hint": "SST-PE-001"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Versión: "
+           },
+           {
+            "text": "[01]",
+            "field": {
+             "kind": "required",
+             "hint": "01"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Fecha: "
+           },
+           {
+            "text": "[dd-mm-aaaa]",
+            "field": {
+             "kind": "required",
+             "hint": "dd-mm-aaaa"
+            }
+           }
+          ]
+         },
+         {
+          "type": "paragraph",
+          "runs": [
+           {
+            "text": "Página {PAGE} de {NUMPAGES}"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "colWidths": [
+     2200,
+     5280,
+     2600
+    ]
+   }
+  ],
+  "footer": [
+   {
+    "type": "paragraph",
+    "runs": [
+     {
+      "text": "Documento de uso interno de "
+     },
+     {
+      "text": "[NOMBRE DE LA EMPRESA]",
+      "field": {
+       "kind": "required",
+       "hint": "NOMBRE DE LA EMPRESA",
+       "variable": "empresa"
+      }
+     },
+     {
+      "text": ". La versión vigente está en "
+     },
+     {
+      "text": "[intranet / carpeta compartida]",
+      "field": {
+       "kind": "required",
+       "hint": "intranet / carpeta compartida"
+      }
+     },
+     {
+      "text": "; toda copia impresa se considera no controlada."
+     }
+    ],
+    "align": "center"
+   }
+  ],
+  "parts": {
+   "footer1": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Documento de uso interno de "
+      },
+      {
+       "text": "[NOMBRE DE LA EMPRESA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA EMPRESA",
+        "variable": "empresa"
+       }
+      },
+      {
+       "text": ". La versión vigente está en "
+      },
+      {
+       "text": "[intranet / carpeta compartida]",
+       "field": {
+        "kind": "required",
+        "hint": "intranet / carpeta compartida"
+       }
+      },
+      {
+       "text": "; toda copia impresa se considera no controlada."
+      }
+     ],
+     "align": "center"
+    }
+   ],
+   "header1": [
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[LOGO EMPRESA]",
+             "bold": true
+            }
+           ],
+           "align": "center"
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "PLAN DE EMERGENCIAS",
+             "bold": true
+            }
+           ],
+           "align": "center"
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[NOMBRE DEL CENTRO DE TRABAJO]",
+             "field": {
+              "kind": "required",
+              "hint": "NOMBRE DEL CENTRO DE TRABAJO"
+             }
+            },
+            {
+             "text": " · "
+            },
+            {
+             "text": "[NOMBRE DE LA EMPRESA]",
+             "field": {
+              "kind": "required",
+              "hint": "NOMBRE DE LA EMPRESA",
+              "variable": "empresa"
+             }
+            }
+           ],
+           "align": "center"
+          }
+         ],
+         "shade": "EEF3FA"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Código: "
+            },
+            {
+             "text": "[SST-PE-001]",
+             "field": {
+              "kind": "required",
+              "hint": "SST-PE-001"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Versión: "
+            },
+            {
+             "text": "[01]",
+             "field": {
+              "kind": "required",
+              "hint": "01"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha: "
+            },
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          },
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Página {PAGE} de {NUMPAGES}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      2200,
+      5280,
+      2600
+     ]
+    }
+   ]
+  },
+  "code": "SST-PE-001",
+  "version": "01",
+  "date": "dd-mm-aaaa",
+  "guidance": [
+   "[Instrucción: elabore un plan por cada centro de trabajo. Complete el texto en gris, elimine las amenazas y procedimientos que no apliquen y adjunte el plano de evacuación. Borre esta nota antes de publicar.]"
+  ]
+ },
+ "front": [],
+ "body": [
+  {
+   "id": "section-1",
+   "kind": "section",
+   "label": "1.",
+   "numbering": "auto",
+   "title": "Objetivo",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Definir cómo "
+      },
+      {
+       "text": "[NOMBRE DE LA EMPRESA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA EMPRESA",
+        "variable": "empresa"
+       }
+      },
+      {
+       "text": " previene, enfrenta y se recupera de las emergencias, catástrofes y desastres que pueden afectar a "
+      },
+      {
+       "text": "[NOMBRE DEL CENTRO DE TRABAJO]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DEL CENTRO DE TRABAJO"
+       }
+      },
+      {
+       "text": ", para proteger la vida y la salud de las personas trabajadoras, contratistas y visitas, y reducir los daños a las instalaciones y al medio ambiente."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Este documento corresponde al plan de gestión, reducción y respuesta de riesgos en caso de emergencias, catástrofes o desastres que exige el artículo 19 del D.S. N°44 de 2024 del Ministerio del Trabajo y Previsión Social."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-2",
+   "kind": "section",
+   "label": "2.",
+   "numbering": "auto",
+   "title": "Alcance",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Aplica a todas las personas que se encuentren en "
+      },
+      {
+       "text": "[NOMBRE DEL CENTRO DE TRABAJO]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DEL CENTRO DE TRABAJO"
+       }
+      },
+      {
+       "text": ", ubicado en "
+      },
+      {
+       "text": "[DIRECCIÓN]",
+       "field": {
+        "kind": "required",
+        "hint": "DIRECCIÓN"
+       }
+      },
+      {
+       "text": ", en todos los turnos: personal propio, contratistas, subcontratistas, personal de servicios transitorios, proveedores y visitas."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-3",
+   "kind": "section",
+   "label": "3.",
+   "numbering": "auto",
+   "title": "Marco normativo",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Norma o documento",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Materia",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Código del Trabajo, arts. 184 y 184 bis"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Deber de protección y actuación ante riesgo grave e inminente o ante emergencias, catástrofes o desastres."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ley N°16.744, art. 76"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Notificación de accidentes del trabajo graves y fatales."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "D.S. N°44/2024 MINTRAB, arts. 18, 19 y 20"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Riesgo grave e inminente, plan de emergencias con simulacro anual y coordinación entre empresas que comparten un lugar de trabajo."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ley N°21.364"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Sistema Nacional de Prevención y Respuesta ante Desastres (SINAPRED)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Guía para la implementación del Plan para la Reducción del Riesgo de Desastres en Centros de Trabajo (SENAPRED)"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Metodología de diagnóstico, planificación y respuesta. Las micro, pequeñas y medianas empresas pueden usar la guía MIPYME de la Subsecretaría de Previsión Social."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "D.S. N°594/1999 MINSAL"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Condiciones sanitarias y ambientales básicas, extintores (arts. 44 a 52) y altas temperaturas (art. 98 bis)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "D.S. N°44/2015 MINECON"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Requisitos de seguridad y rotulación de extintores portátiles."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[D.S. N°43/2015 MINSAL]",
+             "field": {
+              "kind": "required",
+              "hint": "D.S. N°43/2015 MINSAL"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Almacenamiento de sustancias peligrosas, si aplica.]",
+             "field": {
+              "kind": "required",
+              "hint": "Almacenamiento de sustancias peligrosas, si aplica."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ley N°21.156]",
+             "field": {
+              "kind": "required",
+              "hint": "Ley N°21.156"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Desfibriladores externos automáticos en los establecimientos que la ley indica, si aplica.]",
+             "field": {
+              "kind": "required",
+              "hint": "Desfibriladores externos automáticos en los establecimientos que la ley indica, si aplica."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Otra norma sectorial]",
+             "field": {
+              "kind": "required",
+              "hint": "Otra norma sectorial"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: reglamento SEC, normativa de faenas mineras o portuarias.]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: reglamento SEC, normativa de faenas mineras o portuarias."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      4536,
+      5544
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-4",
+   "kind": "section",
+   "label": "4.",
+   "numbering": "auto",
+   "title": "Definiciones",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Término",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Significado",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Amenaza",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Evento de origen natural o humano que puede causar daño a las personas, las instalaciones o el entorno (sismo, incendio, inundación, etc.)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Vulnerabilidad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Condición que hace más probable o más grave el daño frente a una amenaza (por ejemplo, salidas obstruidas o personal sin capacitación)."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Emergencia",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Situación que altera el funcionamiento normal y requiere actuar de inmediato para proteger a las personas."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Riesgo grave e inminente",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Situación que, por circunstancias objetivas, puede causar en lo inmediato un daño serio a la vida o la salud."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Evacuación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Salida ordenada de las personas desde un lugar de peligro hacia una zona de seguridad."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Zona de seguridad / punto de encuentro",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Lugar definido y señalizado donde se reúnen las personas evacuadas para su conteo."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Vía de evacuación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Recorrido continuo, señalizado y sin obstáculos hacia una salida o zona de seguridad."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      7056
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-5",
+   "kind": "section",
+   "label": "5.",
+   "numbering": "auto",
+   "title": "Antecedentes del centro de trabajo",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Razón social / RUT",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[RAZÓN SOCIAL]",
+             "field": {
+              "kind": "required",
+              "hint": "RAZÓN SOCIAL"
+             }
+            },
+            {
+             "text": " / "
+            },
+            {
+             "text": "[XX.XXX.XXX-X]",
+             "field": {
+              "kind": "required",
+              "hint": "XX.XXX.XXX-X"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Centro de trabajo y dirección",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            },
+            {
+             "text": " / "
+            },
+            {
+             "text": "[Dirección, comuna, región]",
+             "field": {
+              "kind": "required",
+              "hint": "Dirección, comuna, región"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Actividad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Giro o actividad principal]",
+             "field": {
+              "kind": "required",
+              "hint": "Giro o actividad principal"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tipo de construcción y pisos",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: hormigón armado, 3 pisos y 1 subterráneo]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: hormigón armado, 3 pisos y 1 subterráneo"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Superficie",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[m²]",
+             "field": {
+              "kind": "required",
+              "hint": "m²"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Turnos y horarios",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: lunes a viernes 08:00 a 18:00; turno noche 22:00 a 06:00]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: lunes a viernes 08:00 a 18:00; turno noche 22:00 a 06:00"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N° de personas por turno",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Propias: N° / contratistas: N° / visitas promedio: N°]",
+             "field": {
+              "kind": "required",
+              "hint": "Propias: N° / contratistas: N° / visitas promedio: N°"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Personas que requieren apoyo para evacuar",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N° y ubicación habitual, sin datos de salud. Ej.: movilidad reducida, embarazo avanzado]",
+             "field": {
+              "kind": "required",
+              "hint": "N° y ubicación habitual, sin datos de salud. Ej.: movilidad reducida, embarazo avanzado"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Otras empresas en el mismo lugar",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre de contratistas o empresas vecinas con las que se coordina este plan]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre de contratistas o empresas vecinas con las que se coordina este plan"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Organismo administrador",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[ACHS / IST / Mutual de Seguridad CChC / ISL]",
+             "field": {
+              "kind": "required",
+              "hint": "ACHS / IST / Mutual de Seguridad CChC / ISL"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Zona costera / zona de interfaz forestal",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí / No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí / No"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3528,
+      6552
+     ],
+     "role": "keyvalue"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-6",
+   "kind": "section",
+   "label": "6.",
+   "numbering": "auto",
+   "title": "Diagnóstico de amenazas y vulnerabilidades",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "El diagnóstico se basa en la historia del lugar, la matriz IPER, las inspecciones y la información de SENAPRED y del municipio. Se actualiza cada vez que cambien las instalaciones o los procesos."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Amenaza",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aplica",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Prob.",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cons.",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nivel",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Medidas para reducir el riesgo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Sismo"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Anclar estanterías y equipos; revisar estructura]",
+             "field": {
+              "kind": "required",
+              "hint": "Anclar estanterías y equipos; revisar estructura"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tsunami"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ruta a zona segura definida por SENAPRED]",
+             "field": {
+              "kind": "required",
+              "hint": "Ruta a zona segura definida por SENAPRED"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Incendio"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Mantención de instalaciones eléctricas; control de inflamables]",
+             "field": {
+              "kind": "required",
+              "hint": "Mantención de instalaciones eléctricas; control de inflamables"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Incendio forestal"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Cortafuegos; limpieza de pastizales]",
+             "field": {
+              "kind": "required",
+              "hint": "Cortafuegos; limpieza de pastizales"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Altas temperaturas"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sombra, agua fresca, pausas y reprogramación de tareas]",
+             "field": {
+              "kind": "required",
+              "hint": "Sombra, agua fresca, pausas y reprogramación de tareas"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Lluvias, inundaciones, viento"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Limpieza de canaletas; fijar objetos sueltos]",
+             "field": {
+              "kind": "required",
+              "hint": "Limpieza de canaletas; fijar objetos sueltos"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fuga de gas o derrame de sustancias"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Detectores; kits antiderrames; HDS disponibles]",
+             "field": {
+              "kind": "required",
+              "hint": "Detectores; kits antiderrames; HDS disponibles"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Corte de energía"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Luces de emergencia; generador]",
+             "field": {
+              "kind": "required",
+              "hint": "Luces de emergencia; generador"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Asalto o violencia externa"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Control de acceso; protocolo de violencia externa]",
+             "field": {
+              "kind": "required",
+              "hint": "Control de acceso; protocolo de violencia externa"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aviso de artefacto explosivo"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Protocolo de recepción de llamadas]",
+             "field": {
+              "kind": "required",
+              "hint": "Protocolo de recepción de llamadas"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Emergencia médica / accidente grave"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Botiquín; DEA; brigada de primeros auxilios]",
+             "field": {
+              "kind": "required",
+              "hint": "Botiquín; DEA; brigada de primeros auxilios"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Erupción volcánica / aluvión / otra]",
+             "field": {
+              "kind": "required",
+              "hint": "Erupción volcánica / aluvión / otra"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Sí/No]",
+             "field": {
+              "kind": "required",
+              "hint": "Sí/No"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      1008,
+      806,
+      806,
+      806,
+      3630
+     ]
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Vulnerabilidades detectadas:",
+       "bold": true
+      },
+      {
+       "text": " "
+      },
+      {
+       "text": "[Ej.: una sola salida en el segundo piso; extintores sin mantención; personal de turno noche sin capacitación; bodega de inflamables cerca del comedor]",
+       "field": {
+        "kind": "example",
+        "hint": "Ej.: una sola salida en el segundo piso; extintores sin mantención; personal de turno noche sin capacitación; bodega de inflamables cerca del comedor"
+       }
+      },
+      {
+       "text": ". Cada vulnerabilidad debe tener una acción en el programa de trabajo preventivo, con responsable y plazo."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": [],
+   "guidance": [
+    "[Probabilidad y consecuencia: Baja (1), Media (2), Alta (3). Nivel de riesgo = probabilidad × consecuencia. Elimine las filas que no apliquen.]"
+   ]
+  },
+  {
+   "id": "section-7",
+   "kind": "section",
+   "label": "7.",
+   "numbering": "auto",
+   "title": "Recursos para emergencias",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Recurso",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cantidad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ubicación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Última revisión / mantención",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Extintores "
+            },
+            {
+             "text": "[PQS / CO₂ / agua / clase K]",
+             "field": {
+              "kind": "required",
+              "hint": "PQS / CO₂ / agua / clase K"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ver plano]",
+             "field": {
+              "kind": "required",
+              "hint": "Ver plano"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Red húmeda / red seca"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Sistema de alarma y detectores de humo"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Luces de emergencia"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Botiquín de primeros auxilios"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Desfibrilador externo automático (DEA)"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Camilla / silla de evacuación"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Kit antiderrames"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[N°]",
+             "field": {
+              "kind": "required",
+              "hint": "N°"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Señalética de evacuación y zonas de seguridad"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "—"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Todo el recinto]",
+             "field": {
+              "kind": "required",
+              "hint": "Todo el recinto"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3830,
+      1209,
+      2520,
+      2521
+     ]
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Los extintores se mantienen visibles, señalizados, sin obstáculos y con su mantención preventiva al día, al menos una vez al año, por un servicio técnico autorizado. Además, se revisan visualmente cada "
+      },
+      {
+       "text": "[mes]",
+       "field": {
+        "kind": "required",
+        "hint": "mes"
+       }
+      },
+      {
+       "text": " (Anexo 4)."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-8",
+   "kind": "section",
+   "label": "8.",
+   "numbering": "auto",
+   "title": "Organización para emergencias",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "El plan es dirigido por un Comité de Gestión del Riesgo de Desastres del centro de trabajo, en el que participa al menos un integrante del "
+      },
+      {
+       "text": "[Comité Paritario de Higiene y Seguridad / Delegado de SST]",
+       "field": {
+        "kind": "required",
+        "hint": "Comité Paritario de Higiene y Seguridad / Delegado de SST"
+       }
+      },
+      {
+       "text": ". Cada rol tiene un titular y un suplente por turno."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Rol",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Titular",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Suplente",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Teléfono / anexo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Líder de emergencia"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Coordinador(a) de "
+            },
+            {
+             "text": "[piso / área 1]",
+             "field": {
+              "kind": "required",
+              "hint": "piso / área 1"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Coordinador(a) de "
+            },
+            {
+             "text": "[piso / área 2]",
+             "field": {
+              "kind": "required",
+              "hint": "piso / área 2"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Brigada de primeros auxilios"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombres]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombres"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombres]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombres"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Brigada de uso de extintores"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombres]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombres"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombres]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombres"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Corte de suministros (energía, gas, agua)"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Apoyo a personas con movilidad reducida"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Comunicaciones y portería"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3628,
+      2217,
+      2217,
+      2018
+     ]
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Rol",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Antes",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Durante",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Después",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Líder de emergencia",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Mantiene el plan al día, organiza capacitaciones y simulacros."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Evalúa la situación, da la orden de evacuar y se comunica con Bomberos, Carabineros o SAMU."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Autoriza el regreso, informa a la gerencia y organiza la evaluación del evento."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Coordinadores de área",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Revisan que las vías de evacuación estén despejadas y conocen la nómina de su área."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Guían la evacuación, revisan que no quede nadie (baños, bodegas, salas) y llevan al grupo a la zona de seguridad."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cuentan a las personas e informan al líder quién falta."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Brigadas",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Se capacitan y revisan sus equipos (botiquín, extintores)."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Atienden a lesionados o atacan un fuego incipiente sin exponerse."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Reponen materiales y reportan lo ocurrido."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Personas trabajadoras",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Conocen las vías, la alarma y su zona de seguridad."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Siguen las instrucciones, no corren y no regresan por objetos."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Permanecen en la zona de seguridad hasta que el líder lo indique."
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      2217,
+      2620,
+      2822,
+      2421
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-9",
+   "kind": "section",
+   "label": "9.",
+   "numbering": "auto",
+   "title": "Alarma y comunicaciones",
+   "body": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Señal de alarma: "
+        },
+        {
+         "text": "[Ej.: sirena continua de 30 segundos / timbre intermitente / aviso por altoparlante]",
+         "field": {
+          "kind": "example",
+          "hint": "Ej.: sirena continua de 30 segundos / timbre intermitente / aviso por altoparlante"
+         }
+        },
+        {
+         "text": ". Señal de fin de la emergencia: "
+        },
+        {
+         "text": "[describir]",
+         "field": {
+          "kind": "required",
+          "hint": "describir"
+         }
+        },
+        {
+         "text": "."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Quien detecte una emergencia avisa de inmediato al líder de emergencia o a portería al "
+        },
+        {
+         "text": "[anexo]",
+         "field": {
+          "kind": "required",
+          "hint": "anexo"
+         }
+        },
+        {
+         "text": ", indicando qué ocurre, dónde y si hay personas lesionadas."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Solo el líder de emergencia o su suplente da la orden de evacuar, salvo que el peligro sea evidente."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Portería "
+        },
+        {
+         "text": "[o recepción]",
+         "field": {
+          "kind": "required",
+          "hint": "o recepción"
+         }
+        },
+        {
+         "text": " lleva el registro diario de visitas y contratistas para el conteo."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Servicio",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Teléfono",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ambulancia (SAMU)"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "131"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Bomberos"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "132"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Carabineros"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "133"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Policía de Investigaciones"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "134"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Organismo administrador: "
+            },
+            {
+             "text": "[nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Teléfono de rescate]",
+             "field": {
+              "kind": "required",
+              "hint": "Teléfono de rescate"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Empresa de gas / electricidad / agua]",
+             "field": {
+              "kind": "required",
+              "hint": "Empresa de gas / electricidad / agua"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Teléfono de emergencias]",
+             "field": {
+              "kind": "required",
+              "hint": "Teléfono de emergencias"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Municipalidad / SENAPRED regional]",
+             "field": {
+              "kind": "required",
+              "hint": "Municipalidad / SENAPRED regional"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Teléfono]",
+             "field": {
+              "kind": "required",
+              "hint": "Teléfono"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      6048,
+      4032
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-10",
+   "kind": "section",
+   "label": "10.",
+   "numbering": "auto",
+   "title": "Procedimiento general de evacuación",
+   "body": [
+    {
+     "type": "list",
+     "ordered": true,
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Al escuchar la alarma o la orden de evacuar, detenga su trabajo, apague o deje en condición segura los equipos y siga las instrucciones de su coordinador(a)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Salga caminando rápido, sin correr, por la vía de evacuación señalizada. Use las escaleras, nunca el ascensor."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "No regrese a buscar objetos personales. Si hay humo, avance agachado(a) y cubra nariz y boca."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Las visitas y contratistas salen acompañados por la persona que los recibió o por el coordinador(a) del área."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Las personas que requieren apoyo salen con su acompañante asignado(a)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Diríjase a la zona de seguridad "
+        },
+        {
+         "text": "[nombre o ubicación]",
+         "field": {
+          "kind": "required",
+          "hint": "nombre o ubicación"
+         }
+        },
+        {
+         "text": " y espere el conteo."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Nadie vuelve a ingresar hasta que el líder de emergencia lo autorice. Las labores solo se reanudan cuando existan condiciones seguras (art. 18, D.S. N°44)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Si la autoridad ordena evacuar el lugar por una emergencia, catástrofe o desastre, las labores se suspenden de inmediato y se evacúa a todas las personas."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-11",
+   "kind": "section",
+   "label": "11.",
+   "numbering": "auto",
+   "title": "Procedimientos según el tipo de emergencia",
+   "body": [],
+   "children": [
+    {
+     "id": "subsection-11-1",
+     "kind": "subsection",
+     "label": "11.1",
+     "numbering": "auto",
+     "title": "Sismo",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-durante",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Durante",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Mantenga la calma y aléjese de ventanas, estanterías y objetos que puedan caer."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Agáchese, cúbrase y afírmese junto a una estructura firme o bajo un mueble resistente."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "No corra hacia las salidas mientras dure el movimiento. Si opera una máquina y es seguro, deténgala."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "subheading-despues",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Después",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Evacúe a la zona de seguridad cuando lo indique el líder, o antes si hay daños evidentes."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si sospecha una fuga de gas, no encienda fósforos ni accione interruptores."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si el sismo fue tan fuerte que costó mantenerse en pie, o SENAPRED emite una alerta de tsunami, el centro de trabajo costero evacúa de inmediato hacia "
+            },
+            {
+             "text": "[zona segura definida por SENAPRED]",
+             "field": {
+              "kind": "required",
+              "hint": "zona segura definida por SENAPRED"
+             }
+            },
+            {
+             "text": "."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-2",
+     "kind": "subsection",
+     "label": "11.2",
+     "numbering": "auto",
+     "title": "Incendio",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-quien-detecte-el-fuego",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Quien detecte el fuego",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Active la alarma y avise al líder de emergencia."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si está capacitado(a), el fuego es pequeño y tiene una salida a su espalda, use el extintor adecuado. Si no lo controla en pocos segundos, retírese."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Cierre puertas al salir, sin llave, para retardar el avance del fuego y el humo."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "subheading-lider-de-emergencia",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Líder de emergencia",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Ordena la evacuación y llama a Bomberos (132)."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Dispone el corte de energía y gas si es seguro hacerlo."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Recibe a Bomberos con la información del lugar, el plano y las personas que faltan."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-3",
+     "kind": "subsection",
+     "label": "11.3",
+     "numbering": "auto",
+     "title": "Fuga de gas o derrame de sustancias peligrosas",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Aléjese del lugar y avise de inmediato. No accione interruptores ni use equipos que generen chispas."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si es seguro, corte el suministro y ventile."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Para derrames, consulte la hoja de datos de seguridad y use el kit antiderrames solo con los EPP indicados."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si la fuga o el derrame no se controla, evacúe y llame a Bomberos (132)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-4",
+     "kind": "subsection",
+     "label": "11.4",
+     "numbering": "auto",
+     "title": "Altas temperaturas",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-prevencion",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Prevención",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Una persona designada revisa a diario las alertas por calor de la Dirección Meteorológica de Chile y de SENAPRED, e informa a las jefaturas y al personal (art. 98 bis, D.S. N°594)."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Las tareas expuestas al calor están identificadas y evaluadas en la matriz IPER, con medidas definidas: agua fresca disponible, sombra, pausas, ropa adecuada y tareas pesadas en las horas de menor temperatura."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Las personas que recién se incorporan a trabajos expuestos al calor se aclimatan de forma gradual."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      },
+      {
+       "id": "subheading-ante-sintomas",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Ante síntomas",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Si alguien presenta mareo, dolor de cabeza, náuseas, confusión o deja de sudar, llévelo a la sombra, aflójele la ropa, enfríelo con agua y avise de inmediato."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si está confuso(a) o pierde el conocimiento, llame al 131 o al organismo administrador. Puede ser un golpe de calor."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-5",
+     "kind": "subsection",
+     "label": "11.5",
+     "numbering": "auto",
+     "title": "Incendio forestal (zonas de interfaz)",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-2",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Siga las alertas de SENAPRED y las órdenes de la autoridad."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si se ordena evacuar, suspenda las labores y evacúe por la ruta definida: "
+            },
+            {
+             "text": "[ruta y destino]",
+             "field": {
+              "kind": "required",
+              "hint": "ruta y destino"
+             }
+            },
+            {
+             "text": "."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si hay humo en el ambiente, reduzca o suspenda el trabajo al aire libre."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-6",
+     "kind": "subsection",
+     "label": "11.6",
+     "numbering": "auto",
+     "title": "Lluvias intensas, inundación o viento fuerte",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-3",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Revise las alertas meteorológicas y asegure techos, objetos sueltos y materiales al aire libre."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Corte la energía en las zonas inundadas y no transite por áreas con agua sobre cables o equipos eléctricos."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Suspenda los trabajos en altura y con grúas cuando el viento supere "
+            },
+            {
+             "text": "[xx km/h]",
+             "field": {
+              "kind": "required",
+              "hint": "xx km/h"
+             }
+            },
+            {
+             "text": "."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-7",
+     "kind": "subsection",
+     "label": "11.7",
+     "numbering": "auto",
+     "title": "Asalto o violencia externa",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-4",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "No oponga resistencia, siga las instrucciones y evite movimientos bruscos."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Cuando sea seguro, llame a Carabineros (133) y avise a la jefatura."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "No toque nada en el lugar hasta que llegue la policía."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "La empresa ofrecerá apoyo psicológico a las personas afectadas a través del organismo administrador y aplicará el protocolo de prevención de la violencia en el trabajo (Ley N°21.643)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-8",
+     "kind": "subsection",
+     "label": "11.8",
+     "numbering": "auto",
+     "title": "Aviso de artefacto explosivo",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-5",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Quien reciba el aviso anota la hora, lo que se dijo y las características de la voz, y avisa al líder de emergencia."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Ante un objeto sospechoso, no lo toque ni lo mueva. Aleje a las personas."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "El líder ordena la evacuación y llama a Carabineros (133)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-9",
+     "kind": "subsection",
+     "label": "11.9",
+     "numbering": "auto",
+     "title": "Corte de energía",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-6",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Detenga los equipos de forma segura y espere instrucciones."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Verifique que nadie haya quedado atrapado en ascensores o espacios cerrados."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "No conecte equipos de forma provisoria sin autorización de mantención."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "id": "subsection-11-10",
+     "kind": "subsection",
+     "label": "11.10",
+     "numbering": "auto",
+     "title": "Emergencia médica, accidente grave o fatal",
+     "body": [],
+     "children": [
+      {
+       "id": "subheading-que-hacer-7",
+       "kind": "subheading",
+       "label": "",
+       "numbering": "fixed",
+       "title": "Qué hacer",
+       "body": [
+        {
+         "type": "list",
+         "ordered": false,
+         "items": [
+          {
+           "runs": [
+            {
+             "text": "Avise al líder y a la brigada de primeros auxilios. Llame al organismo administrador o al 131."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si la persona no responde y no respira con normalidad, inicie reanimación y use el DEA si está disponible."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "Si el accidente es grave o fatal, se suspende de inmediato la faena, se evacúa si es necesario y no se modifica el lugar."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "La empresa notifica de inmediato a la Inspección del Trabajo y a la SEREMI de Salud, y denuncia el accidente al organismo administrador (art. 76, Ley N°16.744)."
+            }
+           ]
+          },
+          {
+           "runs": [
+            {
+             "text": "El Comité Paritario sesiona en forma extraordinaria (art. 39, D.S. N°44)."
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "children": []
+      }
+     ]
+    }
+   ],
+   "guidance": [
+    "[Mantenga solo los procedimientos de las amenazas que aplican según el diagnóstico de la sección 6.]"
+   ]
+  },
+  {
+   "id": "section-12",
+   "kind": "section",
+   "label": "12.",
+   "numbering": "auto",
+   "title": "Riesgo grave e inminente",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Si en el lugar de trabajo surge un riesgo grave e inminente, la empresa informa de inmediato a las personas afectadas y las medidas adoptadas. Si el riesgo no se puede eliminar o atenuar, suspende las faenas y evacúa. Toda persona puede interrumpir sus labores y abandonar el lugar si considera, por motivos razonables, que continuar implica un riesgo grave e inminente para su vida o salud; debe avisar a su jefatura lo antes posible y no puede sufrir perjuicio por ello. La empresa informa la suspensión a la Inspección del Trabajo y revisa este plan y el programa preventivo (arts. 18 y 19, D.S. N°44)."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-13",
+   "kind": "section",
+   "label": "13.",
+   "numbering": "auto",
+   "title": "Coordinación con otras empresas",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Cuando en este centro de trabajo presten servicios contratistas, subcontratistas u otras empresas, "
+      },
+      {
+       "text": "[NOMBRE DE LA EMPRESA]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DE LA EMPRESA",
+        "variable": "empresa"
+       }
+      },
+      {
+       "text": " les entrega este plan, se informa de sus propios planes de emergencia y acuerda con ellas las vías de evacuación, las alarmas, las zonas de seguridad y el conteo de su personal (art. 20, D.S. N°44). "
+      },
+      {
+       "text": "[Registrar los acuerdos en el acta de coordinación.]",
+       "field": {
+        "kind": "required",
+        "hint": "Registrar los acuerdos en el acta de coordinación."
+       }
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-14",
+   "kind": "section",
+   "label": "14.",
+   "numbering": "auto",
+   "title": "Capacitación, simulacros y difusión",
+   "body": [
+    {
+     "type": "list",
+     "ordered": false,
+     "items": [
+      {
+       "runs": [
+        {
+         "text": "Todas las personas conocen este plan en su inducción. La capacitación periódica en prevención de riesgos incluye el plan de emergencias y el uso de extintores (art. 16, D.S. N°44)."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Las brigadas reciben capacitación específica: "
+        },
+        {
+         "text": "[primeros auxilios, uso de extintores, evacuación]",
+         "field": {
+          "kind": "required",
+          "hint": "primeros auxilios, uso de extintores, evacuación"
+         }
+        },
+        {
+         "text": ", con una frecuencia "
+        },
+        {
+         "text": "[anual]",
+         "field": {
+          "kind": "required",
+          "hint": "anual"
+         }
+        },
+        {
+         "text": "."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "Se realiza al menos un simulacro al año que reproduzca una emergencia real (art. 19, D.S. N°44). Cada simulacro se registra y evalúa (Anexo 3), y las mejoras se incorporan al plan."
+        }
+       ]
+      },
+      {
+       "runs": [
+        {
+         "text": "El plano de evacuación (Anexo 1) se publica en "
+        },
+        {
+         "text": "[accesos, pasillos y comedores]",
+         "field": {
+          "kind": "required",
+          "hint": "accesos, pasillos y comedores"
+         }
+        },
+        {
+         "text": "."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha programada",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Escenario",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Alcance",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Responsable",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Observador(a)",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: sismo con evacuación]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: sismo con evacuación"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Todo el recinto / un piso]",
+             "field": {
+              "kind": "required",
+              "hint": "Todo el recinto / un piso"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Organismo administrador / CPHS]",
+             "field": {
+              "kind": "required",
+              "hint": "Organismo administrador / CPHS"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Ej.: amago de incendio en bodega]",
+             "field": {
+              "kind": "example",
+              "hint": "Ej.: amago de incendio en bodega"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[...]",
+             "field": {
+              "kind": "required",
+              "hint": "..."
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      1814,
+      2822,
+      2016,
+      1713,
+      1715
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "section-15",
+   "kind": "section",
+   "label": "15.",
+   "numbering": "auto",
+   "title": "Revisión del plan",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "El plan se revisa al menos una vez al año con el "
+      },
+      {
+       "text": "[Comité Paritario / Delegado de SST]",
+       "field": {
+        "kind": "required",
+        "hint": "Comité Paritario / Delegado de SST"
+       }
+      },
+      {
+       "text": ", y también después de cada emergencia o simulacro, cuando cambien las instalaciones, los procesos o la dotación, y cada vez que se detecte un riesgo grave e inminente."
+      }
+     ],
+     "align": "justify"
+    }
+   ],
+   "children": []
+  }
+ ],
+ "back": [
+  {
+   "id": "changelog-16",
+   "kind": "changelog",
+   "label": "16.",
+   "numbering": "auto",
+   "title": "Control de cambios",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Versión",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Descripción del cambio",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Responsable",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "01"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Emisión inicial del documento."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      1049,
+      1469,
+      5249,
+      2313
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "approval-17",
+   "kind": "approval",
+   "label": "17.",
+   "numbering": "auto",
+   "title": "Aprobación",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Elaborado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Revisado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aprobado por",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nombre",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Nombre]",
+             "field": {
+              "kind": "required",
+              "hint": "Nombre"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Experto(a) en Prevención de Riesgos]",
+             "field": {
+              "kind": "required",
+              "hint": "Experto(a) en Prevención de Riesgos"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Jefatura de área / CPHS / Delegado(a) de SST]",
+             "field": {
+              "kind": "required",
+              "hint": "Jefatura de área / CPHS / Delegado(a) de SST"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[Gerente General / Representante legal]",
+             "field": {
+              "kind": "required",
+              "hint": "Gerente General / Representante legal"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Firma",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 420
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[dd-mm-aaaa]",
+             "field": {
+              "kind": "required",
+              "hint": "dd-mm-aaaa"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "minHeight": 420
+      }
+     ],
+     "colWidths": [
+      1527,
+      2850,
+      2850,
+      2853
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-1",
+   "kind": "annex",
+   "label": "Anexo 1.",
+   "numbering": "fixed",
+   "title": "Plano de evacuación",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "[Inserte aquí el plano del centro de trabajo. Debe indicar: ubicación de \"usted está aquí\", vías de evacuación, salidas de emergencia, zonas de seguridad, extintores, red húmeda, botiquín, DEA, tableros eléctricos y llaves de corte de gas y agua.]",
+       "field": {
+        "kind": "required",
+        "hint": "Inserte aquí el plano del centro de trabajo. Debe indicar: ubicación de \"usted está aquí\", vías de evacuación, salidas de emergencia, zonas de seguridad, extintores, red húmeda, botiquín, DEA, tableros eléctricos y llaves de corte de gas y agua."
+       }
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 6000
+      }
+     ],
+     "colWidths": [
+      10080
+     ],
+     "role": "frame"
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-2",
+   "kind": "annex",
+   "label": "Anexo 2.",
+   "numbering": "fixed",
+   "title": "Nómina de evacuación por área",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Área / piso: "
+      },
+      {
+       "text": "[nombre]",
+       "field": {
+        "kind": "required",
+        "hint": "nombre"
+       }
+      },
+      {
+       "text": ". Coordinador(a): "
+      },
+      {
+       "text": "[nombre]",
+       "field": {
+        "kind": "required",
+        "hint": "nombre"
+       }
+      },
+      {
+       "text": ". Actualizada al: "
+      },
+      {
+       "text": "[dd-mm-aaaa]",
+       "field": {
+        "kind": "required",
+        "hint": "dd-mm-aaaa"
+       }
+      },
+      {
+       "text": "."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N°",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nombre",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Turno",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "¿Requiere apoyo para evacuar?",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "3"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "4"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "6"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "7"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "8"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "9"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "10"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      }
+     ],
+     "colWidths": [
+      604,
+      3427,
+      2419,
+      1411,
+      2219
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-3",
+   "kind": "annex",
+   "label": "Anexo 3.",
+   "numbering": "fixed",
+   "title": "Registro y evaluación de simulacro",
+   "body": [
+    {
+     "type": "table",
+     "headerRows": 0,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha y hora de inicio",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Escenario simulado",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Alcance (áreas / pisos)",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Observador(es)",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N° de personas presentes / evacuadas",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": []
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tiempo total de evacuación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "F2F2F2"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "[minutos y segundos]",
+             "field": {
+              "kind": "required",
+              "hint": "minutos y segundos"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "colWidths": [
+      3024,
+      7056
+     ],
+     "role": "keyvalue"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Aspecto evaluado",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cumple",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "No cumple",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Observaciones",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "La alarma se escuchó en todas las áreas"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Los coordinadores asumieron su rol"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Las vías de evacuación estaban despejadas"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nadie usó ascensores ni regresó por objetos"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Se apoyó a personas con movilidad reducida y visitas"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "El conteo en la zona de seguridad fue completo"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Las brigadas actuaron según su rol"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Las comunicaciones funcionaron"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 340
+      }
+     ],
+     "colWidths": [
+      4636,
+      1108,
+      1108,
+      3228
+     ]
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Acción de mejora",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Responsable",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Plazo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 380
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 380
+      },
+      {
+       "cells": [
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 380
+      }
+     ],
+     "colWidths": [
+      6048,
+      2419,
+      1613
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-4",
+   "kind": "annex",
+   "label": "Anexo 4.",
+   "numbering": "fixed",
+   "title": "Inspección visual de extintores",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Mes: "
+      },
+      {
+       "text": "[mes / año]",
+       "field": {
+        "kind": "required",
+        "hint": "mes / año"
+       }
+      },
+      {
+       "text": ". Inspeccionado por: "
+      },
+      {
+       "text": "[nombre]",
+       "field": {
+        "kind": "required",
+        "hint": "nombre"
+       }
+      },
+      {
+       "text": ". Marque \"Sí\" o \"No\"."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N°",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Ubicación",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Tipo y capacidad",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Mantención vigente hasta",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Presión correcta",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Sello y pasador",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Señalizado y sin obstáculos",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Observ.",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "3"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "4"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "6"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "7"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "8"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "9"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "10"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "11"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "12"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 360
+      }
+     ],
+     "colWidths": [
+      504,
+      1814,
+      1310,
+      1411,
+      1008,
+      1008,
+      1209,
+      1816
+     ]
+    }
+   ],
+   "children": []
+  },
+  {
+   "id": "annex-anexo-5",
+   "kind": "annex",
+   "label": "Anexo 5.",
+   "numbering": "fixed",
+   "title": "Registro de toma de conocimiento",
+   "body": [
+    {
+     "type": "paragraph",
+     "runs": [
+      {
+       "text": "Declaro haber recibido y comprendido el Plan de Emergencias de "
+      },
+      {
+       "text": "[NOMBRE DEL CENTRO DE TRABAJO]",
+       "field": {
+        "kind": "required",
+        "hint": "NOMBRE DEL CENTRO DE TRABAJO"
+       }
+      },
+      {
+       "text": ", código "
+      },
+      {
+       "text": "[SST-PE-001]",
+       "field": {
+        "kind": "required",
+        "hint": "SST-PE-001"
+       }
+      },
+      {
+       "text": ", versión "
+      },
+      {
+       "text": "[01]",
+       "field": {
+        "kind": "required",
+        "hint": "01"
+       }
+      },
+      {
+       "text": "; conozco mi zona de seguridad y las vías de evacuación."
+      }
+     ],
+     "align": "justify"
+    },
+    {
+     "type": "table",
+     "headerRows": 1,
+     "rows": [
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "N°",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Nombre completo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "RUT",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Cargo",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Firma",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        },
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "Fecha",
+             "bold": true
+            }
+           ]
+          }
+         ],
+         "shade": "1F3864"
+        }
+       ]
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "1"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "3"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "4"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "6"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "7"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "8"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "9"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "10"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "11"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "12"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "13"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "14"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "16"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "17"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      },
+      {
+       "cells": [
+        {
+         "blocks": [
+          {
+           "type": "paragraph",
+           "runs": [
+            {
+             "text": "18"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        },
+        {
+         "blocks": []
+        }
+       ],
+       "minHeight": 400
+      }
+     ],
+     "colWidths": [
+      570,
+      3043,
+      1616,
+      1901,
+      1711,
+      1239
+     ]
+    }
+   ],
+   "children": []
+  }
+ ]
+}

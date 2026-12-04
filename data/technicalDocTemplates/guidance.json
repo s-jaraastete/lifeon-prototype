@@ -1,0 +1,59 @@
+{
+  "source": "Figma «Plataforma LifeOn V2», página 702:4094 (editor: 3502:47978, 2467:38975, 2487:44562, 2487:44819, 2467:39227). Textos de la tarjeta «Sección actual».",
+  "note": "Guía contextual por nodo. Es ayuda de redacción, no una exigencia legal. Las notas legales de Figma quedan sin verificar hasta que un profesional SST las respalde con fuente.",
+  "templates": {
+    "RIOHS": {
+      "nodes": {
+        "subheading-objetivos-del-reglamento": {
+          "figmaSection": "Objetivo del reglamento",
+          "summary": "Explica para qué existe el reglamento y a quiénes aplica dentro de la empresa.",
+          "tips": [
+            "Menciona que regula las obligaciones, prohibiciones y condiciones de higiene y seguridad.",
+            "Indica a quiénes aplica: trabajadores propios y, si corresponde, contratistas.",
+            "Redáctalo de forma breve y en lenguaje claro."
+          ]
+        },
+        "tit-1": {
+          "figmaSection": "Disposiciones generales",
+          "summary": "Define el alcance del reglamento y los conceptos que se usan en el resto del documento.",
+          "tips": [
+            "Incluye definiciones clave: trabajador, jefe directo, accidente del trabajo y enfermedad profesional.",
+            "Indica cómo se entregará el reglamento a cada trabajador.",
+            "Señala dónde estará disponible para consulta en la empresa."
+          ],
+          "legalNote": {
+            "text": "Base legal: Art. 156 del Código del Trabajo (entrega y publicación) y Ley 16.744 (definiciones de accidente y enfermedad profesional).",
+            "verified": false,
+            "origin": "Figma 2487:44819"
+          }
+        },
+        "tit-97": {
+          "figmaSection": "Vigencia y firmas",
+          "summary": "Indica desde cuándo rige el reglamento y quiénes lo firman.",
+          "tips": [
+            "Comienza a regir 30 días después de ponerlo en conocimiento de los trabajadores.",
+            "Envía una copia a la Seremi de Salud y a la Dirección del Trabajo dentro de los 5 días siguientes a su vigencia.",
+            "Incluye la firma del representante legal."
+          ],
+          "legalNote": {
+            "text": "Los plazos de vigencia y envío de copias aparecen en el diseño de Figma sin cita normativa.",
+            "verified": false,
+            "origin": "Figma 2467:39227"
+          }
+        }
+      },
+      "unmapped": [
+        {
+          "figmaSection": "Identificación del empleador",
+          "summary": "Identifica a la empresa responsable del reglamento. Estos datos aparecen en el documento final y deben estar vigentes.",
+          "tips": [
+            "Usa la razón social y el RUT tal como aparecen en el SII.",
+            "El representante legal debe coincidir con la escritura o poder vigente.",
+            "Indica la dirección de la casa matriz; las faenas se detallan más adelante."
+          ],
+          "reason": "La plantilla original del RIOHS no tiene una sección de identificación del empleador. Se propone usarla como guía del panel de datos de la organización (etapa 4)."
+        }
+      ]
+    }
+  }
+}
