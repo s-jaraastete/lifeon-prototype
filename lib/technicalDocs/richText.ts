@@ -188,3 +188,17 @@ export function mapRichInline(doc: RichDoc, fn: (node: RichNode) => RichNode | R
   };
   return { type: "doc", content: doc.content.flatMap(visit) };
 }
+
+/** Reemplaza el nodo en `path` (índices de hijos desde la raíz del documento) por texto. */
+export function replaceNodeWithText(doc: RichDoc, path: number[], text: string): RichDoc {
+  const replace = (nodes: RichNode[], depth: number): RichNode[] =>
+    nodes.flatMap((node, index) => {
+      if (index !== path[depth]) return [node];
+      if (depth === path.length - 1) {
+        if (!text) return [];
+        return [{ type: "text", text, ...(node.marks?.length ? { marks: node.marks } : {}) }];
+      }
+      return [{ ...node, content: replace(node.content ?? [], depth + 1) }];
+    });
+  return { type: "doc", content: replace(doc.content, 0) };
+}

@@ -220,3 +220,17 @@ export function applyArticleRenumber(
   }
   return next;
 }
+
+/**
+ * Artículo inmediatamente anterior al punto de inserción: lo que viene justo después del nodo
+ * `referenceId` y de todo su contenido. Sirve para proponer el rótulo del artículo nuevo.
+ */
+export function articleBeforeInsertion(doc: StructuredDocumentV2, referenceId: string): string | null {
+  const nodes = allNodes(doc);
+  const start = nodes.findIndex((n) => n.id === referenceId);
+  if (start < 0) return null;
+  const countDescendants = (node: DocNode): number => node.children.reduce((sum, c) => sum + 1 + countDescendants(c), 0);
+  const end = start + countDescendants(nodes[start]);
+  for (let i = end; i >= 0; i -= 1) if (nodes[i].kind === "article") return nodes[i].id;
+  return null;
+}

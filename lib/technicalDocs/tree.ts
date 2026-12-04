@@ -156,3 +156,21 @@ export function moveBy(doc: StructuredDocumentV2, id: string, delta: -1 | 1): Tr
 export function descendantCount(node: DocNode): number {
   return node.children.reduce((total, child) => total + 1 + descendantCount(child), 0);
 }
+
+/** Camino desde la raíz hasta el nodo (incluido). Vacío si no existe. */
+export function pathTo(doc: StructuredDocumentV2, id: string): DocNode[] {
+  const visit = (nodes: DocNode[], trail: DocNode[]): DocNode[] | null => {
+    for (const node of nodes) {
+      const next = [...trail, node];
+      if (node.id === id) return next;
+      const found = visit(node.children, next);
+      if (found) return found;
+    }
+    return null;
+  };
+  for (const zone of ZONES) {
+    const found = visit(doc[zone], []);
+    if (found) return found;
+  }
+  return [];
+}

@@ -53,7 +53,11 @@ export function canPlace(
 
 /** Tipos que el usuario puede agregar dentro de un padre (o en la raíz de una zona). */
 export function addableKinds(docType: DocumentType | null, parent: DocNode | null, zone: Zone): DocNodeKind[] {
-  const kinds = parent ? allowedChildKinds(docType, parent.kind) : allowedRootKinds(docType, zone);
+  return addableKindsFor(docType, parent?.kind ?? null, zone);
+}
+
+export function addableKindsFor(docType: DocumentType | null, parentKind: DocNodeKind | null, zone: Zone): DocNodeKind[] {
+  const kinds = parentKind ? allowedChildKinds(docType, parentKind) : allowedRootKinds(docType, zone);
   // El registro de entrega y la portada son únicos de la plantilla; no se agregan nuevos.
   return kinds.filter((kind) => kind !== "record" && kind !== "cover");
 }

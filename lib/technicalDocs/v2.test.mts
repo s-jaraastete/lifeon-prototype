@@ -12,9 +12,9 @@ import type {
 import { instantiateTemplate, parseTemplateFile } from "./documentModel.ts";
 import { instantiateV2, originalBody, parseTemplateV2 } from "./instantiate.ts";
 import { fromFlat, fromStructuredV1, toV2 } from "./legacy.ts";
-import { applyArticleRenumber, computeLabels, headingText, planArticleRenumber, proposeArticleLabel } from "./numbering.ts";
+import { applyArticleRenumber, articleBeforeInsertion, computeLabels, headingText, planArticleRenumber, proposeArticleLabel } from "./numbering.ts";
 import { listPending, summarize } from "./progress.ts";
-import { paragraphTexts } from "./richText.ts";
+import { paragraphTexts, replaceNodeWithText } from "./richText.ts";
 import { addableKinds } from "./schema.ts";
 import { buildIndex, searchNodes } from "./toc.ts";
 import { addNode, allNodes, findNode, moveBy, moveNode, removeNode, setExcluded, setBody } from "./tree.ts";
@@ -285,6 +285,13 @@ test("renumerar: propone bis en medio y número siguiente al final", () => {
   assert.equal(proposeArticleLabel(doc, "a1"), "Artículo Nº 1 bis:");
 });
 
+test("el artículo previo a la inserción considera todo el contenido del nodo de referencia", () => {
+  const doc = riohs();
+  const title = allNodes(doc).find((n) => n.kind === "title" && n.children.length > 1)!;
+  assert.equal(articleBeforeInsertion(doc, title.id), title.children[title.children.length - 1].id);
+  assert.equal(articleBeforeInsertion(doc, title.children[0].id), title.children[0].id);
+});
+
 test("búsqueda e índice", () => {
   const doc = riohs();
   const found = searchNodes(doc, "jornada ordinaria");
@@ -386,6 +393,27 @@ test("formato plano → v2 y toV2 deja pasar v2 sin tocarlo", () => {
   assert.deepEqual(paragraphTexts(doc.body[0].body), ["Uno", "Dos"]);
   assert.equal(toV2(doc, "PTS", sections), doc);
   assert.equal(toV2(undefined, "PTS", sections).body.length, 2);
+});
+
+test("completar un campo reemplaza solo ese nodo por texto", () => {
+  const doc = {
+    type: "doc" as const,
+    content: [
+      {
+        type: "paragraph",
+        content: [
+          { type: "text", text: "Hola " },
+          { type: "field", attrs: { kind: "required", hint: "NOMBRE", text: "[NOMBRE]" }, marks: [{ type: "bold" as const }] },
+          { type: "text", text: "." },
+        ],
+      },
+    ],
+  };
+  const next = replaceNodeWithText(doc, [0, 1], "Ana");
+  assert.deepEqual(paragraphTexts(next), ["Hola Ana."]);
+  assert.deepEqual(next.content[0].content?.[1], { type: "text", text: "Ana", marks: [{ type: "bold" }] });
+  assert.deepEqual(paragraphTexts(doc), ["Hola [NOMBRE]."], "no muta el original");
+  assert.deepEqual(paragraphTexts(replaceNodeWithText(doc, [0, 1], "")), ["Hola ."]);
 });
 
 let failed = 0;
