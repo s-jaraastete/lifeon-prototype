@@ -23,3 +23,12 @@ export const DOC_PROSE_CLASSES = [
   "[&_[data-box]]:my-2 [&_[data-box]]:rounded-sm [&_[data-box]]:border [&_[data-box]]:border-gray-400 [&_[data-box]]:px-3 [&_[data-box]]:py-1",
   "[&_[data-page-break]]:my-3 [&_[data-page-break]]:border-t [&_[data-page-break]]:border-dashed [&_[data-page-break]]:border-gray-400 [&_[data-page-break]]:pt-0.5 [&_[data-page-break]]:text-center [&_[data-page-break]]:text-[10px] [&_[data-page-break]]:uppercase [&_[data-page-break]]:tracking-wider [&_[data-page-break]]:text-gray-400",
 ].join(" ");
+
+/** Estilo de una celda con fondo: si el fondo es oscuro el texto pasa a blanco para que se lea. */
+export function cellShadeStyle(background: string): { backgroundColor: string; color?: string } {
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(background);
+  if (!m) return { backgroundColor: background };
+  const [r, g, b] = [m[1], m[2], m[3]].map((h) => parseInt(h, 16));
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  return luminance < 0.5 ? { backgroundColor: background, color: "#ffffff" } : { backgroundColor: background };
+}

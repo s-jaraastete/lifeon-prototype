@@ -1,6 +1,6 @@
 import { memo, type CSSProperties, type ReactNode } from "react";
 import type { FieldKind, RichDoc, RichNode } from "@/types/technicalDocs";
-import { DOC_PROSE_CLASSES, FIELD_CLASSES } from "@/lib/technicalDocs/tiptap/styles";
+import { cellShadeStyle, DOC_PROSE_CLASSES, FIELD_CLASSES } from "@/lib/technicalDocs/tiptap/styles";
 
 export interface FieldClickInfo {
   nodeId: string;
@@ -126,7 +126,7 @@ function renderNode(
       const colSpan = typeof node.attrs?.colspan === "number" ? node.attrs.colspan : undefined;
       const background = node.attrs?.background ? String(node.attrs.background) : undefined;
       return (
-        <Tag key={key} colSpan={colSpan} style={background ? { backgroundColor: background } : undefined}>
+        <Tag key={key} colSpan={colSpan} style={background ? cellShadeStyle(background) : undefined}>
           {children}
         </Tag>
       );

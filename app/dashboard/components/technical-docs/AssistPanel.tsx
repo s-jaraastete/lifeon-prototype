@@ -31,6 +31,10 @@ function Card({ title, children, className }: { title: string; children: React.R
   );
 }
 
+function cleanHint(hint: string): string {
+  return !hint.trim() || /^[_\sX.]+$/.test(hint) ? "Dato por completar" : hint;
+}
+
 export default function AssistPanel({
   summary,
   pending,
@@ -147,7 +151,7 @@ export default function AssistPanel({
                     onClick={() => onSelect(item.nodeId)}
                     className="w-full rounded-lg px-2 py-1 text-left hover:bg-gray-100"
                   >
-                    <span className="block truncate text-xs font-medium text-gray-800">{item.hint || "Dato por completar"}</span>
+                    <span className="block truncate text-xs font-medium text-gray-800">{cleanHint(item.hint)}</span>
                     <span className="block truncate text-[11px] text-gray-500">{where}</span>
                   </button>
                 </li>

@@ -4,7 +4,6 @@ import type { Editor } from "@tiptap/react";
 import clsx from "clsx";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuArrowLeft, LuCheck, LuCloudOff, LuLoader, LuPanelLeft, LuPanelRight, LuTriangleAlert } from "react-icons/lu";
-import Button from "@/components/reusable/Button";
 import Modal, { ModalActionButtons, ModalBody, ModalTitle } from "@/components/reusable/Modal";
 import { useDocumentWorkspace } from "@/hooks/useDocumentWorkspace";
 import type { GuardedSaveOutcome } from "@/lib/repositories/technicalDocumentsRepository";
@@ -24,6 +23,7 @@ import type {
   TechnicalDocument,
   TemplateV2File,
 } from "@/types/technicalDocs";
+import ActionButton from "./ActionButton";
 import AssistPanel from "./AssistPanel";
 import DocumentCanvas from "./DocumentCanvas";
 import EditorToolbar from "./EditorToolbar";
@@ -322,7 +322,7 @@ export default function DocumentWorkspace({
     );
 
   return (
-    <div className="fixed inset-0 z-40 flex flex-col bg-app-canvas font-[family-name:var(--font-poppins)]">
+    <div className="fixed inset-0 z-40 flex flex-col bg-[#EDF7F5] font-[family-name:var(--font-poppins)]">
       <header className="flex shrink-0 flex-wrap items-center gap-3 border-b border-gray-200 bg-white px-4 py-2">
         <button
           type="button"
@@ -367,9 +367,8 @@ export default function DocumentWorkspace({
         >
           <LuPanelRight className="size-4" />
         </button>
-        <Button
-          color="secondary"
-          variant="outline"
+        <ActionButton
+          tone="outline"
           size="sm"
           onClick={() => {
             setActiveId(null);
@@ -377,10 +376,9 @@ export default function DocumentWorkspace({
           }}
         >
           {previewing ? "Volver a editar" : "Vista previa"}
-        </Button>
-        <Button
-          color="secondary"
-          variant="outline"
+        </ActionButton>
+        <ActionButton
+          tone="outline"
           size="sm"
           onClick={() => {
             try {
@@ -391,10 +389,10 @@ export default function DocumentWorkspace({
           }}
         >
           Descargar PDF
-        </Button>
-        <Button color="secondary" size="sm" onClick={() => void ws.flush()} disabled={ws.status === "saving" || ws.status === "saved"}>
+        </ActionButton>
+        <ActionButton size="sm" onClick={() => void ws.flush()} disabled={ws.status === "saving" || ws.status === "saved"}>
           Guardar borrador
-        </Button>
+        </ActionButton>
       </header>
 
       {ws.draft && (
@@ -465,7 +463,7 @@ export default function DocumentWorkspace({
 
         {!previewing && <aside
           className={clsx(
-            "w-80 shrink-0 overflow-y-auto border-l border-gray-200 bg-app-canvas p-3",
+            "w-80 shrink-0 overflow-y-auto border-l border-gray-200 bg-[#EDF7F5] p-3",
             "max-xl:absolute max-xl:inset-y-0 max-xl:right-0 max-xl:z-20 max-xl:bg-white max-xl:shadow-xl",
             rightOpen ? "max-xl:block" : "max-xl:hidden"
           )}
@@ -501,17 +499,17 @@ export default function DocumentWorkspace({
         <ModalTitle>{confirm?.title}</ModalTitle>
         <ModalBody>{confirm?.message}</ModalBody>
         <ModalActionButtons>
-          <Button color="tertiary" variant="outline" onClick={() => setConfirm(null)}>
+          <ActionButton tone="outline" onClick={() => setConfirm(null)}>
             Cancelar
-          </Button>
-          <Button
+          </ActionButton>
+          <ActionButton
             onClick={() => {
               confirm?.run();
               setConfirm(null);
             }}
           >
             {confirm?.confirmLabel}
-          </Button>
+          </ActionButton>
         </ModalActionButtons>
       </Modal>
     </div>

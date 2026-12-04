@@ -110,3 +110,20 @@ export async function saveOrganizationPreferences(
 
   return true;
 }
+
+export interface OrganizationLegalData {
+  legalName: string | null;
+  rut: string | null;
+}
+
+/** Razón social y RUT de la organización. Son opcionales: si no están cargados, no se inventan. */
+export async function fetchOrganizationLegalData(orgId: string): Promise<OrganizationLegalData> {
+  const client = getSupabaseClient();
+  if (!client) return { legalName: null, rut: null };
+  const { data, error } = await client.from("organizations").select("legal_name, rut").eq("id", orgId).maybeSingle();
+  if (error) {
+    logPersistenceError("organization.legalData", error);
+    return { legalName: null, rut: null };
+  }
+  return { legalName: data?.legal_name ?? null, rut: data?.rut ?? null };
+}

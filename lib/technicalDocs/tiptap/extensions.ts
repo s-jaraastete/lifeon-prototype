@@ -5,7 +5,7 @@ import { Table, TableCell, TableHeader, TableRow } from "@tiptap/extension-table
 import TextAlign from "@tiptap/extension-text-align";
 import StarterKit from "@tiptap/starter-kit";
 import type { FieldKind } from "@/types/technicalDocs";
-import { FIELD_CLASSES } from "./styles";
+import { cellShadeStyle, FIELD_CLASSES } from "./styles";
 
 /** Valores de variables visibles en el editor. Los nodos `variable` se repintan cuando cambian. */
 export interface VariableStorage {
@@ -121,7 +121,9 @@ const background = {
   background: {
     default: null,
     renderHTML: (attrs: { background?: string | null }) =>
-      attrs.background ? { style: `background-color:${attrs.background}` } : {},
+      attrs.background
+        ? { style: Object.entries(cellShadeStyle(attrs.background)).map(([k, v]) => `${k === "backgroundColor" ? "background-color" : k}:${v}`).join(";") }
+        : {},
   },
 };
 

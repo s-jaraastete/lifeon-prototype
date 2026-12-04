@@ -70,6 +70,11 @@ function withAlign(node: RichNode, value?: string): RichNode {
   return node;
 }
 
+/** Los colores del .docx vienen como `1F3864`; CSS necesita `#1F3864`. */
+export function normalizeShade(shade: string): string {
+  return /^[0-9a-f]{6}$/i.test(shade) ? `#${shade}` : shade;
+}
+
 function blockToRich(block: TemplateBlockV2): RichNode {
   switch (block.type) {
     case "paragraph": {
@@ -106,7 +111,7 @@ function blockToRich(block: TemplateBlockV2): RichNode {
                 type: rowIndex < block.headerRows ? "tableHeader" : "tableCell",
                 attrs: {
                   ...(cell.colSpan ? { colspan: cell.colSpan } : {}),
-                  ...(cell.shade ? { background: cell.shade } : {}),
+                  ...(cell.shade ? { background: normalizeShade(cell.shade) } : {}),
                 },
                 content: cell.blocks.length ? cell.blocks.map(blockToRich) : [{ type: "paragraph" }],
               })

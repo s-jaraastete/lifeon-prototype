@@ -14,7 +14,7 @@ import { instantiateV2, originalBody, parseTemplateV2 } from "./instantiate.ts";
 import { fromFlat, fromStructuredV1, toV2 } from "./legacy.ts";
 import { applyArticleRenumber, articleBeforeInsertion, computeLabels, headingText, planArticleRenumber, proposeArticleLabel } from "./numbering.ts";
 import { listPending, summarize } from "./progress.ts";
-import { paragraphTexts, replaceNodeWithText } from "./richText.ts";
+import { normalizeShade, paragraphTexts, replaceNodeWithText } from "./richText.ts";
 import { addableKinds } from "./schema.ts";
 import { buildIndex, searchNodes } from "./toc.ts";
 import { addNode, allNodes, findNode, moveBy, moveNode, removeNode, setExcluded, setBody } from "./tree.ts";
@@ -414,6 +414,21 @@ test("completar un campo reemplaza solo ese nodo por texto", () => {
   assert.deepEqual(next.content[0].content?.[1], { type: "text", text: "Ana", marks: [{ type: "bold" }] });
   assert.deepEqual(paragraphTexts(doc), ["Hola [NOMBRE]."], "no muta el original");
   assert.deepEqual(paragraphTexts(replaceNodeWithText(doc, [0, 1], "")), ["Hola ."]);
+});
+
+test("los colores de celda del .docx se convierten a CSS válido", () => {
+  assert.equal(normalizeShade("1F3864"), "#1F3864");
+  assert.equal(normalizeShade("#ffffff"), "#ffffff");
+  const file = loadV2("PTS");
+  const doc = instantiateV2(file);
+  const shades: string[] = [];
+  const visit = (n: { type: string; attrs?: Record<string, unknown>; content?: unknown[] }) => {
+    if (typeof n.attrs?.background === "string") shades.push(n.attrs.background);
+    (n.content as typeof n[] | undefined)?.forEach(visit);
+  };
+  allNodes(doc).forEach((node) => node.body.content.forEach(visit));
+  assert.ok(shades.length > 0);
+  assert.ok(shades.every((s) => s.startsWith("#")), shades.join(","));
 });
 
 let failed = 0;

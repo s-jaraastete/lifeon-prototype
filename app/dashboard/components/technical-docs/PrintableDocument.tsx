@@ -31,8 +31,8 @@ export default function PrintableDocument({ doc, name, typeLabel }: PrintableDoc
           {node.kind !== "article" && heading && (
             <h2 className={clsx(HEADING_CLASSES[node.kind], "break-after-avoid")}>{heading}</h2>
           )}
-          <div>
-            {inline && <span className="float-left mr-1.5 mt-1.5 text-[13px] font-bold">{label}</span>}
+          <div className={clsx(inline && "[&_p:first-of-type]:mt-0")}>
+            {inline && <span className="float-left mr-1.5 text-[13px] font-bold">{label}</span>}
             <RichView doc={node.body} resolve={resolve} mode="print" />
           </div>
         </section>

@@ -137,7 +137,7 @@ function NodeBlockBase({
 
       {excluded ? (
         <div className="flex items-center justify-between gap-3 py-1.5">
-          <p className="text-sm text-gray-500 line-through">{heading || KIND_LABELS[node.kind]}</p>
+          <p className="text-sm text-gray-500 line-through">{[node.label || label, node.title].filter(Boolean).join(" ") || KIND_LABELS[node.kind]}</p>
           <button
             type="button"
             onClick={() => actions.toggleExclude(node.id)}
@@ -196,8 +196,8 @@ function NodeBlockBase({
             </details>
           ) : null}
 
-          <div className={clsx(inline && "text-[13px] leading-6")} onClick={() => !active && actions.activate(node.id)}>
-            {inline && <span className="float-left mr-1.5 mt-1.5 text-[13px] font-bold">{label}</span>}
+          <div className={clsx(inline && "text-[13px] leading-6 [&_p:first-of-type]:mt-0")} onClick={() => !active && actions.activate(node.id)}>
+            {inline && <span className="float-left mr-1.5 text-[13px] font-bold">{label}</span>}
             {active ? (
               editor
             ) : (
