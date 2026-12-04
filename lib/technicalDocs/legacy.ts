@@ -12,6 +12,7 @@ import type {
 } from "@/types/technicalDocs";
 import { isStructuredDocument, isStructuredV2Content } from "./documentModel.ts";
 import { listPending } from "./progress.ts";
+import { dropCoverApproval } from "./schema.ts";
 import { emptyRich } from "./richText.ts";
 import { variableKeyFor } from "./variableDefs.ts";
 import { ensureVariables } from "./variables.ts";
@@ -258,7 +259,7 @@ export function toV2(
   templateId: DocumentType,
   sections: DocumentSection[]
 ): StructuredDocumentV2 {
-  if (content && isStructuredV2Content(content)) return content;
+  if (content && isStructuredV2Content(content)) return dropCoverApproval(content);
   if (isStructuredDocument(content)) return fromStructuredV1(content);
   return fromFlat((content ?? {}) as Record<string, string>, templateId, sections);
 }

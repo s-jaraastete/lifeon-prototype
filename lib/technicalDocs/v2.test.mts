@@ -16,7 +16,7 @@ import { appendRich, richFromAiText } from "./aiText.ts";
 import { applyArticleRenumber, articleBeforeInsertion, computeLabels, headingText, planArticleRenumber, proposeArticleLabel } from "./numbering.ts";
 import { listPending, summarize } from "./progress.ts";
 import { normalizeShade, paragraphTexts, replaceNodeWithText } from "./richText.ts";
-import { addableKinds } from "./schema.ts";
+import { addableKinds, dropCoverApproval } from "./schema.ts";
 import { buildIndex, searchNodes } from "./toc.ts";
 import { addNode, allNodes, findNode, moveBy, moveNode, removeNode, setExcluded, setBody } from "./tree.ts";
 import { autofillVariables, setVariable, variablesUsed } from "./variables.ts";
@@ -69,7 +69,9 @@ for (const type of types) {
     const file = loadV2(type);
     const doc = instantiateV2(file);
     // Las celdas y cajas vacías llevan un párrafo vacío (lo exige ProseMirror): no son texto.
-    const expected = templateNodes(file).flatMap((n) => templateTexts(n.body)).filter(Boolean);
+    // La aprobación que reemplazan las firmas de la portada se omite a propósito (ver dropCoverApproval).
+    const kept = new Set(allNodes(doc).map((n) => n.id));
+    const expected = templateNodes(file).filter((n) => kept.has(n.id)).flatMap((n) => templateTexts(n.body)).filter(Boolean);
     const actual = allNodes(doc).flatMap((n) => paragraphTexts(n.body)).filter(Boolean);
     assert.deepEqual(actual, expected);
   });
@@ -78,7 +80,9 @@ for (const type of types) {
     const file = loadV2(type);
     const doc = instantiateV2(file);
     const labels = computeLabels(doc);
-    for (const node of templateNodes(file)) assert.equal(labels.get(node.id), node.label, `rótulo de ${node.id}`);
+    const kept = new Set(allNodes(doc).map((n) => n.id));
+    for (const node of templateNodes(file).filter((n) => kept.has(n.id)))
+      assert.equal(labels.get(node.id), node.label, `rótulo de ${node.id}`);
   });
 
   test(`${type}: sobrevive a JSON y no comparte referencias con la plantilla`, () => {
@@ -463,6 +467,20 @@ test("flujo de firmas: etapas, permisos y bloqueo", () => {
   assert.equal(canReopen("Vigente", reviewer), false);
   assert.match(signErrorMessage("credencial_invalida", { remaining: 1 }), /1 intento\./);
   assert.match(signErrorMessage("desconocido"), /No se pudo/);
+});
+
+test("política: la aprobación la cubren las firmas de la portada", () => {
+  const politica = instantiateV2(loadV2("PoliticaSST"));
+  assert.equal(allNodes(politica).some((n) => n.kind === "approval"), false);
+  // Solo se omite la aprobación: el resto de la plantilla sigue completo.
+  assert.equal(allNodes(politica).length, templateNodes(loadV2("PoliticaSST")).length - 1);
+  assert.equal(buildIndex(politica).at(-1)?.text.startsWith("5."), true);
+  const pts = instantiateV2(loadV2("PTS"));
+  assert.equal(allNodes(pts).some((n) => n.kind === "approval"), true);
+  assert.equal(dropCoverApproval(pts), pts);
+  // Una política creada antes de la regla la pierde al abrirse.
+  const legacyPolitica = { ...politica, back: [...politica.back, { ...pts.back.find((n) => n.kind === "approval")! }] };
+  assert.equal(toV2(legacyPolitica, "PoliticaSST", []).back.some((n) => n.kind === "approval"), false);
 });
 
 let failed = 0;

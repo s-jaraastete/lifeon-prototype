@@ -1,4 +1,4 @@
-import type { DocNode, DocNodeKind, DocumentType } from "@/types/technicalDocs";
+import type { DocNode, DocNodeKind, DocumentType, StructuredDocumentV2 } from "@/types/technicalDocs";
 
 export type Zone = "front" | "body" | "back";
 
@@ -83,3 +83,13 @@ export const KIND_LABELS: Record<DocNodeKind, string> = {
   annex: "Anexo",
   record: "Registro",
 };
+
+/** Tipos cuya sección "Aprobación" de la plantilla la reemplaza el cuadro de firmas de la portada. */
+const COVER_SIGNED_TYPES = new Set<DocumentType>(["PoliticaSST"]);
+
+/** Quita la sección de aprobación que ya cubren las firmas de la portada. Devuelve el mismo objeto si no hay nada que quitar. */
+export function dropCoverApproval(doc: StructuredDocumentV2): StructuredDocumentV2 {
+  if (!doc.templateId || !COVER_SIGNED_TYPES.has(doc.templateId)) return doc;
+  const back = doc.back.filter((node) => node.kind !== "approval");
+  return back.length === doc.back.length ? doc : { ...doc, back };
+}

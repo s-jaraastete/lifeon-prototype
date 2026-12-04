@@ -378,6 +378,11 @@ export default function DocumentWorkspace({
   }, [onClose, ws]);
 
   const startSigning = useCallback(async () => {
+    if (step && !canSignStep) {
+      const roleName = { elaborar: "Elaborador", revisar: "Revisor", aprobar: "Aprobador" }[step.permission];
+      setMessage(`Para firmar esta etapa necesitas el permiso de ${roleName} en Documentación técnica. Un Administrador lo asigna en Usuarios.`);
+      return;
+    }
     if (step?.role === "elaborado") {
       if (pending.length > 0) {
         const n = pending.length;
@@ -391,7 +396,7 @@ export default function DocumentWorkspace({
     }
     setFlowError(null);
     setSignOpen(true);
-  }, [pending.length, step, ws]);
+  }, [canSignStep, pending.length, step, ws]);
 
   const submitSignature = useCallback(
     async (method: "pin" | "password", secret: string) => {
@@ -542,7 +547,7 @@ export default function DocumentWorkspace({
             Crear nueva edición
           </ActionButton>
         )}
-        {step && canSignStep && (
+        {step && (
           <ActionButton size="sm" onClick={() => void startSigning()}>
             {step.action}
           </ActionButton>

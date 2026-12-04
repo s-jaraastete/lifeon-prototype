@@ -1,6 +1,7 @@
 import type { DocNode, StructuredDocumentV2, TemplateNodeV2, TemplateV2File } from "@/types/technicalDocs";
 import { blocksToRich, emptyRich } from "./richText.ts";
 import { listPending } from "./progress.ts";
+import { dropCoverApproval } from "./schema.ts";
 import { autofillVariables, ensureVariables, type OrgAutofill } from "./variables.ts";
 
 export function parseTemplateV2(raw: unknown): TemplateV2File {
@@ -70,7 +71,7 @@ export function instantiateV2(template: TemplateV2File, options: InstantiateOpti
     body: convertAll(template.body, generic, blank),
     back: convertAll(template.back, generic, blank),
   };
-  const withVariables = ensureVariables(draft);
+  const withVariables = ensureVariables(dropCoverApproval(draft));
   // El avance se mide contra los pendientes iniciales, antes de completar con datos de la organización.
   const initialFieldCount = listPending(withVariables).length;
   const filled = options.org ? autofillVariables(withVariables, options.org) : withVariables;
