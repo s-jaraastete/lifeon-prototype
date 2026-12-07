@@ -4,7 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { LuPencil } from "react-icons/lu";
 import Modal from "@/components/reusable/Modal";
 import type { PreventivePlanInfo } from "@/lib/repositories/planningRepository";
-import { buttonClass, ModalHeader } from "./ui";
+import { buttonClass, ModalHeader } from "../shared/ui";
 
 interface Props {
   info: PreventivePlanInfo;

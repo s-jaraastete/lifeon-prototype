@@ -44,6 +44,8 @@ CREATE TABLE IF NOT EXISTS iper_matrix_events (
   comment TEXT,
   -- [{ "name": "...", "path": "<org>/<matrix>/...", "size": 1234 }]
   attachments JSONB NOT NULL DEFAULT '[]'::jsonb,
+  -- Copia de los registros (hazards) de la versión publicada, solo en 'aprobar'.
+  snapshot JSONB,
   actor_user_id UUID,
   actor_name TEXT NOT NULL,
   actor_role TEXT,
@@ -314,9 +316,10 @@ BEGIN
 
   v_label := public.iper_version_label(v_to, v_major, v_revision);
   INSERT INTO iper_matrix_events
-    (organization_id, matrix_id, action, from_status, to_status, version_label, comment, attachments, actor_user_id, actor_name, actor_role)
+    (organization_id, matrix_id, action, from_status, to_status, version_label, comment, attachments, snapshot, actor_user_id, actor_name, actor_role)
   VALUES
     (v_m.organization_id, v_m.id, p_action, v_current, v_to, v_label, v_comment, coalesce(p_attachments, '[]'::jsonb),
+     CASE WHEN p_action = 'aprobar' THEN v_m.hazards END,
      auth.uid(), public.iper_actor_name(v_m.organization_id), v_role_label);
 
   RETURN jsonb_build_object(

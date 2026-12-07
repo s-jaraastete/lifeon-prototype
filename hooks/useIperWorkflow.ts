@@ -17,9 +17,14 @@ export const iperWorkflowKeys = {
   events: (matrixId: string) => ["iper", "events", matrixId] as const,
 };
 
-/** Roles del usuario en el flujo IPER. Sin base de datos (modo local) puede hacer todos los pasos. */
+/** El flujo vive en la base de datos salvo sin Supabase o en la organización de demostración. */
+export function isIperWorkflowRemote(orgId: string): boolean {
+  return isSupabaseConfigured() && Boolean(orgId) && orgId !== "org_demo";
+}
+
+/** Roles del usuario en el flujo IPER. En modo local puede hacer todos los pasos. */
 export function useIperWorkflowRoles(orgId: string) {
-  const enabled = isSupabaseConfigured() && Boolean(orgId);
+  const enabled = isIperWorkflowRemote(orgId);
   const { data } = useQuery({
     queryKey: iperWorkflowKeys.roles(orgId),
     queryFn: () => fetchIperWorkflowRoles(orgId),

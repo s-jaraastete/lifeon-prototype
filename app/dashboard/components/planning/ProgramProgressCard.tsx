@@ -7,7 +7,7 @@ import { buildSCurveSeries, sCurveAt } from "@/lib/preventive/sCurve";
 import { todayYmd } from "@/lib/preventive/activityStatus";
 import type { ProgramActivity } from "@/types/preventiveProgram";
 import ChartTooltip from "../ChartTooltip";
-import { Card, CardHeader, formatYmd } from "./ui";
+import { Card, CardHeader, formatYmd } from "../shared/ui";
 
 const TEAL = "#008B74";
 const PLANNED = "#A3A3A3";

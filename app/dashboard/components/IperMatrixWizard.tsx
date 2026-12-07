@@ -949,7 +949,8 @@ export default function IperMatrixWizard({ matrix, onClose, onFinish }: IperMatr
 
     const updatedMatrix: IperMatrixItem = {
       ...matrix,
-      status: "En revisión",
+      // Agregar registros no avanza el flujo: el elaborador envía a revisión cuando corresponde.
+      status: matrix.status === "No iniciado" ? "Borrador" : matrix.status,
       totalRecords:
         typeof matrix.totalRecords === "number"
           ? matrix.totalRecords + generatedEvaluations.length
@@ -2877,7 +2878,7 @@ export default function IperMatrixWizard({ matrix, onClose, onFinish }: IperMatr
                   Resumen de confección ({tasks.length} tarea{tasks.length > 1 ? "s" : ""}, {hazards.length} peligro{hazards.length > 1 ? "s" : ""})
                 </p>
                 <p>
-                  Al finalizar, se incorporarán todas las evaluaciones generadas a la matriz <strong>{matrix.code}</strong> en estado <em>En revisión</em>.
+                  Al finalizar, se incorporarán todas las evaluaciones generadas a la matriz <strong>{matrix.code}</strong>. Luego podrás enviarla a revisión desde la matriz.
                 </p>
               </div>
             </div>

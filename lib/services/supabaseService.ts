@@ -674,8 +674,9 @@ async function fetchIperMatricesUncached(currentOrg: string): Promise<any[] | nu
       hazards: row.hazards,
       evaluations: row.hazards,
       acknowledgements: row.acknowledgements || [],
-      versionMajor: row.version_major ?? 0,
-      revision: row.revision ?? 0,
+      // undefined sin la migración 20261017: el flujo no está en la base de datos.
+      versionMajor: row.version_major ?? undefined,
+      revision: row.revision ?? undefined,
       publishedAt: row.published_at ?? null,
       expiresAt: row.expires_at ?? null,
       updatedAt: row.updated_at ?? undefined,

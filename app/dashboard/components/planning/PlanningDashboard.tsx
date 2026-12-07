@@ -6,7 +6,7 @@ import { LuCircleAlert } from "react-icons/lu";
 import { daysFromToday, dueLabel, effectiveStatus, todayYmd } from "@/lib/preventive/activityStatus";
 import type { ActivityStatus, ProgramActivity } from "@/types/preventiveProgram";
 import ProgramProgressCard from "./ProgramProgressCard";
-import { buttonClass, Card, CardHeader, formatYmd, LinkButton, ProgressBar } from "./ui";
+import { buttonClass, Card, CardHeader, formatYmd, LinkButton, ProgressBar } from "../shared/ui";
 
 export const DUE_SOON_DAYS = 15;
 

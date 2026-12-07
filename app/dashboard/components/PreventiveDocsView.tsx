@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import { LuChevronDown, LuDownload, LuEllipsis, LuEye, LuPlus, LuUpload } from "react-icons/lu";
@@ -31,8 +31,9 @@ import {
   formatDateTime,
   LinkButton,
   PlanningToast,
+  StatCard,
   type ToastState,
-} from "./planning/ui";
+} from "./shared/ui";
 
 type Tab = "dashboard" | "table" | "info";
 
@@ -51,16 +52,6 @@ function defaultObjective(company: string, year: string): string {
 function nextActivityCode(activities: ProgramActivity[]): string {
   const max = activities.reduce((n, a) => Math.max(n, Number(/^ACT-(\d+)$/.exec(a.code ?? "")?.[1] ?? 0)), 0);
   return `ACT-${String(Math.max(max, activities.length) + 1).padStart(2, "0")}`;
-}
-
-function StatCard({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
-  return (
-    <div className="flex min-w-0 flex-col gap-2 rounded-[22px] border border-grey-300 bg-white p-5">
-      <p className="truncate text-sm font-medium text-neutral-secondary">{label}</p>
-      <p className="truncate text-[32px] font-semibold leading-[38px] text-neutral-primary">{value}</p>
-      {children && <div className="flex min-h-5 items-center text-xs font-medium text-neutral-secondary">{children}</div>}
-    </div>
-  );
 }
 
 export default function PreventiveDocsView() {

@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import { LuChevronRight, LuCircleAlert, LuCircleCheck, LuCircleX, LuX } from "react-icons/lu";
 import Modal from "@/components/reusable/Modal";
 import Toast from "@/components/reusable/Toast";
-import type { ActivityStatus } from "@/types/preventiveProgram";
 
 // ---------------------------------------------------------------- buttons
 
@@ -17,6 +16,8 @@ const BUTTON_TONES = {
   outlineBrand: "border border-primary bg-white text-primary hover:bg-red-50",
   danger: "bg-primary text-white hover:bg-primary-hover",
   ghost: "text-secondary hover:bg-teal-50",
+  success: "bg-green-500 text-white hover:bg-green-600",
+  outlineDanger: "border border-red-error-500 bg-white text-red-error-600 hover:bg-red-error-100",
 } as const;
 
 export type ButtonTone = keyof typeof BUTTON_TONES;
@@ -53,19 +54,24 @@ export function LinkButton({
   );
 }
 
+/** Tarjeta de indicador (KPI) de los encabezados de módulo. */
+export function StatCard({ label, value, children }: { label: string; value: string | number; children?: ReactNode }) {
+  return (
+    <div className="flex min-w-0 flex-col gap-2 rounded-[22px] border border-grey-300 bg-white p-5">
+      <p className="truncate text-sm font-medium text-neutral-secondary">{label}</p>
+      <p className="truncate text-[32px] font-semibold leading-[38px] text-neutral-primary">{value}</p>
+      {children && <div className="flex min-h-5 items-center text-xs font-medium text-neutral-secondary">{children}</div>}
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- status & progress
 
-const STATUS_STYLES: Record<ActivityStatus, string> = {
-  Cumplida: "bg-green-100 text-green-700",
-  Atrasada: "bg-red-error-100 text-red-error-600",
-  "En curso": "bg-blue-100 text-blue-600",
-  Pendiente: "bg-grey-200 text-neutral-secondary",
-};
-
-export function StatusBadge({ status }: { status: ActivityStatus }) {
+/** Etiqueta redondeada de estado; el color lo define quien la usa. */
+export function Pill({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <span className={clsx("inline-flex whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium", STATUS_STYLES[status])}>
-      {status}
+    <span className={clsx("inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium", className)}>
+      {children}
     </span>
   );
 }
@@ -134,7 +140,10 @@ export interface MenuItem {
   danger?: boolean;
 }
 
-/** Popover menu anchored to its trigger; closes on outside click or Escape. */
+/**
+ * Popover menu anchored to its trigger; closes on outside click, Escape, scroll or resize.
+ * Fixed positioning keeps it visible inside scrolling tables, flipping up near the viewport bottom.
+ */
 export function ActionMenu({
   trigger,
   items,
@@ -144,36 +153,52 @@ export function ActionMenu({
   items: MenuItem[];
   align?: "left" | "right";
 }) {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<CSSProperties | null>(null);
+  // Callback ref en estado: el compilador de React no permite leer refs desde el render prop.
+  const [anchor, setAnchor] = useState<HTMLDivElement | null>(null);
+  const open = position !== null;
+
+  const toggle = () => {
+    if (open || !anchor) return setPosition(null);
+    const rect = anchor.getBoundingClientRect();
+    const estimatedHeight = items.length * 44 + 16;
+    const openUp = window.innerHeight - rect.bottom < estimatedHeight && rect.top > window.innerHeight - rect.bottom;
+    setPosition({
+      ...(openUp ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }),
+      ...(align === "right" ? { right: window.innerWidth - rect.right } : { left: rect.left }),
+    });
+  };
 
   useEffect(() => {
     if (!open) return;
+    const close = () => setPosition(null);
     const onDown = (e: MouseEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+      if (!anchor?.contains(e.target as Node)) close();
     };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("mousedown", onDown);
     document.addEventListener("keydown", onKey);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("resize", close);
     return () => {
       document.removeEventListener("mousedown", onDown);
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("resize", close);
     };
-  }, [open]);
+  }, [open, anchor]);
 
   const regular = items.filter((i) => !i.danger);
   const danger = items.filter((i) => i.danger);
 
   return (
-    <div ref={ref} className="relative">
-      {trigger({ open, toggle: () => setOpen((v) => !v) })}
-      {open && (
+    <div ref={setAnchor} className="relative">
+      {trigger({ open, toggle })}
+      {position && (
         <div
           role="menu"
-          className={clsx(
-            "absolute top-full z-30 mt-1 min-w-[200px] rounded-xl bg-white py-1 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.12)]",
-            align === "right" ? "right-0" : "left-0"
-          )}
+          style={position}
+          className="fixed z-50 min-w-[200px] rounded-xl bg-white py-1 shadow-[0_8px_24px_-4px_rgba(0,0,0,0.12)]"
         >
           {[regular, danger].map((group, gi) =>
             group.length === 0 ? null : (
@@ -184,7 +209,7 @@ export function ActionMenu({
                     type="button"
                     role="menuitem"
                     onClick={() => {
-                      setOpen(false);
+                      setPosition(null);
                       item.onClick();
                     }}
                     className={clsx(

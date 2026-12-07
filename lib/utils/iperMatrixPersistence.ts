@@ -45,6 +45,17 @@ function matrixTimestamp(m: IperMatrixItem): number {
   return 0;
 }
 
+/** Con la migración del flujo aplicada, la base de datos manda en estado y versión. */
+function workflowFields(m: IperMatrixItem): Partial<IperMatrixItem> {
+  return {
+    status: m.status,
+    versionMajor: m.versionMajor,
+    revision: m.revision,
+    publishedAt: m.publishedAt,
+    expiresAt: m.expiresAt,
+  };
+}
+
 /**
  * Combina listas local y remota sin perder matrices recién importadas ni sobrescribir con remoto vacío.
  */
@@ -71,11 +82,8 @@ export function mergeIperMatrixLists(
     }
     const localTs = matrixTimestamp(m);
     const remoteTs = matrixTimestamp(existing);
-    if (localTs !== remoteTs) {
-      map.set(key, localTs >= remoteTs ? m : existing);
-    } else {
-      map.set(key, m.name || m.title ? m : existing);
-    }
+    const chosen = localTs !== remoteTs ? (localTs >= remoteTs ? m : existing) : m.name || m.title ? m : existing;
+    map.set(key, existing.versionMajor === undefined ? chosen : { ...chosen, ...workflowFields(existing) });
   }
 
   return Array.from(map.values());

@@ -5,7 +5,7 @@ import { LuPencil, LuPlus } from "react-icons/lu";
 import Modal from "@/components/reusable/Modal";
 import { todayYmd } from "@/lib/preventive/activityStatus";
 import type { ActivityCategory, ActivityPeriodicity, ProgramActivity } from "@/types/preventiveProgram";
-import { buttonClass, ConfirmDialog, ModalHeader } from "./ui";
+import { buttonClass, ConfirmDialog, ModalHeader } from "../shared/ui";
 
 export const ACTIVITY_CATEGORIES: ActivityCategory[] = [
   "Planificación y Gestión",

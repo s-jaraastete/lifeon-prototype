@@ -6,7 +6,8 @@ import { LuChevronRight, LuDownload, LuEllipsis, LuPencil, LuTrash2, LuTrendingU
 import { effectiveStatus } from "@/lib/preventive/activityStatus";
 import type { ActivityEvidence, ProgramActivity, ProgressRecord } from "@/types/preventiveProgram";
 import FileTypeIcon from "./FileTypeIcon";
-import { ActionMenu, buttonClass, formatBytes, formatDateTime, formatYmd, ProgressBar, StatusBadge } from "./ui";
+import { ActionMenu, buttonClass, formatBytes, formatDateTime, formatYmd, ProgressBar } from "../shared/ui";
+import { StatusBadge } from "./StatusBadge";
 
 interface Props {
   activity: ProgramActivity;

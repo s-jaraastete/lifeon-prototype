@@ -22,7 +22,8 @@ import {
 import { daysFromToday, effectiveStatus, todayYmd } from "@/lib/preventive/activityStatus";
 import type { ActivityStatus, ProgramActivity } from "@/types/preventiveProgram";
 import { DUE_SOON_DAYS, type TableShortcut } from "./PlanningDashboard";
-import { ActionMenu, EmptyState, formatYmd, ProgressBar, StatusBadge, buttonClass } from "./ui";
+import { ActionMenu, EmptyState, formatYmd, ProgressBar, buttonClass } from "../shared/ui";
+import { StatusBadge } from "./StatusBadge";
 
 const PAGE_SIZE = 10;
 
