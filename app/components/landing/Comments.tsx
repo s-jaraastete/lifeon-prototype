@@ -18,6 +18,7 @@ const Comments = () => {
             src="/images/testing-image-comments-card.png"
             alt="GS"
             fill
+            sizes="80px"
             className="object-cover"
           />
         </div>

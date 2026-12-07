@@ -24,7 +24,7 @@ const Footer = () => {
                 href="/"
                 className="mb-3.5 lg:mb-7.5 transition-colors duration-200 hover:text-gray-400"
               >
-                <Image src="/images/logo-blanco.png" alt="LifeOn" width={140} height={40} className="object-contain" />
+                <Image src="/images/logo-blanco.png" alt="LifeOn" width={142} height={40} className="object-contain" />
               </Link>
               <div
                 className={`

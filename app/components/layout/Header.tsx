@@ -116,7 +116,7 @@ const Header = () => {
                 </button>
               )}
               <Link href="/">
-                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={24} className="object-contain" />
               </Link>
             </div>
 
@@ -135,12 +135,12 @@ const Header = () => {
           <div className="max-w-325 mx-auto py-4 flex justify-between items-center">
             {pathname === "/basket" || pathname.startsWith("/checkout") ? (
               <Link href="/" className="flex items-center py-1">
-                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
+                <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={24} className="object-contain" />
               </Link>
             ) : (
               <>
                 <Link href="/" className="flex items-center">
-                  <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={22} className="object-contain" />
+                  <Image src="/images/logo-oficial.png" alt="LifeOn" width={85} height={24} className="object-contain" />
                 </Link>
 
                 <nav aria-label="Main" className="flex items-center gap-6">

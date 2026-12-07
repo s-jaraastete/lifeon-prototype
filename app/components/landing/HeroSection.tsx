@@ -40,7 +40,7 @@ const HeroSection = () => {
               </div>
             </div>
           </div>
-          <div className="pointer-events-none absolute left-[48%] top-115 hidden w-[clamp(54rem,58vw,120rem)] translate-y-[-53%] lg:block lg:left-[50%] xl:left-[58%]">
+          <div className="pointer-events-none absolute left-[48%] top-1/2 hidden w-[clamp(54rem,58vw,120rem)] translate-y-[-53%] lg:block lg:left-[50%] xl:left-[58%]">
             <Image
               src="/images/Hero1.png"
               alt="Hero Section 1"

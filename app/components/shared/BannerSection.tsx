@@ -38,6 +38,7 @@ const BannerSection = ({
             src={image}
             alt="Banner"
             fill
+            sizes="(max-width: 1300px) 100vw, 1300px"
             className="h-full object-cover object-[45%]"
           />
 
