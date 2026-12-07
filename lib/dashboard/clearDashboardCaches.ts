@@ -11,6 +11,7 @@ const DOMAIN_PREFIXES = [
   "lifeon_iper_draft_",
   "lifeon_active_workplace",
   "lifeon_user_photo_",
+  "lifeon_apr_chats_",
 ];
 
 export function clearOrgScopedLocalStorage(orgId?: string): void {
