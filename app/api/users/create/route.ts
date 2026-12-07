@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/adminClient";
-import { docSigningFlags } from "@/types/users";
+import { workflowRolesChanged } from "@/types/users";
 import { canAssignMemberRole, requireOrgEditor } from "@/lib/server/orgSessionGuard";
 import {
   provisionOrganizationMember,
@@ -37,10 +37,9 @@ export async function POST(request: Request) {
     );
   }
 
-  const signing = docSigningFlags(member.permissions);
-  if ((signing.elaborar || signing.revisar || signing.aprobar) && auth.ctx.role !== "Administrador") {
+  if (workflowRolesChanged({}, member.permissions ?? {}) && auth.ctx.role !== "Administrador") {
     return NextResponse.json(
-      { error: "Solo un Administrador puede asignar permisos de firma de documentos" },
+      { error: "Solo un Administrador puede asignar roles de Elaborador, Revisor o Aprobador" },
       { status: 403 }
     );
   }

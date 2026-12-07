@@ -8,6 +8,7 @@ export const STORAGE_BUCKETS = {
   programEvidence: "program-evidence",
   technicalDocuments: "technical-documents",
   acknowledgementEvidence: "acknowledgement-evidence",
+  iperEvidence: "iper-evidence",
 } as const;
 
 export async function uploadToStorage(

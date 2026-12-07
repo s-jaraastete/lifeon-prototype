@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase/adminClient";
 import { canAssignMemberRole, requireOrgEditor } from "@/lib/server/orgSessionGuard";
 import { ensureAreaForOrg, ensurePositionForOrg } from "@/lib/server/structureRefs";
-import { docSigningFlags, type PlatformUser, type UserPermissions } from "@/types/users";
+import { workflowRolesChanged, type PlatformUser, type UserPermissions } from "@/types/users";
 
 type UpdateBody = {
   organizationId?: string;
@@ -92,15 +92,13 @@ export async function PATCH(request: Request) {
     return NextResponse.json({ error: "Usuario no encontrado" }, { status: 404 });
   }
 
-  // Los permisos de firma de documentos solo los cambia un Administrador.
+  // Los roles de flujo (Documentación técnica y Matriz IPER) solo los cambia un Administrador.
   const existingPermissions = (existing.permissions ?? {}) as UserPermissions;
   if (updates.permissions !== undefined) {
-    const before = docSigningFlags(existingPermissions);
-    const after = docSigningFlags({ ...existingPermissions, ...updates.permissions });
-    const changed = before.elaborar !== after.elaborar || before.revisar !== after.revisar || before.aprobar !== after.aprobar;
+    const changed = workflowRolesChanged(existingPermissions, { ...existingPermissions, ...updates.permissions });
     if (changed && auth.ctx.role !== "Administrador") {
       return NextResponse.json(
-        { error: "Solo un Administrador puede asignar permisos de firma de documentos" },
+        { error: "Solo un Administrador puede asignar roles de Elaborador, Revisor o Aprobador" },
         { status: 403 }
       );
     }

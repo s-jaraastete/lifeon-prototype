@@ -7,7 +7,7 @@ export interface ModulePermission {
   crear?: boolean;
   editar?: boolean;
   eliminar?: boolean;
-  /** Documentación técnica: firmar como Elaborador, Revisor o Aprobador. */
+  /** Documentación técnica y Matriz IPER: actuar como Elaborador, Revisor o Aprobador. */
   elaborar?: boolean;
   revisar?: boolean;
   aprobar?: boolean;
@@ -15,10 +15,21 @@ export interface ModulePermission {
 
 export type DocSigningFlags = Required<Pick<ModulePermission, "elaborar" | "revisar" | "aprobar">>;
 
-/** Permisos de firma de documentos técnicos guardados en el miembro. */
-export function docSigningFlags(permissions?: UserPermissions): DocSigningFlags {
-  const doc = permissions?.documentacionTecnica;
+export type WorkflowModule = "documentacionTecnica" | "matrizIper";
+
+/** Roles Elaborador / Revisor / Aprobador guardados en el miembro para un módulo con flujo de aprobación. */
+export function docSigningFlags(permissions?: UserPermissions, module: WorkflowModule = "documentacionTecnica"): DocSigningFlags {
+  const doc = permissions?.[module];
   return { elaborar: Boolean(doc?.elaborar), revisar: Boolean(doc?.revisar), aprobar: Boolean(doc?.aprobar) };
+}
+
+/** True si cambió algún rol de flujo (firma de documentos o Matriz IPER). */
+export function workflowRolesChanged(before: UserPermissions, after: UserPermissions): boolean {
+  return (["documentacionTecnica", "matrizIper"] as const).some((module) => {
+    const a = docSigningFlags(before, module);
+    const b = docSigningFlags(after, module);
+    return a.elaborar !== b.elaborar || a.revisar !== b.revisar || a.aprobar !== b.aprobar;
+  });
 }
 
 export interface UserPermissions {

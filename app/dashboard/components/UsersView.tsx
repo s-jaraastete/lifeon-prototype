@@ -48,6 +48,7 @@ type UserFormState = {
   cargoId: string;
   areaId: string;
   docSigning: DocSigningFlags;
+  iperFlow: DocSigningFlags;
 };
 
 type UserFormFieldsProps = {
@@ -221,36 +222,67 @@ function UserFormFields({ form, setForm, positions, areas }: UserFormFieldsProps
         </div>
       )}
 
-      <fieldset className="rounded-xl border border-gray-200 p-3">
-        <legend className="px-1 text-xs font-bold text-gray-700">Firmas en Documentación técnica</legend>
-        {form.role === "Administrador" ? (
-          <p className="text-[11px] text-gray-500">El Administrador puede elaborar, revisar y aprobar todos los documentos.</p>
-        ) : (
-          <>
-            <div className="flex flex-wrap gap-x-5 gap-y-2">
-              {(
-                [
-                  ["elaborar", "Elaborador"],
-                  ["revisar", "Revisor"],
-                  ["aprobar", "Aprobador"],
-                ] as const
-              ).map(([key, label]) => (
-                <label key={key} className="flex items-center gap-2 text-xs text-gray-700">
-                  <input
-                    type="checkbox"
-                    checked={form.docSigning[key]}
-                    onChange={(e) => setForm((f) => ({ ...f, docSigning: { ...f.docSigning, [key]: e.target.checked } }))}
-                    className="size-4 rounded border-gray-300 accent-teal-600"
-                  />
-                  {label}
-                </label>
-              ))}
-            </div>
-            <p className="mt-1.5 text-[11px] text-gray-500">Solo un Administrador puede cambiar estos permisos.</p>
-          </>
-        )}
-      </fieldset>
+      <WorkflowRolesFieldset
+        legend="Firmas en Documentación técnica"
+        adminNote="El Administrador puede elaborar, revisar y aprobar todos los documentos."
+        isAdmin={form.role === "Administrador"}
+        value={form.docSigning}
+        onChange={(docSigning) => setForm((f) => ({ ...f, docSigning }))}
+      />
+      <WorkflowRolesFieldset
+        legend="Flujo de Matriz IPER"
+        adminNote="El Administrador puede elaborar, revisar y aprobar todas las matrices."
+        isAdmin={form.role === "Administrador"}
+        value={form.iperFlow}
+        onChange={(iperFlow) => setForm((f) => ({ ...f, iperFlow }))}
+      />
     </div>
+  );
+}
+
+function WorkflowRolesFieldset({
+  legend,
+  adminNote,
+  isAdmin,
+  value,
+  onChange,
+}: {
+  legend: string;
+  adminNote: string;
+  isAdmin: boolean;
+  value: DocSigningFlags;
+  onChange: (value: DocSigningFlags) => void;
+}) {
+  return (
+    <fieldset className="rounded-xl border border-gray-200 p-3">
+      <legend className="px-1 text-xs font-bold text-gray-700">{legend}</legend>
+      {isAdmin ? (
+        <p className="text-[11px] text-gray-500">{adminNote}</p>
+      ) : (
+        <>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            {(
+              [
+                ["elaborar", "Elaborador"],
+                ["revisar", "Revisor"],
+                ["aprobar", "Aprobador"],
+              ] as const
+            ).map(([key, label]) => (
+              <label key={key} className="flex items-center gap-2 text-xs text-gray-700">
+                <input
+                  type="checkbox"
+                  checked={value[key]}
+                  onChange={(e) => onChange({ ...value, [key]: e.target.checked })}
+                  className="size-4 rounded border-gray-300 accent-teal-600"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          <p className="mt-1.5 text-[11px] text-gray-500">Solo un Administrador puede cambiar estos permisos.</p>
+        </>
+      )}
+    </fieldset>
   );
 }
 
@@ -314,6 +346,7 @@ export default function UsersView() {
     cargoId: "",
     areaId: "",
     docSigning: docSigningFlags(),
+    iperFlow: docSigningFlags(),
   });
 
   const resetForm = () => {
@@ -329,6 +362,7 @@ export default function UsersView() {
       cargoId: "",
       areaId: "",
       docSigning: docSigningFlags(),
+      iperFlow: docSigningFlags(),
     });
   };
 
@@ -351,6 +385,7 @@ export default function UsersView() {
       cargoId: user.cargoId || "",
       areaId: user.areaId || "",
       docSigning: docSigningFlags(user.permissions),
+      iperFlow: docSigningFlags(user.permissions, "matrizIper"),
     });
     setIsEditModalOpen(true);
   };
@@ -412,7 +447,7 @@ export default function UsersView() {
         cargoName: cargo?.name || undefined,
         areaId: form.areaId || undefined,
         areaName: area?.name || undefined,
-        permissions: { documentacionTecnica: { ...form.docSigning } },
+        permissions: { documentacionTecnica: { ...form.docSigning }, matrizIper: { ...form.iperFlow } },
       });
       setIsAddModalOpen(false);
       resetForm();
@@ -450,6 +485,7 @@ export default function UsersView() {
         permissions: {
           ...editingUser.permissions,
           documentacionTecnica: { ...editingUser.permissions?.documentacionTecnica, ...form.docSigning },
+          matrizIper: { ...editingUser.permissions?.matrizIper, ...form.iperFlow },
         },
       });
       setIsEditModalOpen(false);

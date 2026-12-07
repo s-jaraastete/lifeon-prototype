@@ -616,6 +616,7 @@ export async function saveIperMatrixToSupabase(matrix: any, orgId?: string): Pro
 
 const IPER_MATRIX_LIST_COLUMNS =
   "id, code, title, area, work_center, responsible, status, progress, total_risks, critical_risks, last_review, next_review, hazards, acknowledgements, organization_id, created_at";
+const IPER_WORKFLOW_COLUMNS = "version_major, revision, published_at, expires_at, updated_at";
 
 export async function fetchIperMatricesFromSupabase(orgId?: string): Promise<any[] | null> {
   if (!orgId?.trim()) return null;
@@ -628,16 +629,20 @@ async function fetchIperMatricesUncached(currentOrg: string): Promise<any[] | nu
   if (!client) return null;
 
   try {
-    let query = client.from("iper_matrices").select(IPER_MATRIX_LIST_COLUMNS);
+    const runQuery = (columns: string) => {
+      let query = client.from("iper_matrices").select(columns);
+      // Aislamiento estricto por tenant
+      if (currentOrg === "org_demo") {
+        query = query.or("id.like.org_demo_%,id.like.MA-%,id.in.(1,2,3,4,5,6,7)");
+      } else {
+        query = query.or(`id.like.${currentOrg}_%,organization_id.eq.${currentOrg}`);
+      }
+      return query.order("created_at", { ascending: true });
+    };
 
-    // Aislamiento estricto por tenant
-    if (currentOrg === "org_demo") {
-      query = query.or("id.like.org_demo_%,id.like.MA-%,id.in.(1,2,3,4,5,6,7)");
-    } else {
-      query = query.or(`id.like.${currentOrg}_%,organization_id.eq.${currentOrg}`);
-    }
-
-    const { data, error } = await query.order("created_at", { ascending: true });
+    let { data, error } = await runQuery(`${IPER_MATRIX_LIST_COLUMNS}, ${IPER_WORKFLOW_COLUMNS}`);
+    // Sin la migración 20261017 las columnas de versión no existen.
+    if (error?.code === "42703") ({ data, error } = await runQuery(IPER_MATRIX_LIST_COLUMNS));
 
     if (error) {
       console.warn("Error al recuperar matrices IPER de Supabase:", error);
@@ -669,6 +674,11 @@ async function fetchIperMatricesUncached(currentOrg: string): Promise<any[] | nu
       hazards: row.hazards,
       evaluations: row.hazards,
       acknowledgements: row.acknowledgements || [],
+      versionMajor: row.version_major ?? 0,
+      revision: row.revision ?? 0,
+      publishedAt: row.published_at ?? null,
+      expiresAt: row.expires_at ?? null,
+      updatedAt: row.updated_at ?? undefined,
     }));
   } catch (e) {
     console.warn("Error al recuperar matrices IPER de Supabase:", e);
