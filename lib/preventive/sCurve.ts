@@ -47,6 +47,38 @@ function actualFraction(
   return actualUnit * clamp(daysBetween(start, t) / span, 0, 1);
 }
 
+type ValidActivity = { activity: ProgramActivity; start: Date; end: Date; weight: number };
+
+function validActivities(list: ProgramActivity[]): ValidActivity[] {
+  return list.flatMap((a) => {
+    const start = parseYmd(a.startDate);
+    const end = parseYmd(a.endDate);
+    if (!start || !end || end < start) return [];
+    return [{ activity: a, start, end, weight: a.weight ?? 1 }];
+  });
+}
+
+/** Planned vs actual progress (%) at `at`, weighted like the S-curve. Null without valid dates. */
+export function sCurveAt(
+  activities: ProgramActivity[],
+  categoryFilter: string,
+  at: Date
+): { planned: number; actual: number } | null {
+  const list = categoryFilter === "Todas" ? activities : activities.filter((a) => a.category === categoryFilter);
+  const valid = validActivities(list);
+  if (valid.length === 0) return null;
+  const today = new Date();
+  today.setHours(12, 0, 0, 0);
+  const W = valid.reduce((s, v) => s + v.weight, 0);
+  let planned = 0;
+  let actual = 0;
+  for (const v of valid) {
+    planned += v.weight * plannedFraction(v.start, v.end, at);
+    actual += v.weight * actualFraction(v.start, v.end, at, today, v.activity.progress, v.activity.status);
+  }
+  return { planned: Math.round((100 * planned) / W), actual: Math.round((100 * actual) / W) };
+}
+
 export type SCurveBuildResult =
   | { ok: true; points: SCurvePoint[]; minDate: string; maxDate: string }
   | { ok: false; reason: "no_activities" | "no_valid_dates" };
@@ -61,20 +93,7 @@ export function buildSCurveSeries(
   }
   if (list.length === 0) return { ok: false, reason: "no_activities" };
 
-  const valid = list
-    .map((a) => {
-      const start = parseYmd(a.startDate);
-      const end = parseYmd(a.endDate);
-      if (!start || !end || end < start) return null;
-      const weight = a.weight ?? 1;
-      return { activity: a, start, end, weight };
-    })
-    .filter(Boolean) as {
-    activity: ProgramActivity;
-    start: Date;
-    end: Date;
-    weight: number;
-  }[];
+  const valid = validActivities(list);
 
   if (valid.length === 0) return { ok: false, reason: "no_valid_dates" };
 

@@ -45,8 +45,22 @@ export interface ActivityEvidence {
   name: string;
   type: "Documento" | "Fotografía" | "Registro" | "Certificado" | "Informe" | "Otro";
   uploadedAt: string;
+  /** Size in bytes, as a string (legacy). */
   fileSize?: string;
+  /** Storage path inside the private `program-evidence` bucket. */
   url?: string;
+}
+
+export interface ProgressRecord {
+  id: string;
+  fromProgress: number;
+  toProgress: number;
+  comment: string;
+  authorUserId?: string;
+  authorName: string;
+  createdAt: string; // ISO
+  updatedAt?: string; // ISO
+  evidences: ActivityEvidence[];
 }
 
 export interface ProgramActivity {
@@ -71,6 +85,8 @@ export interface ProgramActivity {
   /** Peso relativo para Curva S (default 1 si no se define) */
   weight?: number;
   evidences: ActivityEvidence[];
+  /** Newest first. */
+  progressRecords?: ProgressRecord[];
   observations?: string;
 }
 

@@ -1,20 +1,27 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import {
   ProgramActivity,
   ActivityEvidence,
   PreventiveProgramMetrics,
   ActivityCategory,
   ActivityStatus,
+  ProgressRecord,
 } from "@/types/preventiveProgram";
 import { useLifeOnPreferences } from "./useLifeOnPreferences";
 import { getScopedStorageKey } from "@/lib/auth/authService";
 import { savePreventiveActivitiesToSupabase } from "@/lib/services/supabaseService";
 import {
+  deletePreventiveActivity,
+  deletePreventiveEvidence,
+  deletePreventiveProgressRecord,
   fetchPreventiveActivities,
+  getEvidenceDownloadUrl,
   savePreventiveActivities,
+  uploadProgressEvidence,
 } from "@/lib/repositories/planningRepository";
+import { statusForProgress } from "@/lib/preventive/activityStatus";
 import {
   isStorageEvent,
   setLocalStorageJsonIfChanged,
@@ -833,10 +840,148 @@ export function usePreventiveProgram() {
 
   const deleteActivity = useCallback(
     (id: string) => {
-      const updated = activities.filter((a) => a.id !== id);
-      persistActivities(updated);
+      const target = activities.find((a) => a.id === id);
+      const paths = (target?.progressRecords || [])
+        .flatMap((r) => r.evidences)
+        .concat(target?.evidences || [])
+        .flatMap((ev) => (ev.url ? [ev.url] : []));
+      persistActivities(activities.filter((a) => a.id !== id));
+      // persistActivities only upserts: remove the row explicitly or it returns on next load.
+      void deletePreventiveActivity(orgId, id, paths);
     },
-    [activities, persistActivities]
+    [activities, persistActivities, orgId]
+  );
+
+  // Async progress actions read the latest list after uploads finish.
+  const activitiesRef = useRef(activities);
+  useEffect(() => {
+    activitiesRef.current = activities;
+  }, [activities]);
+
+  const uploadEvidences = useCallback(
+    async (activityId: string, recordId: string, files: File[]): Promise<ActivityEvidence[] | null> => {
+      const uploaded: ActivityEvidence[] = [];
+      for (const file of files) {
+        const { path, error } = await uploadProgressEvidence(orgId, activityId, recordId, file);
+        if (error) {
+          void deletePreventiveEvidence(orgId, [], uploaded.flatMap((ev) => (ev.url ? [ev.url] : [])));
+          return null;
+        }
+        uploaded.push({
+          id: `ev-${crypto.randomUUID()}`,
+          name: file.name,
+          type: evidenceTypeFor(file.name),
+          uploadedAt: new Date().toISOString(),
+          fileSize: String(file.size),
+          url: path ?? undefined,
+        });
+      }
+      return uploaded;
+    },
+    [orgId]
+  );
+
+  const replaceActivity = useCallback(
+    (next: ProgramActivity) => {
+      persistActivities(activitiesRef.current.map((a) => (a.id === next.id ? next : a)));
+    },
+    [persistActivities]
+  );
+
+  /** Returns false when an upload fails; nothing is saved in that case. */
+  const registerProgress = useCallback(
+    async (activityId: string, input: { toProgress: number; comment: string; files: File[] }) => {
+      const act = activitiesRef.current.find((a) => a.id === activityId);
+      if (!act) return false;
+      const recordId = `rec-${crypto.randomUUID()}`;
+      const evidences = await uploadEvidences(activityId, recordId, input.files);
+      if (!evidences) return false;
+
+      const record: ProgressRecord = {
+        id: recordId,
+        fromProgress: act.progress,
+        toProgress: input.toProgress,
+        comment: input.comment.trim(),
+        authorUserId: currentUser?.id,
+        authorName: currentUser?.name || "Usuario",
+        createdAt: new Date().toISOString(),
+        evidences,
+      };
+      const latest = activitiesRef.current.find((a) => a.id === activityId) ?? act;
+      replaceActivity({
+        ...latest,
+        progress: input.toProgress,
+        status: statusForProgress(latest, input.toProgress),
+        progressRecords: [record, ...(latest.progressRecords || [])],
+      });
+      return true;
+    },
+    [currentUser?.id, currentUser?.name, replaceActivity, uploadEvidences]
+  );
+
+  const updateProgressRecord = useCallback(
+    async (
+      activityId: string,
+      recordId: string,
+      input: { toProgress: number; comment: string; newFiles: File[]; removedEvidenceIds: string[] }
+    ) => {
+      const act = activitiesRef.current.find((a) => a.id === activityId);
+      const records = act?.progressRecords || [];
+      const record = records.find((r) => r.id === recordId);
+      if (!act || !record) return false;
+
+      const added = await uploadEvidences(activityId, recordId, input.newFiles);
+      if (!added) return false;
+      const removed = record.evidences.filter((ev) => input.removedEvidenceIds.includes(ev.id));
+      void deletePreventiveEvidence(
+        orgId,
+        removed.map((ev) => ev.id),
+        removed.flatMap((ev) => (ev.url ? [ev.url] : []))
+      );
+
+      // Only the latest record may move the percentage; older ones keep the chain intact.
+      const isLatest = records[0]?.id === recordId;
+      const toProgress = isLatest ? input.toProgress : record.toProgress;
+      const updatedRecord: ProgressRecord = {
+        ...record,
+        toProgress,
+        comment: input.comment.trim(),
+        updatedAt: new Date().toISOString(),
+        evidences: record.evidences.filter((ev) => !input.removedEvidenceIds.includes(ev.id)).concat(added),
+      };
+      const latest = activitiesRef.current.find((a) => a.id === activityId) ?? act;
+      replaceActivity({
+        ...latest,
+        ...(isLatest ? { progress: toProgress, status: statusForProgress(latest, toProgress) } : {}),
+        progressRecords: (latest.progressRecords || []).map((r) => (r.id === recordId ? updatedRecord : r)),
+      });
+      return true;
+    },
+    [orgId, replaceActivity, uploadEvidences]
+  );
+
+  /** Only the latest record can be deleted; progress returns to its starting value. */
+  const deleteProgressRecord = useCallback(
+    async (activityId: string, recordId: string) => {
+      const act = activitiesRef.current.find((a) => a.id === activityId);
+      const record = act?.progressRecords?.[0];
+      if (!act || !record || record.id !== recordId) return false;
+      const ok = await deletePreventiveProgressRecord(
+        orgId,
+        recordId,
+        record.evidences.flatMap((ev) => (ev.url ? [ev.url] : []))
+      );
+      if (!ok) return false;
+      const latest = activitiesRef.current.find((a) => a.id === activityId) ?? act;
+      replaceActivity({
+        ...latest,
+        progress: record.fromProgress,
+        status: statusForProgress(latest, record.fromProgress),
+        progressRecords: (latest.progressRecords || []).filter((r) => r.id !== recordId),
+      });
+      return true;
+    },
+    [orgId, replaceActivity]
   );
 
   // Gestión de Evidencias
@@ -1020,7 +1165,19 @@ export function usePreventiveProgram() {
     deleteActivity,
     addEvidence,
     removeEvidence,
+    registerProgress,
+    updateProgressRecord,
+    deleteProgressRecord,
+    getEvidenceUrl: getEvidenceDownloadUrl,
     generateBaseProgram,
     importExistingProgramActivities,
   };
+}
+
+function evidenceTypeFor(fileName: string): ActivityEvidence["type"] {
+  const ext = fileName.split(".").pop()?.toLowerCase();
+  if (ext === "png" || ext === "jpg" || ext === "jpeg") return "Fotografía";
+  if (ext === "xlsx" || ext === "xls") return "Registro";
+  if (ext === "pdf") return "Documento";
+  return "Otro";
 }
