@@ -62,6 +62,7 @@ import {
   applyTransition,
   displayStatus,
   expiryInfo,
+  headerActions,
   NO_IPER_ROLES,
   versionLabel,
   workflowErrorMessage,
@@ -127,34 +128,6 @@ export interface IperMatrixItem {
   /** Historial del flujo en modo local (sin base de datos). */
   localEvents?: IperMatrixEvent[];
 }
-
-export const getStatusBadgeStyle = (status: MatrixStatus) => {
-  switch (status) {
-    case "Vigente":
-      return "bg-[#ECFDF5] text-[#10B981] border-[#A7F3D0]";
-    case "En revisión":
-      return "bg-[#EFF6FF] text-[#3B82F6] border-[#BFDBFE]";
-    case "Borrador":
-      return "bg-[#F3F4F6] text-[#374151] border-[#E5E7EB]";
-    case "Observada":
-    case "Observado":
-      return "bg-[#FEF9C3] text-[#CA8A04] border-[#FDE047]";
-    case "En actualización":
-    case "En modificación":
-      return "bg-[#E0F2FE] text-[#0284C7] border-[#BAE6FD]";
-    case "En aprobación":
-      return "bg-[#FAF5FF] text-[#9333EA] border-[#E9D5FF]";
-    case "Vencida":
-    case "Vencido":
-      return "bg-[#FEE2E2] text-[#DC2626] border-[#FECACA]";
-    case "Rechazada":
-      return "bg-[#FFF1F2] text-[#E11D48] border-[#FECDD3]";
-    case "No iniciado":
-      return "bg-[#F3F4F6] text-[#6B7280] border-gray-200";
-    default:
-      return "bg-gray-100 text-gray-700 border-gray-200";
-  }
-};
 
 export const INITIAL_MATRICES: IperMatrixItem[] = [
   {
@@ -730,6 +703,8 @@ export default function IperMatrixView({
     void updateAndPersistMatrices(matrices.filter((m) => !sameMatrixId(m.id, toDelete.id)));
     void deleteIperMatrixFromSupabase(toDelete.id, orgId);
     showToast(`Matriz ${toDelete.code} eliminada`);
+    if (selectedMatrix && sameMatrixId(selectedMatrix.id, toDelete.id)) setSelectedMatrix(null);
+    if (historyId && sameMatrixId(historyId, toDelete.id)) setHistoryId(null);
     setToDelete(null);
   };
 
@@ -1111,6 +1086,48 @@ export default function IperMatrixView({
   };
 
   const toastNode = <PlanningToast toast={toast} onClose={() => setToast(null)} />;
+  const pendingMatrix = findMatrix(pending?.id);
+  const dialogsNode = (
+    <>
+      <WorkflowConfirmDialog
+        action={pending && !isCommentAction(pending.action) ? pending.action : null}
+        busy={busy}
+        onConfirm={() => void confirmPending()}
+        onCancel={() => setPending(null)}
+      />
+      {pending && pendingMatrix && isCommentAction(pending.action) && (
+        <WorkflowCommentModal
+          action={pending.action}
+          onClose={() => setPending(null)}
+          onSubmit={(comment, files) => runWorkflow(pending.id, pending.action, comment, files)}
+        />
+      )}
+      {shownComment && (
+        <WorkflowEventModal
+          event={shownComment}
+          onClose={() => setCommentView(null)}
+          getUrl={getIperEvidenceUrl}
+          onDownloadError={() => showToast("No pudimos descargar el archivo. Por favor vuelve a intentarlo", "error")}
+        />
+      )}
+      {editing && (
+        <EditMatrixModal
+          initial={{ code: editing.code, name: editing.name, workCenter: editing.workCenter, responsible: editing.responsible }}
+          onClose={() => setEditing(null)}
+          onSave={handleSaveEditData}
+        />
+      )}
+      <ConfirmDialog
+        open={Boolean(toDelete)}
+        title="¿Eliminar matriz?"
+        description={`Se eliminará la matriz ${toDelete?.code ?? ""} con todos sus registros. Esta acción no se puede deshacer.`}
+        confirmLabel="Eliminar"
+        tone="danger"
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setToDelete(null)}
+      />
+    </>
+  );
 
   const historyMatrix = findMatrix(historyId ?? undefined);
   if (historyMatrix) {
@@ -1126,7 +1143,10 @@ export default function IperMatrixView({
           expiresAt={historyMatrix.expiresAt}
           dbMatrixId={workflowRemote ? scopedIperMatrixId(historyMatrix.id, orgId) : null}
           localEvents={historyMatrix.localEvents ?? []}
-          onBackToList={() => setHistoryId(null)}
+          onBackToList={() => {
+            setHistoryId(null);
+            setSelectedMatrix(null);
+          }}
           onOpenMatrix={() => {
             setHistoryId(null);
             openMatrix(historyMatrix);
@@ -1134,16 +1154,30 @@ export default function IperMatrixView({
           onDownloadError={() => showToast("No pudimos descargar el archivo. Por favor vuelve a intentarlo", "error")}
         />
         {toastNode}
+        {dialogsNode}
       </>
     );
   }
 
   // Si hay una matriz seleccionada, mostrar la vista detallada de inspección y edición
-  if (selectedMatrix) {
+  // La copia seleccionada queda vieja tras un paso del flujo: se lee la versión vigente de la lista.
+  const detailMatrix = selectedMatrix ? (findMatrix(selectedMatrix.id) ?? selectedMatrix) : null;
+  if (detailMatrix) {
+    const status = statusOf(detailMatrix);
+    const version = versionLabel(status, detailMatrix.versionMajor ?? 0, detailMatrix.revision ?? 0);
     return (
       <>
         <IperMatrixDetailView
-          matrix={selectedMatrix}
+          key={detailMatrix.id}
+          matrix={detailMatrix}
+          status={status}
+          versionText={version}
+          expiry={matrixExpiry(detailMatrix, status)}
+          workflowActions={headerActions(status, roles)}
+          onRunAction={(action) => setPending({ id: detailMatrix.id, action })}
+          menu={menuFor(detailMatrix, status).filter((item) => item.label !== "Ir a la matriz")}
+          onEditData={() => setEditing(detailMatrix)}
+          onExport={() => downloadIperMatrixXlsx(detailMatrix, status, version)}
           initialOpenWizard={openWizardOnSelect}
           onBack={() => {
             setSelectedMatrix(null);
@@ -1157,10 +1191,11 @@ export default function IperMatrixView({
           }}
           onOpenAprVirtual={onOpenAprVirtual}
           onCreateArtpFromTask={
-            onNavigateToArtp ? (taskName) => onNavigateToArtp(taskName, selectedMatrix.id) : undefined
+            onNavigateToArtp ? (taskName) => onNavigateToArtp(taskName, detailMatrix.id) : undefined
           }
         />
         {toastNode}
+        {dialogsNode}
       </>
     );
   }
@@ -1211,8 +1246,6 @@ export default function IperMatrixView({
     attention: countBy(["Observada", "Rechazada"]),
     expiring: countBy(["Vencida"]) + dueSoon,
   };
-
-  const pendingMatrix = findMatrix(pending?.id);
 
   return (
     <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)]">
@@ -1387,43 +1420,7 @@ export default function IperMatrixView({
         )}
       </section>
 
-      <WorkflowConfirmDialog
-        action={pending && !isCommentAction(pending.action) ? pending.action : null}
-        busy={busy}
-        onConfirm={() => void confirmPending()}
-        onCancel={() => setPending(null)}
-      />
-      {pending && pendingMatrix && isCommentAction(pending.action) && (
-        <WorkflowCommentModal
-          action={pending.action}
-          onClose={() => setPending(null)}
-          onSubmit={(comment, files) => runWorkflow(pending.id, pending.action, comment, files)}
-        />
-      )}
-      {shownComment && (
-        <WorkflowEventModal
-          event={shownComment}
-          onClose={() => setCommentView(null)}
-          getUrl={getIperEvidenceUrl}
-          onDownloadError={() => showToast("No pudimos descargar el archivo. Por favor vuelve a intentarlo", "error")}
-        />
-      )}
-      {editing && (
-        <EditMatrixModal
-          initial={{ code: editing.code, name: editing.name, workCenter: editing.workCenter, responsible: editing.responsible }}
-          onClose={() => setEditing(null)}
-          onSave={handleSaveEditData}
-        />
-      )}
-      <ConfirmDialog
-        open={Boolean(toDelete)}
-        title="¿Eliminar matriz?"
-        description={`Se eliminará la matriz ${toDelete?.code ?? ""} con todos sus registros. Esta acción no se puede deshacer.`}
-        confirmLabel="Eliminar"
-        tone="danger"
-        onConfirm={handleConfirmDelete}
-        onCancel={() => setToDelete(null)}
-      />
+      {dialogsNode}
 
       {/* =========================================================================
           MODAL: + NUEVA MATRIZ IPER (Reqs 9-14, 39)

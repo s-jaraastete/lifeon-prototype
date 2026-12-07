@@ -1,36 +1,37 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import clsx from "clsx";
 import {
-  LuArrowLeft,
-  LuPlus,
-  LuFileSpreadsheet,
-  LuDownload,
-  LuSearch,
-  LuFilter,
-  LuPencil,
-  LuTrash2,
-  LuCircleCheck,
-  LuTriangleAlert,
-  LuShieldAlert,
-  LuMapPin,
-  LuUserRound,
-  LuCalendar,
-  LuX,
-  LuSave,
-  LuEye,
+  LuAlignLeft,
   LuAtom,
-  LuSlidersHorizontal,
+  LuChevronLeft,
+  LuChevronRight,
+  LuCircleCheck,
+  LuClipboardList,
+  LuCloudDownload,
+  LuEllipsis,
   LuFileText,
-  LuLock,
-  LuTable,
+  LuFlame,
+  LuMapPin,
+  LuPencil,
+  LuPlus,
+  LuSave,
+  LuSearch,
+  LuTrash2,
+  LuUserRound,
+  LuX,
 } from "react-icons/lu";
-import { IperMatrixItem, MatrixStatus, getStatusBadgeStyle } from "./IperMatrixView";
+import type { IperMatrixItem } from "./IperMatrixView";
 import IperMatrixWizard from "./IperMatrixWizard";
 import IrlDocumentModal from "./IrlDocumentModal";
 import { useLifeOnPreferences } from "@/hooks/useLifeOnPreferences";
-import { convert5x5ToVep3x3 } from "@/lib/riskEngine/riskEquivalence";
+import { isContentEditable, type ExpiryTone, type IperWorkflowAction, type IperWorkflowStatus } from "@/lib/iper/workflow";
+import { recordState, riskCode, splitProcess, splitTask, type RecordState } from "@/lib/iper/records";
+import { ActionMenu, buttonClass, CardHeader, ConfirmDialog, EmptyState, Pill, StatCard, type MenuItem } from "./shared/ui";
+import MatrixStatusBadge from "./iper/MatrixStatusBadge";
+import RiskHeatmap, { type HeatmapPoint } from "./iper/RiskHeatmap";
+import { HEADER_BUTTON } from "./iper/workflowCopy";
 
 export interface IperEvaluationRow {
   id: string;
@@ -53,6 +54,29 @@ export interface IperEvaluationRow {
   area?: string;
   workCenter?: string;
 }
+
+const RECORD_FILTERS: { value: RecordState | "Todos"; label: string }[] = [
+  { value: "Todos", label: "Todos" },
+  { value: "Evaluado", label: "Evaluados" },
+  { value: "Borrador", label: "Borradores" },
+  { value: "No iniciado", label: "No iniciados" },
+];
+
+const RECORD_STATE_STYLE: Record<RecordState, string> = {
+  Evaluado: "bg-green-100 text-green-700",
+  Borrador: "bg-grey-200 text-neutral-secondary",
+  "No iniciado": "bg-grey-200 text-neutral-secondary",
+};
+
+const LEVEL_STYLE: Record<IperEvaluationRow["initialLevel"], string> = {
+  Crítico: "bg-red-error-100 text-red-error-600",
+  Alto: "bg-orange-100 text-orange-600",
+  Medio: "bg-yellow-100 text-yellow-700",
+  Bajo: "bg-green-100 text-green-700",
+};
+
+const RECORD_HEADERS = ["Código", "Área", "Proceso", "Subproceso", "Tarea", "Estado", "Peligro", "Riesgo (Código)", "P", "S", "NR", "Nivel", "Acciones"];
+const PAGE_SIZE = 10;
 
 const DEFAULT_EVALUATIONS: Record<string, IperEvaluationRow[]> = {
   "MA-001": [
@@ -138,6 +162,16 @@ interface IperMatrixDetailViewProps {
   onOpenAprVirtual?: () => void;
   onCreateArtpFromTask?: (taskName: string, cargo?: string) => void;
   initialOpenWizard?: boolean;
+  /** Estado mostrado (deriva "Vencida") y datos del flujo calculados por la lista. */
+  status: IperWorkflowStatus;
+  versionText: string;
+  expiry: { label: string; tone: ExpiryTone };
+  workflowActions: IperWorkflowAction[];
+  onRunAction: (action: IperWorkflowAction) => void;
+  /** Ítems del menú de la matriz (historial, exportar, copiar enlace, eliminar...). */
+  menu: MenuItem[];
+  onEditData: () => void;
+  onExport: () => void;
 }
 
 export default function IperMatrixDetailView({
@@ -147,6 +181,14 @@ export default function IperMatrixDetailView({
   onOpenAprVirtual,
   onCreateArtpFromTask,
   initialOpenWizard,
+  status,
+  versionText,
+  expiry,
+  workflowActions,
+  onRunAction,
+  menu,
+  onEditData,
+  onExport,
 }: IperMatrixDetailViewProps) {
   const [evaluations, setEvaluations] = useState<IperEvaluationRow[]>(() => {
     if (matrix.evaluations && Array.isArray(matrix.evaluations) && matrix.evaluations.length > 0) {
@@ -156,21 +198,17 @@ export default function IperMatrixDetailView({
     return DEFAULT_EVALUATIONS[matrix.code] || [];
   });
   const [search, setSearch] = useState("");
-  const [levelFilter, setLevelFilter] = useState("Todos");
 
   const { preferences } = useLifeOnPreferences();
   const currentMethodology = preferences.moduleConfigurations?.miper?.methodology || "dynamic5x5_vep";
-  const isDynamicMethod = currentMethodology === "dynamic5x5_vep";
-  const [dynamicScale, setDynamicScale] = useState<"5x5" | "3x3">("5x5");
 
   // Modals State
   const [isWizardOpen, setIsWizardOpen] = useState(initialOpenWizard || false);
   const [isIrlModalOpen, setIsIrlModalOpen] = useState(false);
   const [isAddEvaluationOpen, setIsAddEvaluationOpen] = useState(false);
-  const [isEditGeneralOpen, setIsEditGeneralOpen] = useState(false);
   const [editingRow, setEditingRow] = useState<IperEvaluationRow | null>(null);
 
-  const isMatrixVigente = matrix.status === "Vigente";
+  const matrixName = matrix.name || matrix.title || "Matriz IPER";
 
   // Form State for New/Edit Hazard Evaluation
   const [formProcess, setFormProcess] = useState(matrix.name);
@@ -183,20 +221,6 @@ export default function IperMatrixDetailView({
   const [formProbRes, setFormProbRes] = useState(1);
   const [formSevRes, setFormSevRes] = useState(2);
   const [formControlStatus, setFormControlStatus] = useState<"Implementado" | "En proceso" | "Pendiente">("Implementado");
-
-  // General Edit Form State
-  const [generalName, setGeneralName] = useState(matrix.name || matrix.title || "");
-  const [generalWorkCenter, setGeneralWorkCenter] = useState(matrix.workCenter || matrix.workCenterName || "");
-  const [generalResponsible, setGeneralResponsible] = useState(matrix.responsible || "");
-  const [generalStatus, setGeneralStatus] = useState<MatrixStatus>(matrix.status);
-
-  // Mantener los campos del formulario sincronizados con las actualizaciones del prop matrix
-  useEffect(() => {
-    setGeneralName(matrix.name || matrix.title || "");
-    setGeneralWorkCenter(matrix.workCenter || matrix.workCenterName || "");
-    setGeneralResponsible(matrix.responsible || "");
-    setGeneralStatus(matrix.status);
-  }, [matrix.name, matrix.title, matrix.workCenter, matrix.workCenterName, matrix.responsible, matrix.status]);
 
   const calculateLevel = (score: number): "Crítico" | "Alto" | "Medio" | "Bajo" => {
     if (score >= 16) return "Crítico";
@@ -305,64 +329,54 @@ export default function IperMatrixDetailView({
     setIsAddEvaluationOpen(true);
   };
 
-  const handleSaveGeneral = (e: React.FormEvent) => {
-    e.preventDefault();
-    const cleanName = generalName.trim();
-    const cleanWc = generalWorkCenter.trim();
-    const cleanResp = generalResponsible.trim();
+  const editable = isContentEditable(status);
+  const [recordFilter, setRecordFilter] = useState<RecordState | "Todos">("Todos");
+  const [view, setView] = useState<"table" | "heatmap">("table");
+  const [page, setPage] = useState(1);
+  const [rowToDelete, setRowToDelete] = useState<IperEvaluationRow | null>(null);
 
-    const updated: IperMatrixItem = {
-      ...matrix,
-      name: cleanName,
-      title: cleanName,
-      workCenter: cleanWc,
-      workCenterName: cleanWc,
-      responsible: cleanResp,
-      status: generalStatus,
-      evaluations: evaluations,
-      totalRecords: evaluations.length,
-      intolerableRisks: evaluations.filter((ev) => ev.initialLevel === "Crítico").length,
-    };
-    onUpdateMatrix(updated);
-    setIsEditGeneralOpen(false);
-  };
+  const query = search.trim().toLowerCase();
+  const filteredEvaluations = evaluations.filter(
+    (row) =>
+      (recordFilter === "Todos" || recordState(row) === recordFilter) &&
+      [row.id, row.process, row.task, row.hazard, row.riskEvent, row.area].some((v) => v?.toLowerCase().includes(query))
+  );
+  const pageCount = Math.max(1, Math.ceil(filteredEvaluations.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageRows = filteredEvaluations.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
-  const handleExportCSV = () => {
-    const headers = "ID,Proceso,Tarea,Peligro,Evento de Riesgo,Prob Inicial,Sev Inicial,Riesgo Inicial,Nivel Inicial,Medidas de Control,Prob Residual,Sev Residual,Riesgo Residual,Nivel Residual,Estado del Control,Responsable\n";
-    const body = evaluations
-      .map(
-        (r) =>
-          `"${r.id}","${r.process}","${r.task}","${r.hazard}","${r.riskEvent}",${r.probInitial},${r.sevInitial},${r.riskInitial},"${r.initialLevel}","${r.controls.replace(/"/g, '""')}",${r.probResidual},${r.sevResidual},${r.riskResidual},"${r.residualLevel}","${r.controlStatus}","${r.responsible}"`
-      )
-      .join("\n");
+  const highOrCritical = evaluations.filter((e) => e.initialLevel === "Crítico" || e.initialLevel === "Alto").length;
+  const pendingControls = evaluations.filter((e) => e.controlStatus !== "Implementado").length;
+  const reevaluated = evaluations.filter((e) => e.probResidual > 0 && e.sevResidual > 0).length;
+  const reevaluatedPct = evaluations.length ? Math.round((reevaluated / evaluations.length) * 100) : 0;
 
-    const blob = new Blob(["\ufeff" + headers + body], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.setAttribute("href", url);
-    link.setAttribute("download", `Matriz_${matrix.code}_${new Date().toISOString().slice(0, 10)}.csv`);
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
+  const heatmapPoints: HeatmapPoint[] = evaluations
+    .filter((ev) => ev.probResidual && ev.sevResidual)
+    .map((ev) => ({
+      id: ev.id,
+      prob: ev.probResidual,
+      sev: ev.sevResidual,
+      title: ev.hazard || ev.riskEvent,
+      workCenter: ev.workCenter || matrix.workCenter,
+      processTask: [ev.process, ev.task].filter(Boolean).join(" / "),
+      score: ev.riskResidual,
+    }));
 
-  const filteredEvaluations = evaluations.filter((row) => {
-    const matchesSearch =
-      row.task.toLowerCase().includes(search.toLowerCase()) ||
-      row.hazard.toLowerCase().includes(search.toLowerCase()) ||
-      row.controls.toLowerCase().includes(search.toLowerCase()) ||
-      row.process.toLowerCase().includes(search.toLowerCase());
+  const rowMenu = (row: IperEvaluationRow): MenuItem[] => [
+    ...(editable ? [{ label: "Editar registro", icon: <LuPencil />, onClick: () => openEditEvaluation(row) }] : []),
+    ...(onCreateArtpFromTask
+      ? [{ label: "Crear ARTP", icon: <LuClipboardList />, onClick: () => onCreateArtpFromTask(splitTask(row.task).task, row.cargo) }]
+      : []),
+    ...(editable ? [{ label: "Eliminar", icon: <LuTrash2 />, onClick: () => setRowToDelete(row), danger: true }] : []),
+  ];
 
-    const matchesLevel =
-      levelFilter === "Todos" || row.initialLevel === levelFilter || row.residualLevel === levelFilter;
-
-    return matchesSearch && matchesLevel;
-  });
-
-  const criticalCount = evaluations.filter((e) => e.initialLevel === "Crítico").length;
-  const highCount = evaluations.filter((e) => e.initialLevel === "Alto").length;
-  const mediumCount = evaluations.filter((e) => e.initialLevel === "Medio").length;
-  const lowCount = evaluations.filter((e) => e.initialLevel === "Bajo").length;
+  const headerMenu: MenuItem[] = [
+    ...(onOpenAprVirtual ? [{ label: "Generar APR con IA", icon: <LuAtom />, onClick: onOpenAprVirtual }] : []),
+    ...(status === "Vigente"
+      ? [{ label: "Información de Riesgos Laborales (IRL)", icon: <LuFileText />, onClick: () => setIsIrlModalOpen(true) }]
+      : []),
+    ...menu,
+  ];
 
   if (isWizardOpen) {
     return (
@@ -387,522 +401,327 @@ export default function IperMatrixDetailView({
   }
 
   return (
-    <div className="flex flex-col gap-4 font-[family-name:var(--font-poppins)] animate-in fade-in duration-200">
-      {/* Botón de Retorno y Barra Superior */}
-      <div className="flex items-center justify-between flex-wrap gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="flex items-center gap-2 text-xs font-semibold text-gray-600 hover:text-gray-900 bg-white border border-gray-200 px-3.5 py-2 rounded-xl transition cursor-pointer shadow-2xs hover:bg-gray-50"
-        >
-          <LuArrowLeft className="w-4 h-4" />
-          Volver a Matrices
-        </button>
-
-        <div className="flex items-center gap-2 flex-wrap">
-          {/* Botón Información de Riesgos Laborales (IRL) */}
-          <button
-            type="button"
-            onClick={() => {
-              if (isMatrixVigente) {
-                setIsIrlModalOpen(true);
-              }
-            }}
-            disabled={!isMatrixVigente}
-            title={
-              isMatrixVigente
-                ? "Información de Riesgos Laborales (IRL)"
-                : "El documento IRL solo está disponible para matrices en estado Vigente"
-            }
-            className={clsx(
-              "flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-2xs",
-              isMatrixVigente
-                ? "bg-white text-teal-900 hover:bg-teal-50 border border-teal-300 ring-2 ring-teal-500/10 cursor-pointer"
-                : "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed opacity-60"
-            )}
-          >
-            <LuFileText className={clsx("w-4 h-4", isMatrixVigente ? "text-teal-600" : "text-gray-400")} />
-            <span>Información de Riesgos Laborales (IRL)</span>
-            {!isMatrixVigente && <LuLock className="w-3 h-3 text-gray-400" />}
+    <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)]">
+      <section className="flex flex-col gap-5 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)]">
+        <nav aria-label="Ruta" className="flex flex-wrap items-center gap-2 text-sm text-neutral-tertiary">
+          <button type="button" onClick={onBack} className="cursor-pointer hover:text-neutral-primary">
+            Matrices IPER
           </button>
+          <LuChevronRight className="size-4" aria-hidden />
+          <span className="max-w-[320px] truncate font-medium text-neutral-primary">{matrixName}</span>
+        </nav>
 
-          <button
-            type="button"
-            onClick={() => setIsWizardOpen(true)}
-            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 transition cursor-pointer shadow-xs"
-          >
-            <LuTable className="w-4 h-4" />
-            Confeccionar matriz (5 etapas)
-          </button>
-
-          {onOpenAprVirtual && (
-            <button
-              type="button"
-              onClick={onOpenAprVirtual}
-              className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 transition cursor-pointer"
-            >
-              <LuAtom className="w-4 h-4 text-teal-600" />
-              Generar APR con IA
-            </button>
-          )}
-
-          <button
-            type="button"
-            onClick={handleExportCSV}
-            className="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 transition cursor-pointer shadow-2xs"
-          >
-            <LuFileSpreadsheet className="w-4 h-4 text-emerald-600" />
-            Exportar XLSX / CSV
-          </button>
-        </div>
-      </div>
-
-      {/* Tarjeta de Encabezado y Metadatos de la Matriz */}
-      <div className="bg-white rounded-2xl p-6 shadow-xs border border-gray-100 flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-100 pb-4">
-          <div className="flex items-start gap-3.5">
-            <span className="bg-teal-50 text-teal-800 font-mono font-bold text-sm px-3 py-1.5 rounded-xl border border-teal-200 self-start">
-              {matrix.code}
-            </span>
-            <div>
-              <div className="flex items-center gap-2.5 flex-wrap">
-                <h2 className="text-xl font-bold text-gray-900 tracking-tight">{matrix.name}</h2>
-                <span
-                  className={clsx(
-                    "px-3 py-0.5 rounded-full text-xs font-bold border",
-                    getStatusBadgeStyle(matrix.status)
-                  )}
+        <div className="flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between">
+          <div className="flex min-w-0 flex-col gap-2">
+            <div className="flex items-center gap-2">
+              <h1 className="truncate text-2xl font-semibold text-neutral-primary">{matrixName}</h1>
+              {editable && (
+                <button
+                  type="button"
+                  onClick={onEditData}
+                  aria-label="Editar datos de la matriz"
+                  className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-lg text-neutral-secondary hover:bg-grey-100"
                 >
-                  {matrix.status}
-                </span>
-              </div>
-              <p className="text-xs text-gray-500 mt-1">
-                Inventario de peligros y evaluación de riesgos bajo el marco legal chileno Decreto Supremo N° 44.
-              </p>
+                  <LuPencil className="size-4" />
+                </button>
+              )}
             </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setIsEditGeneralOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-gray-700 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl transition cursor-pointer self-start md:self-auto"
-          >
-            <LuPencil className="w-3.5 h-3.5" />
-            Editar Datos Matriz
-          </button>
-        </div>
-
-        {/* Metadatos Rápidos */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
-          <div className="flex items-center gap-2">
-            <LuMapPin className="w-4 h-4 text-teal-600 flex-shrink-0" />
-            <div>
-              <p className="text-[11px] text-gray-400">Centro de Trabajo</p>
-              <p className="font-semibold text-gray-800">{matrix.workCenter}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuUserRound className="w-4 h-4 text-teal-600 flex-shrink-0" />
-            <div>
-              <p className="text-[11px] text-gray-400">Responsable de Elaboración</p>
-              <p className="font-semibold text-gray-800">{matrix.responsible}</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuCalendar className="w-4 h-4 text-teal-600 flex-shrink-0" />
-            <div>
-              <p className="text-[11px] text-gray-400">Vigencia / Vencimiento</p>
-              <p className={clsx("font-semibold", matrix.isExpired ? "text-red-600" : "text-gray-800")}>
-                {matrix.expiryText}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <LuShieldAlert className="w-4 h-4 text-teal-600 flex-shrink-0" />
-            <div>
-              <p className="text-[11px] text-gray-400">Total Evaluaciones</p>
-              <p className="font-semibold text-gray-800">{evaluations.length} Registros activos</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 🌟 BANNER DESTACADO: INFORMACIÓN DE RIESGOS LABORALES (IRL) */}
-      <div className="bg-teal-50 rounded-2xl p-5 border border-teal-200/90 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-start gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-teal-600 text-white flex items-center justify-center flex-shrink-0 mt-0.5 shadow-xs">
-            <LuFileText className="w-5 h-5" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2 flex-wrap">
-              <h3 className="text-sm font-bold text-gray-900 tracking-tight">
-                Información de Riesgos Laborales (IRL)
-              </h3>
-              <span
-                className={clsx(
-                  "px-2.5 py-0.5 rounded-full text-[10px] font-bold border",
-                  isMatrixVigente
-                    ? "bg-teal-100 text-teal-800 border-teal-300"
-                    : "bg-amber-50 text-amber-800 border-amber-200"
-                )}
-              >
-                {isMatrixVigente ? "Habilitado / Vigente" : "Bloqueado (Requiere estado Vigente)"}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-neutral-secondary">
+              <MatrixStatusBadge status={status} />
+              <span>
+                {matrix.code} • {versionText}
+              </span>
+              <span className="flex items-center gap-1">
+                <LuMapPin className="size-4" aria-hidden />
+                {matrix.workCenter || "—"}
+              </span>
+              <span className="flex items-center gap-1">
+                <LuUserRound className="size-4" aria-hidden />
+                {matrix.responsible || "—"}
+              </span>
+              <span className={clsx(expiry.tone === "warning" && "text-yellow-600", expiry.tone === "danger" && "text-red-error-600")}>
+                {expiry.label}
               </span>
             </div>
-            <p className="text-xs text-gray-600 mt-1 max-w-3xl leading-relaxed">
-              En cumplimiento de la obligación de informar los riesgos laborales establecida en el Decreto Supremo N° 44 (Gestión de Riesgos en el trabajo). Se alimenta directamente de los datos de esta matriz para informar los peligros, consecuencias, medidas de control y gestionar el registro de firmas.
-            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {workflowActions.map((action) => {
+              const b = HEADER_BUTTON[action];
+              return (
+                <button key={action} type="button" onClick={() => onRunAction(action)} className={buttonClass(b.tone)}>
+                  {b.label}
+                  {b.check && <LuCircleCheck className="size-4" />}
+                </button>
+              );
+            })}
+            <ActionMenu
+              items={headerMenu}
+              trigger={({ open, toggle }) => (
+                <button
+                  type="button"
+                  onClick={toggle}
+                  aria-haspopup="menu"
+                  aria-expanded={open}
+                  aria-label="Más acciones"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-lg border border-grey-300 text-neutral-primary hover:bg-grey-100"
+                >
+                  <LuEllipsis className="size-5" />
+                </button>
+              )}
+            />
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0 self-start md:self-auto">
-          <button
-            type="button"
-            onClick={() => {
-              if (isMatrixVigente) {
-                setIsIrlModalOpen(true);
-              }
-            }}
-            disabled={!isMatrixVigente}
-            className={clsx(
-              "flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition shadow-xs",
-              isMatrixVigente
-                ? "bg-teal-600 text-white hover:bg-teal-700 cursor-pointer shadow-teal-500/20"
-                : "bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed opacity-60"
-            )}
-          >
-            <LuFileText className="w-4 h-4" />
-            <span>{isMatrixVigente ? "Ver Información de Riesgos Laborales (IRL)" : "IRL Bloqueado"}</span>
-            {!isMatrixVigente && <LuLock className="w-3.5 h-3.5" />}
-          </button>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <StatCard label="Registros IPER" value={evaluations.length}>
+            {evaluations.filter((e) => recordState(e) === "Evaluado").length} evaluados
+          </StatCard>
+          <StatCard label="Riesgos altos y críticos" value={highOrCritical}>
+            Según evaluación inicial
+          </StatCard>
+          <StatCard label="Controles pendientes" value={pendingControls}>
+            Pendientes o en proceso
+          </StatCard>
+          <StatCard label="Reevaluaciones al día" value={`${reevaluatedPct}%`}>
+            {reevaluated} de {evaluations.length} con riesgo residual
+          </StatCard>
         </div>
-      </div>
+      </section>
 
-      {/* Mini KPIs de la Matriz Específica */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs text-center">
-          <p className="text-[11px] font-semibold text-red-600">Riesgos Críticos (Inicial)</p>
-          <p className="text-2xl font-bold text-red-600 mt-0.5">{criticalCount}</p>
-          <span className="text-[10px] text-gray-400">Requieren control duro</span>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs text-center">
-          <p className="text-[11px] font-semibold text-amber-600">Riesgos Altos</p>
-          <p className="text-2xl font-bold text-amber-600 mt-0.5">{highCount}</p>
-          <span className="text-[10px] text-gray-400">En seguimiento</span>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs text-center">
-          <p className="text-[11px] font-semibold text-yellow-600">Riesgos Medios</p>
-          <p className="text-2xl font-bold text-yellow-600 mt-0.5">{mediumCount}</p>
-          <span className="text-[10px] text-gray-400">Monitoreo rutinario</span>
-        </div>
-
-        <div className="bg-white rounded-2xl p-4 border border-gray-100 shadow-2xs text-center">
-          <p className="text-[11px] font-semibold text-emerald-600">Riesgos Residuales Bajos</p>
-          <p className="text-2xl font-bold text-emerald-600 mt-0.5">
-            {evaluations.filter((e) => e.residualLevel === "Bajo").length}
-          </p>
-          <span className="text-[10px] text-emerald-600 font-medium">100% bajo control</span>
-        </div>
-      </div>
-
-      {/* Barra de Filtros y Selector de Visualización Dinámica (Req 26) */}
-      <div className="bg-white rounded-2xl p-3 px-4 shadow-xs flex flex-col md:flex-row items-center justify-between gap-3">
-        <div className="relative w-full md:max-w-xs">
-          <LuSearch className="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Buscar por tarea, peligro o control..."
-            className="w-full bg-[#F8FAFC] border border-gray-200 rounded-xl pl-10 pr-4 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-teal-500/20 text-gray-800 placeholder-gray-400"
-          />
-        </div>
-
-        <div className="flex items-center gap-3 flex-wrap w-full md:w-auto justify-between md:justify-end">
-          {/* Selector de Visualización Dinámica (Req 26) */}
-          {isDynamicMethod && (
-            <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
-              <span className="text-[11px] font-bold text-slate-500 px-2">Visualización:</span>
+      <section className="flex flex-col gap-5 rounded-2xl bg-white p-5">
+        <CardHeader
+          title="Todos los registros"
+          subtitle="Administra y ve tus registros IPER"
+          action={
+            <div className="flex flex-wrap gap-2.5">
               <button
                 type="button"
-                onClick={() => setDynamicScale("5x5")}
-                className={clsx(
-                  "px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer",
-                  dynamicScale === "5x5"
-                    ? "bg-white text-teal-900 shadow-2xs border border-gray-200"
-                    : "text-gray-600 hover:text-gray-900"
-                )}
+                onClick={onExport}
+                disabled={evaluations.length === 0}
+                className={buttonClass("outlineBrand")}
               >
-                5×5
+                <LuCloudDownload className="size-4" />
+                Exportar MIPER
               </button>
-              <button
-                type="button"
-                onClick={() => setDynamicScale("3x3")}
-                className={clsx(
-                  "px-2.5 py-1 rounded-lg text-xs font-bold transition cursor-pointer",
-                  dynamicScale === "3x3"
-                    ? "bg-teal-600 text-white shadow-2xs"
-                    : "text-gray-600 hover:text-gray-900"
-                )}
-              >
-                VEP 3×3
-              </button>
+              {editable && (
+                <button type="button" onClick={() => setIsWizardOpen(true)} className={buttonClass("brand")}>
+                  <LuPlus className="size-4" />
+                  Agregar registro
+                </button>
+              )}
             </div>
-          )}
+          }
+        />
 
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
-            <span className="text-xs text-gray-400 mr-1 flex items-center gap-1">
-              <LuFilter className="w-3.5 h-3.5" /> Nivel:
-            </span>
-            {["Todos", "Crítico", "Alto", "Medio", "Bajo"].map((lvl) => (
-              <button
-                key={lvl}
-                type="button"
-                onClick={() => setLevelFilter(lvl)}
-                className={clsx(
-                  "px-3 py-1.5 rounded-lg text-xs font-medium transition cursor-pointer flex-shrink-0",
-                  levelFilter === lvl
-                    ? "bg-teal-600 text-white shadow-xs font-semibold"
-                    : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                )}
-              >
-                {lvl}
+        {evaluations.length === 0 ? (
+          <EmptyState
+            title="Aún no hay registros"
+            description={
+              editable
+                ? "Comienza creando tus primeros registros con el asistente de confección."
+                : "Esta matriz no tiene registros y su estado actual no permite agregarlos."
+            }
+          >
+            {editable && (
+              <button type="button" onClick={() => setIsWizardOpen(true)} className={buttonClass("brand")}>
+                <LuPlus className="size-4" />
+                Nuevo registro
               </button>
-            ))}
-          </div>
-        </div>
-      </div>
+            )}
+          </EmptyState>
+        ) : (
+          <>
+            <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+              <label className="flex h-[35px] flex-1 items-center gap-2 rounded-lg border border-grey-300 px-3 focus-within:border-secondary">
+                <LuSearch className="size-4 shrink-0 text-neutral-tertiary" aria-hidden />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => {
+                    setSearch(e.target.value);
+                    setPage(1);
+                  }}
+                  placeholder="Buscar por proceso, peligro o código..."
+                  aria-label="Buscar registros"
+                  className="min-w-0 flex-1 bg-transparent text-sm text-neutral-primary outline-none placeholder:text-neutral-tertiary"
+                />
+              </label>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="flex h-[35px] gap-1 overflow-x-auto rounded-lg border border-grey-300 bg-grey-200 p-[3px]" role="group" aria-label="Estado del registro">
+                  {RECORD_FILTERS.map((f) => (
+                    <button
+                      key={f.value}
+                      type="button"
+                      onClick={() => {
+                        setRecordFilter(f.value);
+                        setPage(1);
+                      }}
+                      aria-pressed={recordFilter === f.value}
+                      className={clsx(
+                        "cursor-pointer whitespace-nowrap rounded-md px-3 text-sm transition",
+                        recordFilter === f.value ? "bg-white font-medium text-neutral-primary shadow-sm" : "text-neutral-secondary hover:text-neutral-primary"
+                      )}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="flex h-[35px] gap-1 rounded-lg border border-grey-300 bg-grey-200 p-[3px]" role="group" aria-label="Vista">
+                  {(
+                    [
+                      { mode: "table", label: "Vista de tabla", Icon: LuAlignLeft },
+                      { mode: "heatmap", label: "Mapa de calor", Icon: LuFlame },
+                    ] as const
+                  ).map(({ mode, label, Icon }) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setView(mode)}
+                      aria-pressed={view === mode}
+                      aria-label={label}
+                      title={label}
+                      className={clsx(
+                        "flex w-8 cursor-pointer items-center justify-center rounded-md transition",
+                        view === mode ? "bg-white text-neutral-primary shadow-sm" : "text-neutral-secondary hover:text-neutral-primary"
+                      )}
+                    >
+                      <Icon className="size-4" />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
 
-      {/* Tabla Completa de Identificación de Peligros y Evaluación DS 44 */}
-      <div className="bg-white rounded-2xl shadow-xs overflow-hidden border border-gray-100">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-gray-200 bg-gray-50/80 text-gray-700 font-bold">
-                <th className="py-3.5 px-4 w-12 text-center">#</th>
-                <th className="py-3.5 px-4 min-w-[180px]">Proceso & Tarea</th>
-                <th className="py-3.5 px-4 min-w-[180px]">Peligro & Consecuencia</th>
-                <th className="py-3.5 px-4 text-center">
-                  {isDynamicMethod && dynamicScale === "3x3" ? "Riesgo Inicial (VEP 3×3)" : "Riesgo Inicial"}
-                </th>
-                <th className="py-3.5 px-4 min-w-[240px]">Jerarquía de Controles (DS 44)</th>
-                <th className="py-3.5 px-4 text-center">
-                  {isDynamicMethod && dynamicScale === "3x3" ? "Riesgo Residual (VEP 3×3)" : "Riesgo Residual"}
-                </th>
-                <th className="py-3.5 px-4">Estado</th>
-                <th className="py-3.5 px-4 text-center">Acciones</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filteredEvaluations.length === 0 ? (
-                <tr>
-                  <td colSpan={8} className="py-12 px-4 text-center">
-                    <div className="flex flex-col items-center justify-center max-w-md mx-auto">
-                      <div className="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center mb-3">
-                        <LuTable className="w-6 h-6" />
-                      </div>
-                      <h4 className="text-sm font-bold text-gray-900 mb-1">
-                        {matrix.status === "No iniciado"
-                          ? "Esta matriz aún no ha sido confeccionada"
-                          : "No hay registros de evaluación activos"}
-                      </h4>
-                      <p className="text-xs text-gray-500 mb-4 leading-relaxed">
-                        Inicia el levantamiento guiado en 5 etapas normativas: Proceso/Tarea, Identificación del Peligro,
-                        Evaluación VEP, Medidas de Control y Reevaluación.
-                      </p>
+            {view === "heatmap" ? (
+              heatmapPoints.length === 0 ? (
+                <EmptyState title="Aún no hay riesgos reevaluados" description="El mapa de calor usa la evaluación residual de los registros." />
+              ) : (
+                <RiskHeatmap points={heatmapPoints} scale={currentMethodology === "vep3x3" ? "3x3" : "5x5"} />
+              )
+            ) : filteredEvaluations.length === 0 ? (
+              <EmptyState title="No encontramos registros" description="Prueba con otro término de búsqueda o estado." />
+            ) : (
+              <>
+                <div className="overflow-x-auto rounded-xl border border-grey-300">
+                  <table className="w-full min-w-[1200px] text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-grey-300">
+                        {RECORD_HEADERS.map((h) => (
+                          <th key={h} scope="col" className="px-3 py-2.5 font-medium text-neutral-primary">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {pageRows.map((row) => {
+                        const { area, process } = splitProcess(row);
+                        const { subprocess, task } = splitTask(row.task);
+                        const state = recordState(row);
+                        const items = rowMenu(row);
+                        return (
+                          <tr key={row.id} className="border-b border-grey-300 align-top text-neutral-secondary last:border-b-0">
+                            <td className="whitespace-nowrap px-3 py-2.5 text-neutral-primary">{row.id}</td>
+                            <td className="max-w-[140px] px-3 py-2.5">{area || "—"}</td>
+                            <td className="max-w-[160px] px-3 py-2.5">{process || "—"}</td>
+                            <td className="max-w-[140px] px-3 py-2.5">{subprocess || "—"}</td>
+                            <td className="max-w-[200px] px-3 py-2.5 text-neutral-primary">
+                              <span className="line-clamp-3">{task}</span>
+                            </td>
+                            <td className="px-3 py-2.5">
+                              <Pill className={RECORD_STATE_STYLE[state]}>{state}</Pill>
+                            </td>
+                            <td className="max-w-[200px] px-3 py-2.5">
+                              <span className="line-clamp-3">{row.hazard}</span>
+                            </td>
+                            <td className="max-w-[180px] px-3 py-2.5">
+                              <span className="line-clamp-3" title={row.riskEvent}>
+                                {riskCode(row.riskEvent)}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2.5">{row.probInitial}</td>
+                            <td className="px-3 py-2.5">{row.sevInitial}</td>
+                            <td className="px-3 py-2.5 font-medium text-neutral-primary">{row.riskInitial}</td>
+                            <td className="px-3 py-2.5">
+                              <Pill className={LEVEL_STYLE[row.initialLevel]}>{row.initialLevel}</Pill>
+                            </td>
+                            <td className="px-3 py-2.5">
+                              {items.length > 0 && (
+                                <ActionMenu
+                                  items={items}
+                                  trigger={({ open, toggle }) => (
+                                    <button
+                                      type="button"
+                                      onClick={toggle}
+                                      aria-haspopup="menu"
+                                      aria-expanded={open}
+                                      aria-label={`Acciones del registro ${row.id}`}
+                                      className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-grey-300 text-neutral-primary hover:bg-grey-100"
+                                    >
+                                      <LuEllipsis className="size-4" />
+                                    </button>
+                                  )}
+                                />
+                              )}
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+                <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-neutral-secondary">
+                  <p>
+                    Mostrando{" "}
+                    <strong className="font-semibold text-neutral-primary">
+                      {(currentPage - 1) * PAGE_SIZE + 1}–{Math.min(currentPage * PAGE_SIZE, filteredEvaluations.length)}
+                    </strong>{" "}
+                    de <strong className="font-semibold text-neutral-primary">{filteredEvaluations.length}</strong> registros
+                  </p>
+                  {pageCount > 1 && (
+                    <div className="flex items-center gap-2">
                       <button
                         type="button"
-                        onClick={() => setIsWizardOpen(true)}
-                        className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold rounded-xl shadow-xs transition cursor-pointer flex items-center gap-2"
+                        onClick={() => setPage(currentPage - 1)}
+                        disabled={currentPage === 1}
+                        aria-label="Página anterior"
+                        className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-grey-300 hover:bg-grey-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
-                        <LuTable className="w-4 h-4" />
-                        Iniciar edición de la matriz (5 etapas)
+                        <LuChevronLeft className="size-4" />
+                      </button>
+                      <span>
+                        {currentPage} / {pageCount}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setPage(currentPage + 1)}
+                        disabled={currentPage === pageCount}
+                        aria-label="Página siguiente"
+                        className="flex size-8 cursor-pointer items-center justify-center rounded-lg border border-grey-300 hover:bg-grey-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      >
+                        <LuChevronRight className="size-4" />
                       </button>
                     </div>
-                  </td>
-                </tr>
-              ) : (
-                filteredEvaluations.map((row, idx) => (
-                  <tr key={row.id} className="hover:bg-teal-50/20 transition">
-                    <td className="py-3.5 px-4 font-mono text-center text-gray-400 font-semibold align-top">
-                      {idx + 1}
-                    </td>
+                  )}
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </section>
 
-                    <td className="py-3.5 px-4 align-top">
-                      <p className="font-bold text-gray-900 leading-snug">{row.task}</p>
-                      {onCreateArtpFromTask && (
-                        <button
-                          type="button"
-                          onClick={() => onCreateArtpFromTask(row.task, row.cargo)}
-                          className="text-[10px] font-bold text-teal-700 hover:underline mt-1 block"
-                        >
-                          Crear ARTP
-                        </button>
-                      )}
-                      <span className="text-[11px] text-teal-700 bg-teal-50 px-2 py-0.5 rounded-md inline-block mt-1 font-medium">
-                        {row.process}
-                      </span>
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top">
-                      <p className="font-semibold text-amber-800 leading-snug flex items-start gap-1"><LuTriangleAlert className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" aria-hidden />{row.hazard}</p>
-                      <p className="text-[11px] text-gray-500 mt-1">{row.riskEvent}</p>
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top text-center">
-                      {isDynamicMethod && dynamicScale === "3x3" ? (
-                        (() => {
-                          const equiv = convert5x5ToVep3x3(row.probInitial, row.sevInitial);
-                          return (
-                            <>
-                              <span
-                                className={clsx(
-                                  "px-2.5 py-1 rounded-lg font-bold text-[11px] inline-block shadow-2xs",
-                                  equiv.vepLevel === "Crítico" && "bg-red-100 text-red-700 border border-red-200",
-                                  equiv.vepLevel === "Alto" && "bg-amber-100 text-amber-800 border border-amber-200",
-                                  equiv.vepLevel === "Medio" && "bg-yellow-100 text-yellow-800 border border-yellow-200",
-                                  equiv.vepLevel === "Bajo" && "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                                )}
-                              >
-                                VEP {equiv.vepScore}
-                              </span>
-                              <p className="text-[10px] text-teal-700 font-bold mt-1">
-                                {equiv.vepLevel}
-                              </p>
-                              <p className="text-[9px] text-gray-400 font-mono">
-                                P:{equiv.prob3x3} × S:{equiv.severidad3x3}
-                              </p>
-                            </>
-                          );
-                        })()
-                      ) : (
-                        <>
-                          <span
-                            className={clsx(
-                              "px-2.5 py-1 rounded-lg font-bold text-[11px] inline-block shadow-2xs",
-                              row.initialLevel === "Crítico" && "bg-red-100 text-red-700 border border-red-200",
-                              row.initialLevel === "Alto" && "bg-amber-100 text-amber-800 border border-amber-200",
-                              row.initialLevel === "Medio" && "bg-yellow-100 text-yellow-800 border border-yellow-200",
-                              row.initialLevel === "Bajo" && "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                            )}
-                          >
-                            MR {row.riskInitial}
-                          </span>
-                          <p className="text-[10px] text-gray-400 mt-1">
-                            P:{row.probInitial} × S:{row.sevInitial}
-                          </p>
-                        </>
-                      )}
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top">
-                      <p className="text-gray-700 text-xs leading-relaxed">{row.controls}</p>
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top text-center">
-                      {isDynamicMethod && dynamicScale === "3x3" ? (
-                        (() => {
-                          const equiv = convert5x5ToVep3x3(row.probResidual, row.sevResidual);
-                          return (
-                            <>
-                              <span
-                                className={clsx(
-                                  "px-2.5 py-1 rounded-lg font-bold text-[11px] inline-block shadow-2xs",
-                                  equiv.vepLevel === "Crítico" && "bg-red-100 text-red-700 border border-red-200",
-                                  equiv.vepLevel === "Alto" && "bg-amber-100 text-amber-800 border border-amber-200",
-                                  equiv.vepLevel === "Medio" && "bg-yellow-100 text-yellow-800 border border-yellow-200",
-                                  equiv.vepLevel === "Bajo" && "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                                )}
-                              >
-                                VEP {equiv.vepScore}
-                              </span>
-                              <p className="text-[10px] text-teal-700 font-bold mt-1">
-                                {equiv.vepLevel}
-                              </p>
-                              <p className="text-[9px] text-gray-400 font-mono">
-                                P:{equiv.prob3x3} × S:{equiv.severidad3x3}
-                              </p>
-                            </>
-                          );
-                        })()
-                      ) : (
-                        <>
-                          <span
-                            className={clsx(
-                              "px-2.5 py-1 rounded-lg font-bold text-[11px] inline-block shadow-2xs",
-                              row.residualLevel === "Crítico" && "bg-red-100 text-red-700 border border-red-200",
-                              row.residualLevel === "Alto" && "bg-amber-100 text-amber-800 border border-amber-200",
-                              row.residualLevel === "Medio" && "bg-yellow-100 text-yellow-800 border border-yellow-200",
-                              row.residualLevel === "Bajo" && "bg-emerald-100 text-emerald-800 border border-emerald-200"
-                            )}
-                          >
-                            ER {row.riskResidual}
-                          </span>
-                          <p className="text-[10px] text-gray-400 mt-1">
-                            P:{row.probResidual} × S:{row.sevResidual}
-                          </p>
-                        </>
-                      )}
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top">
-                      <span
-                        className={clsx(
-                          "px-2.5 py-0.5 rounded-full text-[10px] font-bold border inline-flex items-center gap-1",
-                          row.controlStatus === "Implementado" && "bg-emerald-50 text-emerald-700 border-emerald-200",
-                          row.controlStatus === "En proceso" && "bg-blue-50 text-blue-700 border-blue-200",
-                          row.controlStatus === "Pendiente" && "bg-amber-50 text-amber-700 border-amber-200"
-                        )}
-                      >
-                        <span
-                          className={clsx(
-                            "w-1.5 h-1.5 rounded-full",
-                            row.controlStatus === "Implementado" && "bg-emerald-500",
-                            row.controlStatus === "En proceso" && "bg-blue-500",
-                            row.controlStatus === "Pendiente" && "bg-amber-500"
-                          )}
-                        />
-                        {row.controlStatus}
-                      </span>
-                    </td>
-
-                    <td className="py-3.5 px-4 align-top text-center">
-                      <div className="flex items-center justify-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => openEditEvaluation(row)}
-                          title="Editar evaluación"
-                          className="p-1.5 text-gray-500 hover:text-teal-600 hover:bg-gray-100 rounded-lg transition cursor-pointer"
-                        >
-                          <LuPencil className="w-3.5 h-3.5" />
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (confirm(`¿Eliminar la evaluación "${row.task}"?`)) {
-                              const updated = evaluations.filter((e) => e.id !== row.id);
-                              updateEvaluationsAndSync(updated);
-                            }
-                          }}
-                          title="Eliminar"
-                          className="p-1.5 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition cursor-pointer"
-                        >
-                          <LuTrash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <ConfirmDialog
+        open={Boolean(rowToDelete)}
+        title="¿Eliminar registro?"
+        description={`Se eliminará el registro ${rowToDelete?.id ?? ""} de la matriz. Esta acción no se puede deshacer.`}
+        confirmLabel="Eliminar"
+        tone="danger"
+        onConfirm={() => {
+          if (rowToDelete) updateEvaluationsAndSync(evaluations.filter((e) => e.id !== rowToDelete.id));
+          setRowToDelete(null);
+        }}
+        onCancel={() => setRowToDelete(null)}
+      />
 
       {/* =========================================================================
           MODAL: AGREGAR / EDITAR PELIGRO Y EVALUACIÓN
@@ -1074,7 +893,7 @@ export default function IperMatrixDetailView({
                 </label>
                 <select
                   value={formControlStatus}
-                  onChange={(e) => setFormControlStatus(e.target.value as any)}
+                  onChange={(e) => setFormControlStatus(e.target.value as IperEvaluationRow["controlStatus"])}
                   className="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-800 bg-white"
                 >
                   <option value="Implementado">Implementado</option>
@@ -1104,103 +923,6 @@ export default function IperMatrixDetailView({
         </div>
       )}
 
-      {/* =========================================================================
-          MODAL: EDITAR DATOS GENERALES DE LA MATRIZ
-          ========================================================================= */}
-      {isEditGeneralOpen && (
-        <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white w-full max-w-md rounded-2xl shadow-lg border border-gray-100 p-6 relative">
-            <button
-              onClick={() => setIsEditGeneralOpen(false)}
-              className="absolute top-5 right-5 text-gray-400 hover:text-gray-600 cursor-pointer"
-            >
-              <LuX className="w-5 h-5" />
-            </button>
-
-            <h3 className="text-lg font-bold text-gray-900 mb-1">Editar Matriz IPER</h3>
-            <p className="text-xs text-gray-500 mb-4">
-              Modifica los datos principales y el estado de vigencia de esta matriz.
-            </p>
-
-            <form onSubmit={handleSaveGeneral} className="flex flex-col gap-3.5">
-              <div>
-                <label className="text-xs font-semibold text-gray-700 block mb-1">
-                  Nombre de la Matriz / Proceso
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={generalName}
-                  onChange={(e) => setGeneralName(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-800"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-gray-700 block mb-1">
-                  Centro de Trabajo
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={generalWorkCenter}
-                  onChange={(e) => setGeneralWorkCenter(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-800"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-gray-700 block mb-1">
-                  Responsable
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={generalResponsible}
-                  onChange={(e) => setGeneralResponsible(e.target.value)}
-                  className="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-800"
-                />
-              </div>
-
-              <div>
-                <label className="text-xs font-semibold text-gray-700 block mb-1">
-                  Estado de la Matriz
-                </label>
-                <select
-                  value={generalStatus}
-                  onChange={(e) => setGeneralStatus(e.target.value as MatrixStatus)}
-                  className="w-full border border-gray-200 rounded-xl p-2.5 text-xs text-gray-800 bg-white"
-                >
-                  <option value="Vigente">Vigente</option>
-                  <option value="En revisión">En revisión</option>
-                  <option value="Borrador">Borrador</option>
-                  <option value="Observada">Observada</option>
-                  <option value="En actualización">En actualización</option>
-                  <option value="En aprobación">En aprobación</option>
-                  <option value="Vencida">Vencida</option>
-                  <option value="Rechazada">Rechazada</option>
-                </select>
-              </div>
-
-              <div className="flex justify-end gap-2 pt-2 border-t border-gray-100">
-                <button
-                  type="button"
-                  onClick={() => setIsEditGeneralOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-gray-600 hover:bg-gray-100 rounded-xl transition cursor-pointer"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 text-xs font-semibold text-white bg-[#F04438] hover:bg-[#D92D20] rounded-xl transition cursor-pointer shadow-xs"
-                >
-                  Guardar Cambios
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
       {/* Modal de Documento IRL por Cargo */}
       {isIrlModalOpen && (
         <IrlDocumentModal
