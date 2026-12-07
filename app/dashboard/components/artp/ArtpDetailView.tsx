@@ -141,7 +141,7 @@ export function ArtpDetailView({
   };
 
   return (
-    <div className="space-y-4 max-w-5xl mx-auto w-full">
+    <div className="flex w-full flex-col gap-3">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"

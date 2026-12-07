@@ -24,6 +24,7 @@ import {
   LuTrash2,
   LuInfo,
 } from "react-icons/lu";
+import { ModuleHeading } from "./shared/ui";
 import { useOrgStructure } from "@/hooks/useOrgStructure";
 import { useLifeOnPreferences } from "@/hooks/useLifeOnPreferences";
 import {
@@ -457,21 +458,14 @@ export default function OrgStructureView() {
   return (
     <div className="flex flex-col gap-4 font-[family-name:var(--font-poppins)]">
       {/* Encabezado del Módulo */}
-      <section className="bg-white rounded-2xl p-6 shadow-xs border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between">
         <div>
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-xl bg-red-50 text-[#F04438] flex items-center justify-center font-bold">
-              <LuFolderTree className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
-                Estructura Organizacional
-              </h1>
-              <p className="text-xs sm:text-sm text-gray-500">
-                Jerarquía transversal: Centro de Trabajo &rarr; Área &rarr; Proceso &rarr; Subproceso.
-              </p>
-            </div>
-          </div>
+          <ModuleHeading
+            icon={<LuFolderTree />}
+            tileClassName="bg-[#C9CCF8]"
+            title="Estructura organizacional"
+            description="Jerarquía transversal: Centro de Trabajo → Área → Proceso → Subproceso."
+          />
 
           {isGuided && (
             <div className="mt-3 p-3 rounded-xl bg-teal-50/70 border border-teal-200/80 text-xs text-teal-800 flex items-center gap-2">

@@ -11,6 +11,7 @@ import {
   LuFilter,
   LuTrash2,
 } from "react-icons/lu";
+import { ModuleHeading } from "../shared/ui";
 import LoadingState from "@/components/reusable/LoadingState";
 import {
   useArtpDocuments,
@@ -124,7 +125,7 @@ export default function ArtpHomeView({ initialPrefill, onClearPrefill }: ArtpHom
 
   if (view.kind === "detail") {
     return (
-      <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)] animate-in fade-in duration-300 p-4 md:p-6">
+      <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)] animate-in fade-in duration-300">
         {deleteError && (
           <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
             {deleteError}
@@ -161,7 +162,7 @@ export default function ArtpHomeView({ initialPrefill, onClearPrefill }: ArtpHom
   }
 
   return (
-    <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)] animate-in fade-in duration-300 relative p-4 md:p-6">
+    <div className="flex flex-col gap-3 font-[family-name:var(--font-poppins)] animate-in fade-in duration-300 relative">
       {deleteError && (
         <p className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
           {deleteError}
@@ -172,18 +173,13 @@ export default function ArtpHomeView({ initialPrefill, onClearPrefill }: ArtpHom
           {versionError}
         </p>
       )}
-      <div className="bg-white rounded-2xl p-5 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-lg bg-gray-100 text-gray-600 flex items-center justify-center flex-shrink-0">
-            <LuClipboardList className="w-6 h-6" />
-          </div>
-          <div>
-            <h2 className="text-xl font-bold text-gray-900 tracking-tight">ARTP</h2>
-            <p className="text-xs text-gray-500 mt-0.5">
-              Análisis de Riesgo de la Tarea Planificada. Crea el documento, solicita las firmas y publícalo como vigente.
-            </p>
-          </div>
-        </div>
+      <div className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between">
+        <ModuleHeading
+          icon={<LuClipboardList />}
+          tileClassName="bg-yellow-200"
+          title="ARTP"
+          description="Análisis de Riesgo de la Tarea Planificada. Crea el documento, solicita las firmas y publícalo como vigente."
+        />
         {isEditor && (
           <button
             type="button"

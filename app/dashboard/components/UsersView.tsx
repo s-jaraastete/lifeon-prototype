@@ -19,6 +19,7 @@ import {
   LuUser,
   LuFileText,
 } from "react-icons/lu";
+import { ModuleHeading } from "./shared/ui";
 import UserPreventiveDocsModal from "./UserPreventiveDocsModal";
 import { useUsers } from "@/hooks/useUsers";
 import { useOrgStructure } from "@/hooks/useOrgStructure";
@@ -541,18 +542,13 @@ export default function UsersView() {
   return (
     <div className="flex flex-col gap-4 font-[family-name:var(--font-poppins)]">
       {/* Header */}
-      <section className="bg-white rounded-2xl p-6 shadow-xs border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-            <LuUsers className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">Usuarios</h1>
-            <p className="text-xs sm:text-sm text-gray-500">
-              Administra las personas con acceso a LifeOn, sus roles y permisos.
-            </p>
-          </div>
-        </div>
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between">
+        <ModuleHeading
+          icon={<LuUsers />}
+          tileClassName="bg-emerald-200"
+          title="Usuarios"
+          description="Administra las personas con acceso a LifeOn, sus roles y permisos."
+        />
 
         <div className="flex items-center gap-2 flex-wrap">
           <button

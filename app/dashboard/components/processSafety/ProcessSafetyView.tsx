@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { LuFlame, LuLoader, LuTriangleAlert } from "react-icons/lu";
+import { ModuleHeading } from "../shared/ui";
 import { useProcessSafetyData, useProcessSafetyMutations } from "@/hooks/useProcessSafety";
 import { buildPsOverview, buildPsSCurve, indexLogs, todayYmd } from "@/lib/processSafety/progress";
 import PsDashboard from "./PsDashboard";
@@ -40,20 +41,13 @@ export default function ProcessSafetyView() {
   return (
     // relative: contiene los textos sr-only (absolutos) dentro del scroll del dashboard
     <div className="relative flex flex-col gap-4">
-      <section className="bg-white rounded-2xl p-6 shadow-xs border border-gray-100 flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
-            <LuFlame className="w-5 h-5" />
-          </div>
-          <div>
-            <h1 className="text-xl sm:text-2xl font-bold text-gray-900 tracking-tight">
-              Seguridad de Procesos
-            </h1>
-            <p className="text-xs text-gray-500">
-              Implementación de los 20 elementos en 4 pilares: avance real vs planificado.
-            </p>
-          </div>
-        </div>
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between">
+        <ModuleHeading
+          icon={<LuFlame />}
+          tileClassName="bg-orange-300"
+          title="Seguridad de Procesos"
+          description="Implementación de los 20 elementos en 4 pilares: avance real vs planificado."
+        />
         {list.length > 0 && (
           <div className="flex flex-wrap items-center gap-3">
             <label className="flex items-center gap-2 text-xs font-semibold text-gray-700">

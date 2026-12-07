@@ -2,7 +2,8 @@
 
 import clsx from "clsx";
 import { useCallback, useMemo, useState } from "react";
-import { LuBookOpen, LuDownload, LuPlus, LuSearch, LuX } from "react-icons/lu";
+import { LuBookOpen, LuDownload, LuFileText, LuPlus, LuSearch, LuX } from "react-icons/lu";
+import { ModuleHeading } from "./shared/ui";
 import Modal, { ModalActionButtons, ModalBody, ModalTitle } from "@/components/reusable/Modal";
 import Toast from "@/components/reusable/Toast";
 import { DOCUMENT_TYPE_DEFINITIONS, useTechnicalDocs } from "@/hooks/useTechnicalDocs";
@@ -226,16 +227,13 @@ export default function TechnicalDocsView() {
 
   return (
     <div className="flex flex-col gap-4 font-[family-name:var(--font-poppins)]">
-      <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-100 bg-white p-6 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-gray-100 text-gray-600">
-            <LuBookOpen className="size-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-tight text-gray-900 sm:text-2xl">Documentación Técnica</h1>
-            <p className="text-xs text-gray-500 sm:text-sm">Administra los documentos técnicos de SST de tu organización.</p>
-          </div>
-        </div>
+      <section className="flex flex-col gap-4 rounded-2xl bg-white p-5 shadow-[0_6px_8px_rgba(0,0,0,0.02)] md:flex-row md:items-center md:justify-between">
+        <ModuleHeading
+          icon={<LuFileText />}
+          tileClassName="bg-blue-300"
+          title="Documentación Técnica"
+          description="Administra los documentos técnicos de SST de tu organización."
+        />
         <div className="flex gap-2">
           <ActionButton tone="outline" icon={<LuDownload />} onClick={handleExportList} disabled={visible.length === 0}>
             Exportar

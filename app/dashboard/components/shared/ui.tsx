@@ -65,6 +65,40 @@ export function StatCard({ label, value, children }: { label: string; value: str
   );
 }
 
+// ---------------------------------------------------------------- module header
+
+/** Ícono, título y bajada del encabezado de módulo (misma lógica que los íconos exportados de Figma). */
+export function ModuleHeading({
+  icon,
+  tileClassName,
+  title,
+  description,
+}: {
+  icon: ReactNode;
+  /** Color pastel del cuadro del ícono. */
+  tileClassName: string;
+  title: string;
+  description: ReactNode;
+}) {
+  return (
+    <div className="flex max-w-[630px] items-start gap-4">
+      <span
+        aria-hidden
+        className={clsx(
+          "flex size-[53px] shrink-0 items-center justify-center rounded-[14px] text-neutral-primary [&>svg]:size-6",
+          tileClassName
+        )}
+      >
+        {icon}
+      </span>
+      <div>
+        <h1 className="text-2xl font-semibold leading-8 text-neutral-primary">{title}</h1>
+        <p className="text-base text-neutral-secondary">{description}</p>
+      </div>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------- status & progress
 
 /** Etiqueta redondeada de estado; el color lo define quien la usa. */
