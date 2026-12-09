@@ -16,7 +16,16 @@ function shortDate(ymd: string): string {
   return formatYmd(ymd).slice(0, 6);
 }
 
-export default function ProgramProgressCard({ activities }: { activities: ProgramActivity[] }) {
+export default function ProgramProgressCard({
+  activities,
+  title = "Avance del programa",
+  showCategoryFilter = true,
+}: {
+  activities: ProgramActivity[];
+  title?: string;
+  /** El Inicio muestra el programa completo, sin filtro por categoría. */
+  showCategoryFilter?: boolean;
+}) {
   const [category, setCategory] = useState("Todas");
   const today = todayYmd();
 
@@ -47,7 +56,7 @@ export default function ProgramProgressCard({ activities }: { activities: Progra
   return (
     <Card className="flex flex-col gap-5">
       <CardHeader
-        title="Avance del programa"
+        title={title}
         subtitle={
           result.ok
             ? `Avance real acumulado vs. planificado · ${formatYmd(result.minDate)} – ${formatYmd(result.maxDate)}`
@@ -63,6 +72,7 @@ export default function ProgramProgressCard({ activities }: { activities: Progra
                 <span className="w-4 border-t-2 border-dashed border-grey-400" /> Planificado
               </span>
             </div>
+            {showCategoryFilter && (
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
@@ -76,6 +86,7 @@ export default function ProgramProgressCard({ activities }: { activities: Progra
                 </option>
               ))}
             </select>
+            )}
           </div>
         }
       />

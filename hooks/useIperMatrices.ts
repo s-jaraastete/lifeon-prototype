@@ -316,6 +316,8 @@ export function useIperMatrices(activeWorkplace?: string, workCenters: OrgWorkCe
     matrices,
     filteredMatrices,
     vigentesMatrices,
+    /** Matrices del centro de trabajo activo (todas si no hay filtro). */
+    metricsMatrices,
     isLoading,
     totalMatricesCount,
     borradoresCount,
