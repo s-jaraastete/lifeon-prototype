@@ -6,12 +6,15 @@ type CardSliderProps<T extends object> = {
   cardData: T[]
   CardComponent: React.ComponentType<T>
   showPlusSeparator?: boolean
+  /** En escritorio, reparte las tarjetas en filas de 3 en vez de una sola fila. */
+  threeColumnsOnDesktop?: boolean
 }
 
 function CardSlider<T extends object>({
   cardData,
   CardComponent,
   showPlusSeparator = false,
+  threeColumnsOnDesktop = false,
 }: CardSliderProps<T>) {
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -40,7 +43,7 @@ function CardSlider<T extends object>({
       <div
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="flex lg:flex-row lg:justify-between lg:items-stretch mt-10 overflow-x-auto snap-x snap-mandatory gap-4 lg:gap-5.5 px-4 lg:px-0 -mx-4 lg:mx-0 pt-4 pb-4 lg:pt-0 lg:pb-0 hide-scrollbar lg:overflow-visible lg:snap-none"
+        className={`flex lg:flex-row lg:justify-between lg:items-stretch mt-10 overflow-x-auto snap-x snap-mandatory gap-4 lg:gap-5.5 px-4 lg:px-0 -mx-4 lg:mx-0 pt-4 pb-4 lg:pt-0 lg:pb-0 hide-scrollbar lg:overflow-visible lg:snap-none${threeColumnsOnDesktop ? ' lg:grid lg:grid-cols-3' : ''}`}
       >
         {cardData.map((card, index) => (
           <React.Fragment key={index}>

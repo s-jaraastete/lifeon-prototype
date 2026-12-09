@@ -73,10 +73,16 @@ const Footer = () => {
                       <Link href="/modulos/miper" className="transition-colors duration-200 hover:text-gray-400">MIPER</Link>
                     </li>
                     <li>
+                      <Link href="/modulos/artp" className="transition-colors duration-200 hover:text-gray-400">ARTP</Link>
+                    </li>
+                    <li>
                       <Link href="/modulos/planificacion-gestion-preventiva" className="transition-colors duration-200 hover:text-gray-400">Planificación y Gestión Preventiva</Link>
                     </li>
                     <li>
                       <Link href="/modulos/documentacion-tecnica" className="transition-colors duration-200 hover:text-gray-400">Documentación Técnica</Link>
+                    </li>
+                    <li>
+                      <Link href="/modulos/seguridad-procesos" className="transition-colors duration-200 hover:text-gray-400">Seguridad de Procesos</Link>
                     </li>
                     <li>
                       <Link href="/modulos/apr-virtual" className="transition-colors duration-200 hover:text-gray-400">APR Virtual</Link>

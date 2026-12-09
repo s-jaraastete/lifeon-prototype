@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { LuChartBar, LuFileText, LuTable } from "react-icons/lu";
+import { LuChartBar, LuClipboardList, LuFileText, LuFlame, LuTable } from "react-icons/lu";
 
 type BaseModuleDef = {
   bgClass: string;
@@ -18,6 +18,15 @@ export const BASE_MODULES = {
   documentacion: {
     bgClass: "bg-sky-500",
     renderIcon: (size: number) => <LuFileText size={size} className="text-black" />,
+  },
+  // Mismos íconos y colores que los módulos dentro de la plataforma.
+  artp: {
+    bgClass: "bg-yellow-200",
+    renderIcon: (size: number) => <LuClipboardList size={size} className="text-black" />,
+  },
+  seguridadProcesos: {
+    bgClass: "bg-orange-300",
+    renderIcon: (size: number) => <LuFlame size={size} className="text-black" />,
   },
   apr: {
     bgClass: "bg-gradient-to-b from-[#BDE7FF] to-[#ADF2D3]",
@@ -78,5 +87,17 @@ export const DocumentacionIcon = ({ box, iconSize }: ModuleIconProps) => (
 export const AprIcon = ({ box, iconSize }: ModuleIconProps) => (
   <ModuleBox bg={BASE_MODULES.apr.bgClass} box={box}>
     {BASE_MODULES.apr.renderIcon(iconSize)}
+  </ModuleBox>
+);
+
+export const ArtpIcon = ({ box, iconSize }: ModuleIconProps) => (
+  <ModuleBox bg={BASE_MODULES.artp.bgClass} box={box}>
+    {BASE_MODULES.artp.renderIcon(iconSize)}
+  </ModuleBox>
+);
+
+export const SeguridadProcesosIcon = ({ box, iconSize }: ModuleIconProps) => (
+  <ModuleBox bg={BASE_MODULES.seguridadProcesos.bgClass} box={box}>
+    {BASE_MODULES.seguridadProcesos.renderIcon(iconSize)}
   </ModuleBox>
 );

@@ -1,5 +1,5 @@
 import { LuLock, LuRefreshCcw, LuSearch } from "react-icons/lu";
-import { AprIcon, DocumentacionIcon, MiperIcon, ModuleBox, PlanificacionIcon } from "./shared/baseModules";
+import { AprIcon, ArtpIcon, DocumentacionIcon, MiperIcon, ModuleBox, PlanificacionIcon, SeguridadProcesosIcon } from "./shared/baseModules";
 
 export type EcosystemItem = {
   icon: React.ReactElement<{ box: string }>;
@@ -22,6 +22,15 @@ export const ecosystemItems: EcosystemItem[] = [
     available: true,
   },
   {
+    icon: <ArtpIcon box="" iconSize={24} />,
+    title: "ARTP",
+    description:
+      "Análisis de Riesgo de la Tarea Planificada: analiza cada paso, define sus controles y reúne las firmas del equipo.",
+    href: "/modulos/artp",
+    textColor: "text-black",
+    available: true,
+  },
+  {
     icon: <PlanificacionIcon box="" iconSize={24} />,
     title: "Planificación y Gestión Preventiva",
     description:
@@ -36,6 +45,15 @@ export const ecosystemItems: EcosystemItem[] = [
     description:
       "Mantén tu documentación técnica organizada, vigente y disponible.",
     href: "/modulos/documentacion-tecnica",
+    textColor: "text-black",
+    available: true,
+  },
+  {
+    icon: <SeguridadProcesosIcon box="" iconSize={24} />,
+    title: "Seguridad de Procesos",
+    description:
+      "Implementa los 20 elementos de seguridad de procesos y sigue su avance real frente a lo planificado.",
+    href: "/modulos/seguridad-procesos",
     textColor: "text-black",
     available: true,
   },

@@ -1,7 +1,7 @@
 'use client'
 
 import CardSlider from '@/app/components/shared/CardSlider';
-import { AprIcon, DocumentacionIcon, MiperIcon, PlanificacionIcon } from '@/app/components/shared/baseModules';
+import { AprIcon, ArtpIcon, DocumentacionIcon, MiperIcon, PlanificacionIcon, SeguridadProcesosIcon } from '@/app/components/shared/baseModules';
 import ModuleCard from './ModuleCard';
 import Reveal from '@/app/components/landing/Reveal';
 
@@ -18,6 +18,19 @@ export const CardData = [
       "Conserva un historial completo de cada cambio.",
     ],
     buttonLink: "/modulos/miper",
+  },
+  {
+    icon: <ArtpIcon box="w-12 h-12" iconSize={24} />,
+    title: "ARTP",
+    description: "Análisis de Riesgo de la Tarea Planificada: analiza cada paso, define sus controles y reúne las firmas del equipo.",
+    details: [
+      "Crea el análisis a partir de tu Matriz IPER.",
+      "Define el control de cada paso significativo.",
+      "Registra los cambios respecto de lo planificado.",
+      "Reúne las firmas del supervisor y los trabajadores.",
+      "Verifica las condiciones antes de ejecutar la tarea.",
+    ],
+    buttonLink: "/modulos/artp",
   },
   {
     icon: <PlanificacionIcon box="w-12 h-12" iconSize={24} />,
@@ -43,6 +56,19 @@ export const CardData = [
       "Facilita la consulta de los antecedentes preventivos.",
     ],
     buttonLink: "/modulos/documentacion-tecnica",
+  },
+  {
+    icon: <SeguridadProcesosIcon box="w-12 h-12" iconSize={24} />,
+    title: "Seguridad de Procesos",
+    description: "Implementa los 20 elementos de seguridad de procesos y sigue su avance real frente a lo planificado.",
+    details: [
+      "Parte con una plantilla de los 20 elementos.",
+      "Organiza las actividades por pilar y por fase.",
+      "Asigna responsables y fechas a cada actividad.",
+      "Compara el avance real con lo planificado.",
+      "Revisa el avance de cada elemento.",
+    ],
+    buttonLink: "/modulos/seguridad-procesos",
   },
   {
     icon: <AprIcon box="w-12 h-12" iconSize={24} />,
@@ -76,6 +102,7 @@ const BaseModules = () => {
           <CardSlider
             cardData={CardData}
             CardComponent={ModuleCard}
+            threeColumnsOnDesktop
           />
         </Reveal>
       </div>
