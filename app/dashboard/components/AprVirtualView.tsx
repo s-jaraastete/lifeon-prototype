@@ -1,13 +1,11 @@
 "use client";
 
-import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import clsx from "clsx";
 import {
   LuArrowRight,
   LuArrowUp,
-  LuCheck,
-  LuCopy,
   LuEllipsis,
   LuFilePenLine,
   LuMessageCircleQuestion,
@@ -19,11 +17,11 @@ import {
   LuTrash2,
   LuWandSparkles,
 } from "react-icons/lu";
-import useLifeOnPreferences from "@/hooks/useLifeOnPreferences";
-import useAprVirtualChat, { type ChatUiMessage } from "@/hooks/useAprVirtualChat";
-import useAprChatHistory, { type AprChatSession } from "@/hooks/useAprChatHistory";
+import useAprChatSession, { chatTitle } from "@/hooks/useAprChatSession";
+import type { ChatUiMessage } from "@/hooks/useAprVirtualChat";
+import type { AprChatSession } from "@/hooks/useAprChatHistory";
+import { APR_ICON, AssistantContent, CopyButton, TypingIndicator, chatDateLabel, groupChats } from "./aprVirtual/chatParts";
 
-const APR_ICON = "/images/apr-virtual/apr-icon.png";
 const UI_CONTEXT = { module: "apr" } as const;
 
 const CAPABILITIES = [
@@ -46,127 +44,6 @@ const CAPABILITIES = [
     tone: "bg-sky-100 text-sky-600",
   },
 ];
-
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-function startOfDay(ts: number): number {
-  const d = new Date(ts);
-  d.setHours(0, 0, 0, 0);
-  return d.getTime();
-}
-
-function groupChats(chats: AprChatSession[]): { label: string; items: AprChatSession[] }[] {
-  const today = startOfDay(Date.now());
-  const groups = [
-    { label: "Hoy", items: [] as AprChatSession[] },
-    { label: "Últimos 7 días", items: [] as AprChatSession[] },
-    { label: "Anteriores", items: [] as AprChatSession[] },
-  ];
-  for (const chat of chats) {
-    if (chat.updatedAt >= today) groups[0].items.push(chat);
-    else if (chat.updatedAt >= today - 7 * DAY_MS) groups[1].items.push(chat);
-    else groups[2].items.push(chat);
-  }
-  return groups.filter((g) => g.items.length > 0);
-}
-
-function chatDateLabel(ts: number): string {
-  const time = new Date(ts).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" });
-  const day = startOfDay(ts);
-  const today = startOfDay(Date.now());
-  if (day === today) return `Hoy · ${time}`;
-  if (day === today - DAY_MS) return `Ayer · ${time}`;
-  return `${new Date(ts).toLocaleDateString("es-CL")} · ${time}`;
-}
-
-function chatTitle(firstMessage: string): string {
-  const clean = firstMessage.replace(/\s+/g, " ").trim();
-  return clean.length > 60 ? `${clean.slice(0, 57)}…` : clean;
-}
-
-function renderInline(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-    part.startsWith("**") && part.endsWith("**") ? (
-      <strong key={i} className="font-semibold">
-        {part.slice(2, -2)}
-      </strong>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    )
-  );
-}
-
-/** Minimal markdown: paragraphs, numbered/bulleted lists and **bold**. */
-function AssistantContent({ content }: { content: string }) {
-  const blocks = content.split(/\n{2,}/);
-  return (
-    <div className="flex flex-col gap-3.5">
-      {blocks.map((block, bi) => {
-        const lines = block.split("\n").filter((l) => l.trim());
-        const isList = lines.length > 0 && lines.every((l) => /^\s*(\d+[.)]|[-*•])\s+/.test(l));
-        if (!isList) {
-          return (
-            <p key={bi} className="whitespace-pre-line">
-              {renderInline(block.replace(/^#+\s*/gm, ""))}
-            </p>
-          );
-        }
-        return (
-          <ul key={bi} className="flex flex-col gap-2">
-            {lines.map((line, li) => {
-              const match = line.match(/^\s*(\d+[.)]|[-*•])\s+(.*)$/);
-              const marker = match?.[1] ?? "";
-              const ordered = /\d/.test(marker);
-              return (
-                <li key={li} className="flex items-start gap-2.5">
-                  <span className="shrink-0 font-semibold text-secondary">{ordered ? marker : "•"}</span>
-                  <span className="min-w-0 flex-1">{renderInline(match?.[2] ?? line)}</span>
-                </li>
-              );
-            })}
-          </ul>
-        );
-      })}
-    </div>
-  );
-}
-
-function CopyButton({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
-  return (
-    <button
-      type="button"
-      title="Copiar respuesta"
-      aria-label="Copiar respuesta"
-      onClick={() => {
-        void navigator.clipboard.writeText(text).then(() => {
-          setCopied(true);
-          window.setTimeout(() => setCopied(false), 1500);
-        });
-      }}
-      className="cursor-pointer text-neutral-secondary transition hover:text-neutral-primary"
-    >
-      {copied ? <LuCheck className="size-4 text-secondary" /> : <LuCopy className="size-4" />}
-    </button>
-  );
-}
-
-function TypingIndicator() {
-  return (
-    <div className="flex items-center gap-3.5">
-      <Image src={APR_ICON} alt="" width={32} height={32} className="size-8 rounded-lg" />
-      <span className="flex items-center gap-1" aria-hidden>
-        {["[animation-delay:0ms]", "[animation-delay:150ms]", "[animation-delay:300ms]"].map((delay) => (
-          <span
-            key={delay}
-            className={clsx("size-1.5 animate-bounce rounded-full bg-secondary", delay)}
-          />
-        ))}
-      </span>
-      <p className="text-sm text-neutral-tertiary">APR Virtual está redactando...</p>
-    </div>
-  );
-}
 
 function MessageBubble({ message }: { message: ChatUiMessage }) {
   if (message.role === "user") {
@@ -192,37 +69,24 @@ function MessageBubble({ message }: { message: ChatUiMessage }) {
   );
 }
 
-export default function AprVirtualView() {
-  const { currentUser } = useLifeOnPreferences();
-  const { chats, saveChat, deleteChat } = useAprChatHistory(currentUser.id);
-  const { messages, isGenerating, error, sendMessage, resetChat, setMessages } = useAprVirtualChat(
-    "apr_chat",
-    UI_CONTEXT
-  );
+export default function AprVirtualView({ getInitialChatId }: { getInitialChatId?: () => string | null }) {
+  const { chats, activeId, activeChat, messages, isGenerating, error, send, startNewChat: newChat, openChat: open, removeChat } =
+    useAprChatSession("apr_chat", UI_CONTEXT);
 
-  const [activeId, setActiveId] = useState<string | null>(null);
   const [input, setInput] = useState("");
   const [search, setSearch] = useState("");
   const [historyOpen, setHistoryOpen] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  const activeChat = chats.find((c) => c.id === activeId) ?? null;
-
-  // Persist the active conversation once a response has finished streaming.
-  useEffect(() => {
-    if (!activeId || isGenerating || messages.length === 0) return;
-    const existing = chats.find((c) => c.id === activeId);
-    if (existing && existing.messages.length === messages.length && existing.messages.at(-1)?.content === messages.at(-1)?.content) {
-      return;
-    }
-    saveChat({
-      id: activeId,
-      title: existing?.title ?? chatTitle(messages[0].content),
-      updatedAt: Date.now(),
-      messages,
-    });
-  }, [activeId, chats, isGenerating, messages, saveChat]);
+  // Chat abierto desde el drawer con «Abrir en APR Virtual».
+  const [initialChatId] = useState(() => getInitialChatId?.() ?? null);
+  const [openedInitial, setOpenedInitial] = useState(false);
+  if (!openedInitial && initialChatId) {
+    const chat = chats.find((c) => c.id === initialChatId);
+    setOpenedInitial(true);
+    if (chat) open(chat);
+  }
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
@@ -235,29 +99,24 @@ export default function AprVirtualView() {
 
   const handleSend = (text: string) => {
     if (!text.trim() || isGenerating) return;
-    if (!activeId) setActiveId(crypto.randomUUID());
-    void sendMessage(text);
+    send(text);
     setInput("");
   };
 
   const startNewChat = () => {
-    if (isGenerating) return;
-    resetChat();
-    setActiveId(null);
+    newChat();
     setMenuOpen(false);
   };
 
   const openChat = (chat: AprChatSession) => {
-    if (isGenerating) return;
-    setMessages(chat.messages);
-    setActiveId(chat.id);
+    open(chat);
     setMenuOpen(false);
   };
 
   const handleDelete = () => {
     if (!activeId) return;
-    deleteChat(activeId);
-    startNewChat();
+    removeChat(activeId);
+    setMenuOpen(false);
   };
 
   const lastMessage = messages.at(-1);

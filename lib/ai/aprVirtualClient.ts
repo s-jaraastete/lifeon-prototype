@@ -68,9 +68,12 @@ export async function streamAprVirtualChatRequest(params: {
   onToken: (chunk: string) => void;
   onDone: () => void;
   onError: (message: string) => void;
+  /** Al abortar, la respuesta se corta y se llama onDone (no onError). */
+  signal?: AbortSignal;
 }): Promise<void> {
   try {
     const res = await fetch("/api/ai/chat", {
+      signal: params.signal,
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -130,6 +133,7 @@ export async function streamAprVirtualChatRequest(params: {
     }
     params.onDone();
   } catch {
-    params.onError(getAiUserMessage(undefined));
+    if (params.signal?.aborted) params.onDone();
+    else params.onError(getAiUserMessage(undefined));
   }
 }

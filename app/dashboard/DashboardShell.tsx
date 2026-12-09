@@ -33,7 +33,7 @@ import { hasLifeOnAiSession } from "@/lib/auth/lifeonSessionClient";
 
 import HomeView from "./components/home/HomeView";
 import type { ArtpPrefillFromIper } from "./components/artp/ArtpHomeView";
-import AprVirtualAssistant from "./components/AprVirtualAssistant";
+import AprVirtualDrawer from "./components/aprVirtual/AprVirtualDrawer";
 import AprVirtualSessionPrompt from "./components/AprVirtualSessionPrompt";
 
 const IperMatrixView = dynamic(() => import("./components/IperMatrixView"), {
@@ -267,6 +267,9 @@ export default function DashboardShell() {
   const activeMenu = getMenuKeyFromPath(pathname);
   const inAccountSettings = isAccountSettingsPath(pathname);
   const [artpPrefill, setArtpPrefill] = useState<ArtpPrefillFromIper | null>(null);
+  const [isAprDrawerOpen, setIsAprDrawerOpen] = useState(false);
+  // Chat que el drawer pide continuar en la pantalla completa de APR Virtual.
+  const pendingAprChatRef = useRef<string | null>(null);
   const [aiSessionReady, setAiSessionReady] = useState<boolean | null>(null);
 
   useEffect(() => {
@@ -276,6 +279,7 @@ export default function DashboardShell() {
   const navigateToMenu = useCallback(
     (key: DashboardMenuKey) => {
       setMobileNavOpen(false);
+      pendingAprChatRef.current = null;
       if (technicalModulesLocked && isTechnicalManagementMenu(key)) {
         openSetupGuideModal();
         return;
@@ -695,16 +699,18 @@ export default function DashboardShell() {
 
           {/* Acciones del Lado Derecho */}
           <div className="flex items-center gap-2 sm:gap-4 relative sm:ml-4">
-            {/* APR Virtual: degradado IA/Primario (Azure/100 → Emerald/200) */}
+            {/* APR Virtual: degradado IA/Primario (Azure/100 → Emerald/200). Abre el drawer; en la pantalla de APR no hace falta. */}
+            {activeMenu !== "apr" && (
             <button
               type="button"
-              onClick={() => navigateToMenu("apr")}
+              onClick={() => setIsAprDrawerOpen(true)}
               title="APR Virtual"
               aria-label="Abrir APR Virtual"
               className="w-10 h-10 flex items-center justify-center rounded-lg bg-gradient-to-r from-azure-100 to-emerald-200 text-grey-950 hover:brightness-95 transition cursor-pointer flex-shrink-0"
             >
               <LuAtom className="w-5 h-5" />
             </button>
+            )}
 
             {/* Notificaciones */}
             <div className="relative">
@@ -868,7 +874,7 @@ export default function DashboardShell() {
         {activeMenu === "docs" && <PreventiveDocsView />}
 
         {/* Vista: APR Virtual con IA */}
-        {activeMenu === "apr" && <AprVirtualView />}
+        {activeMenu === "apr" && <AprVirtualView getInitialChatId={() => pendingAprChatRef.current} />}
 
         {/* Vista: Documentación Técnica */}
         {activeMenu === "techDocs" && <TechnicalDocsView />}
@@ -948,12 +954,17 @@ export default function DashboardShell() {
         onFinish={handleFinishTour}
       />
 
+      {/* Se desmonta en APR Virtual para que no haya dos copias del historial escribiendo a la vez. */}
       {activeMenu !== "apr" && (
-        <AprVirtualAssistant
+        <AprVirtualDrawer
+          open={isAprDrawerOpen}
+          onClose={() => setIsAprDrawerOpen(false)}
           activeModule={activeMenu}
-          companionVisible={
-            setupGuideActive && !(preferences.setupGuide?.companionCollapsed ?? false)
-          }
+          onOpenInApr={(chatId) => {
+            setIsAprDrawerOpen(false);
+            pendingAprChatRef.current = chatId;
+            router.push(DASHBOARD_MENU_PATHS.apr);
+          }}
         />
       )}
 
