@@ -106,6 +106,24 @@ export async function fetchMemberByAuthUser(
   return data as MemberRow | null;
 }
 
+/** Miembro activo del usuario autenticado, con nombre de cargo y área. */
+export async function fetchPlatformUserByAuthUser(authUserId: string): Promise<PlatformUser | null> {
+  const client = getSupabaseClient();
+  if (!client) return null;
+  const { data, error } = await client
+    .from("organization_members")
+    .select("*, positions ( name ), areas ( name )")
+    .eq("auth_user_id", authUserId)
+    .eq("status", "Activo")
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    logPersistenceError("members.platformUserByAuth", error);
+    return null;
+  }
+  return data ? rowToPlatformUser(data as MemberRow) : null;
+}
+
 export async function fetchMemberByEmail(
   orgId: string,
   email: string

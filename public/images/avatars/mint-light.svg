@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Avatar">
+<circle id="Ellipse 84" cx="25" cy="25" r="25" fill="#6ED889"/>
+<g id="Mask Group">
+<mask id="mask0_0_746" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="50" height="50">
+<circle id="Ellipse 81" cx="25" cy="25" r="25" fill="#C4C4C4"/>
+</mask>
+<g mask="url(#mask0_0_746)">
+<ellipse id="Ellipse 83" cx="24.9998" cy="44" rx="19" ry="11" fill="#D5F4DD"/>
+</g>
+</g>
+<ellipse id="Ellipse 82" cx="24.9999" cy="21.25" rx="9" ry="9" fill="#D5F4DD"/>
+</g>
+</svg>

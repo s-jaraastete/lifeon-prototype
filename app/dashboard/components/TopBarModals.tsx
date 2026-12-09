@@ -3,6 +3,7 @@
 import SignaturePinSection from "./SignaturePinSection";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import clsx from "clsx";
 import { isResetAllowedForUser } from "@/lib/auth/authService";
 import { ECONOMIC_SECTOR_LABELS } from "@/data/economicSectors";
@@ -12,7 +13,6 @@ import {
   LuCheckCheck,
   LuTriangleAlert,
   LuShieldAlert,
-  LuUserRound,
   LuBuilding2,
   LuLogOut,
   LuSettings,
@@ -33,7 +33,6 @@ import {
   LuSave,
   LuBell,
   LuShield,
-  LuArrowUpRight,
   LuZap,
   LuSlidersHorizontal,
   LuRotateCcw,
@@ -60,7 +59,15 @@ import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabaseClient";
 import { uploadToStorage, removeStoragePaths, STORAGE_BUCKETS } from "@/lib/repositories/storageRepository";
 import { withMediaCacheBust } from "@/lib/media/cacheBust";
 import { getSupabaseAuthUserId } from "@/lib/auth/lifeonAuth";
-import { getActiveUser, setActiveUser } from "@/lib/auth/authService";
+import { setActiveUser } from "@/lib/auth/authService";
+import {
+  applyProfilePhotoLocally,
+  DEFAULT_AVATAR,
+  setProfileAvatar,
+  uploadProfilePhoto,
+} from "@/lib/profile/accountProfile";
+import { useAccountProfile } from "@/hooks/useAccountProfile";
+import { ACCOUNT_SETTINGS_PATH } from "@/types/dashboardNav";
 
 export interface NotificationItem {
   id: string;
@@ -219,15 +226,22 @@ export function AlertsDropdown({ onClose, onNavigateTab }: { onClose: () => void
   );
 }
 
+const LMS_URL = "https://lms.safetyacademy.cl/login";
+
+const dropdownItemClass =
+  "flex w-full cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-left text-base text-neutral-secondary transition hover:bg-grey-200 hover:text-neutral-primary [&>svg]:size-5 [&>svg]:shrink-0";
+
+/** Menú de cuenta (Figma › Drop-profile). */
 export function UserProfileDropdown({
   userDisplayName,
   userEmail,
-  activeWorkplace,
   organizationName,
+  organizationLogo,
   profilePhoto,
-  onOpenAccountModal,
   onOpenSettingsModal,
   onOpenSubscriptionModal,
+  onOpenHelpModal,
+  onOpenDatabaseModal,
   onOpenTour,
   onResetTestAccount,
   onLogout,
@@ -235,159 +249,139 @@ export function UserProfileDropdown({
 }: {
   userDisplayName: string;
   userEmail: string;
-  activeWorkplace: string;
   organizationName?: string;
+  organizationLogo?: string | null;
   profilePhoto?: string | null;
-  onOpenAccountModal: () => void;
   onOpenSettingsModal: () => void;
   onOpenSubscriptionModal: () => void;
+  onOpenHelpModal: () => void;
+  onOpenDatabaseModal: () => void;
   onOpenTour?: () => void;
   onResetTestAccount?: () => void;
   onLogout: () => void;
   onClose: () => void;
 }) {
-  const initials = userDisplayName
-    .split(" ")
-    .filter(Boolean)
-    .map((n: string) => n[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase() || "US";
+  const { profile } = useAccountProfile();
+  const role = profile.data?.role;
+  const dbConnected = isSupabaseConfigured();
+  const displayOrg = organizationName || "Mi organización";
+  const orgInitials =
+    displayOrg
+      .split(" ")
+      .filter(Boolean)
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase() || "LO";
 
-  const displayOrg = organizationName || (userEmail.includes("luis") ? "Mi Organización" : "Constructora y Servicios Santiago SpA");
+  const run = (action: () => void) => () => {
+    onClose();
+    action();
+  };
 
   return (
-    <div className="absolute right-0 top-12 w-72 bg-white rounded-2xl shadow-lg border border-gray-100 p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
-      {/* Cabecera del Usuario */}
-      <div className="flex items-center gap-3 pb-3 border-b border-gray-100">
-        {profilePhoto ? (
-          <img
-            src={profilePhoto}
-            alt={userDisplayName}
-            className="w-11 h-11 rounded-full object-cover shadow-xs flex-shrink-0 border border-teal-200"
-          />
-        ) : (
-          <div className="w-11 h-11 rounded-full bg-lavender-600 text-white flex items-center justify-center font-bold text-sm shadow-xs flex-shrink-0">
-            {initials}
-          </div>
-        )}
-        <div className="flex-1 min-w-0">
-          <p className="text-sm font-bold text-gray-900 truncate" title={userDisplayName}>
+    <div className="absolute right-0 top-12 z-50 w-[283px] overflow-hidden rounded-lg bg-white shadow-[0px_20px_44px_-4px_#00000033] animate-in fade-in slide-in-from-top-2 duration-200">
+      {/* Usuario */}
+      <div className="flex items-center gap-2.5 bg-grey-200 p-[15px]">
+        {/* eslint-disable-next-line @next/next/no-img-element -- URL de Storage o avatar SVG local */}
+        <img src={profilePhoto || DEFAULT_AVATAR} alt="" className="size-8 shrink-0 rounded-full object-cover" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-base font-medium leading-6 text-neutral-primary" title={userDisplayName}>
             {userDisplayName}
           </p>
-          <p className="text-xs text-gray-500 truncate" title={userEmail}>
+          <p className="truncate text-sm text-neutral-secondary" title={userEmail}>
             {userEmail}
           </p>
-          <span className="inline-block bg-teal-50 text-teal-700 text-[10px] font-semibold px-2 py-0.5 rounded-md mt-1">
-            Administrador SST
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-[13px] p-[15px]">
+        {/* Espacio de trabajo activo */}
+        <div className="flex items-center gap-2.5 rounded-[10px] bg-grey-100 px-2.5 py-2">
+          {organizationLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element -- logo desde Storage
+            <img src={organizationLogo} alt="" className="size-8 shrink-0 rounded-lg border border-grey-300 object-cover" />
+          ) : (
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-sm font-medium text-blue-600">
+              {orgInitials}
+            </span>
+          )}
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-medium text-neutral-primary" title={displayOrg}>
+              {displayOrg}
+            </p>
+            {role && <p className="text-xs text-neutral-tertiary">{role}</p>}
+          </div>
+          <span className="flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary text-white" aria-label="Espacio activo">
+            <LuCheck className="size-4" />
           </span>
         </div>
-      </div>
 
-      {/* Datos del Espacio de Trabajo */}
-      <div className="py-3 border-b border-gray-100 flex flex-col gap-2">
-        <div className="flex items-center justify-between text-xs text-gray-600">
-          <span className="text-gray-400">Organización:</span>
-          <span className="font-semibold text-gray-800 truncate max-w-[150px]" title={displayOrg}>{displayOrg}</span>
-        </div>
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onOpenSubscriptionModal();
-          }}
-          className="flex items-center justify-between text-xs text-gray-600 hover:bg-emerald-50/60 p-1.5 rounded-lg transition cursor-pointer text-left"
-        >
-          <span className="text-gray-400">Plan:</span>
-          <span className="font-semibold text-emerald-600 flex items-center gap-1">
-            Pro Enterprise <LuArrowUpRight className="w-3.5 h-3.5 text-emerald-500" />
-          </span>
-        </button>
-      </div>
+        <hr className="border-grey-300" />
 
-      {/* Opciones de Menú */}
-      <div className="py-2 flex flex-col gap-1">
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onOpenAccountModal();
-          }}
-          className="w-full text-left px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition flex items-center gap-2 cursor-pointer"
-        >
-          <LuUserRound className="w-4 h-4 text-gray-500" />
-          Mi Cuenta y Credenciales SST
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onOpenSettingsModal();
-          }}
-          className="w-full text-left px-3 py-2 text-xs font-medium text-gray-700 hover:bg-gray-50 rounded-xl transition flex items-center gap-2 cursor-pointer"
-        >
-          <LuSettings className="w-4 h-4 text-gray-500" />
-          Configuración del Espacio
-        </button>
-
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onOpenSubscriptionModal();
-          }}
-          className="w-full text-left px-3 py-2 text-xs font-medium text-teal-700 hover:bg-teal-50 rounded-xl transition flex items-center gap-2 cursor-pointer"
-        >
-          <LuZap className="w-4 h-4 text-teal-600" />
-          Mejorar Suscripción / Add-ons
-        </button>
-
-        {onOpenTour && (
+        <nav className="flex flex-col gap-2">
+          <Link href={ACCOUNT_SETTINGS_PATH} onClick={onClose} className={dropdownItemClass}>
+            Configuración de cuenta
+          </Link>
+          <button type="button" onClick={run(onOpenSettingsModal)} className={dropdownItemClass}>
+            Configuración del espacio
+          </button>
+          <button type="button" onClick={run(onOpenSubscriptionModal)} className={dropdownItemClass}>
+            Suscripción y facturación
+          </button>
+          <a href={LMS_URL} target="_blank" rel="noopener noreferrer" onClick={onClose} className={dropdownItemClass}>
+            <Image src="/images/lms-safety-academy-iso.png" alt="" width={20} height={20} className="size-5 shrink-0" />
+            <span className="flex-1">Mis cursos</span>
+            <LuExternalLink aria-label="Abre Safety Academy LMS en otra pestaña" />
+          </a>
+          <button type="button" onClick={run(onOpenHelpModal)} className={dropdownItemClass}>
+            Ir al centro de ayuda
+          </button>
+          {onOpenTour && (
+            <button type="button" onClick={run(onOpenTour)} className={dropdownItemClass}>
+              Ver tutorial interactivo
+            </button>
+          )}
           <button
             type="button"
-            onClick={() => {
-              onClose();
-              onOpenTour();
-            }}
-            className="w-full text-left px-3 py-2 text-xs font-medium text-teal-700 hover:bg-teal-50 rounded-xl transition flex items-center gap-2 cursor-pointer"
+            onClick={run(onOpenDatabaseModal)}
+            className={dropdownItemClass}
+            title={dbConnected ? "Base de datos conectada (Supabase)" : "Base de datos desconectada (Modo Local)"}
           >
-            <LuCircleHelp className="w-4 h-4 text-teal-600" />
-            Ver Tutorial Interactivo
+            <span className="flex-1">Base de datos</span>
+            <span className="flex items-center gap-1.5 text-xs text-neutral-tertiary">
+              <span className={clsx("size-2 rounded-full", dbConnected ? "bg-green-500" : "bg-grey-500")} aria-hidden />
+              {dbConnected ? "Conectada" : "Modo local"}
+            </span>
           </button>
-        )}
-      </div>
+        </nav>
 
-      {/* Botón Restablecer Cuenta (Exclusivo cuentas de prueba autorizadas: Luis Godoy y Sergio Jara) */}
-      {isResetAllowedForUser(userEmail) && onResetTestAccount && (
-        <div className="pt-2 border-t border-amber-100">
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onResetTestAccount();
-            }}
-            className="w-full py-2 px-3 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <LuRotateCcw className="w-4 h-4 text-amber-600" />
-            Restablecer cuenta de prueba
+        <hr className="border-grey-300" />
+
+        <div className="flex flex-col gap-2">
+          {/* Solo cuentas de prueba autorizadas */}
+          {isResetAllowedForUser(userEmail) && onResetTestAccount && (
+            <button type="button" onClick={run(onResetTestAccount)} className={clsx(dropdownItemClass, "text-amber-700 hover:text-amber-800")}>
+              <LuRotateCcw />
+              Restablecer cuenta de prueba
+            </button>
+          )}
+          <button type="button" onClick={run(onLogout)} className={clsx(dropdownItemClass, "text-red-error-600 hover:text-red-error-600")}>
+            <LuLogOut />
+            Cerrar sesión
           </button>
         </div>
-      )}
 
-      {/* Botón Cerrar Sesión */}
-      <div className="pt-2 border-t border-gray-100">
-        <button
-          type="button"
-          onClick={() => {
-            onClose();
-            onLogout();
-          }}
-          className="w-full py-2 px-3 text-xs font-semibold text-[#F04438] hover:bg-red-50 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer"
-        >
-          <LuLogOut className="w-4 h-4" />
-          Cerrar Sesión
-        </button>
+        <p className="text-center text-xs text-neutral-tertiary">
+          v.2.0.0 •{" "}
+          <Link href="/terminos-de-uso" target="_blank" className="hover:underline">
+            Términos y condiciones
+          </Link>{" "}
+          •{" "}
+          <Link href="/politica-de-privacidad" target="_blank" className="hover:underline">
+            Política de Privacidad
+          </Link>
+        </p>
       </div>
     </div>
   );
@@ -486,64 +480,22 @@ export function AccountModal({
       setMediaUploadError("La imagen excede el límite de 3MB.");
       return;
     }
-    const authId = await getSupabaseAuthUserId();
-    if (!authId) {
-      setMediaUploadError("Inicia sesión con Supabase Auth para guardar la foto en la nube.");
+    const result = await uploadProfilePhoto(file);
+    if ("error" in result) {
+      setMediaUploadError(result.error);
       return;
     }
-    await removeStoragePaths(
-      STORAGE_BUCKETS.avatars,
-      ["png", "jpg", "jpeg", "webp", "gif"].map((ext) => `${authId}/avatar.${ext}`)
-    );
-    const ext = file.name.split(".").pop()?.toLowerCase() || "png";
-    const { publicUrl, error } = await uploadToStorage(
-      STORAGE_BUCKETS.avatars,
-      `${authId}/avatar.${ext}`,
-      file
-    );
-    if (!publicUrl) {
-      setMediaUploadError(error || "No se pudo subir la foto. Revisa permisos de Storage.");
-      return;
-    }
-    const version = Date.now();
-    const displayUrl = withMediaCacheBust(publicUrl, version)!;
-    const { upsertProfile } = await import("@/lib/repositories/profileRepository");
-    await upsertProfile(authId, { avatar_path: displayUrl });
-    setProfilePhoto(displayUrl);
-    updatePreferences({ profilePhoto: displayUrl });
-    try {
-      const legacyId = currentUser?.id || "user_demo";
-      localStorage.setItem(`lifeon_user_photo_${legacyId}`, displayUrl);
-      const active = getActiveUser();
-      if (active?.email) {
-        setActiveUser({ ...active, avatarUrl: displayUrl });
-      }
-    } catch {
-      /* noop */
-    }
+    setProfilePhoto(result.url);
+    updatePreferences({ profilePhoto: result.url });
+    applyProfilePhotoLocally(result.url, currentUser?.id);
     e.target.value = "";
   };
 
   const handleDeleteProfilePhoto = async () => {
-    const authId = await getSupabaseAuthUserId();
-    if (authId) {
-      await removeStoragePaths(
-        STORAGE_BUCKETS.avatars,
-        ["png", "jpg", "jpeg", "webp", "gif"].map((ext) => `${authId}/avatar.${ext}`)
-      );
-      const { upsertProfile } = await import("@/lib/repositories/profileRepository");
-      await upsertProfile(authId, { avatar_path: null });
-    }
+    await setProfileAvatar(null);
     setProfilePhoto(null);
     updatePreferences({ profilePhoto: null });
-    try {
-      const userId = currentUser?.id || "user_demo";
-      localStorage.removeItem(`lifeon_user_photo_${userId}`);
-      const active = getActiveUser();
-      if (active?.email) {
-        setActiveUser({ ...active, avatarUrl: null });
-      }
-    } catch (err) {}
+    applyProfilePhotoLocally(null, currentUser?.id);
   };
 
   const handleOrgLogoChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
