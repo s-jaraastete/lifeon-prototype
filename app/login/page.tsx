@@ -70,10 +70,10 @@ export default function LoginPage() {
             sync.message ||
               "Acceso correcto, pero APR Virtual IA no pudo activarse en el servidor. Revisa GROQ_API_KEY y LIFEON_SESSION_SECRET en Vercel."
           );
-          router.push("/dashboard");
+          router.push("/inicio");
           return;
         }
-        router.push("/dashboard");
+        router.push("/inicio");
       } else {
         setErrorMessage(result.message || "Credenciales incorrectas.");
         setIsSigningIn(false);
@@ -101,7 +101,7 @@ export default function LoginPage() {
             "No se pudo activar APR Virtual IA en el servidor. Configura las variables en Vercel."
         );
       }
-      router.push("/dashboard");
+      router.push("/inicio");
     } catch {
       setErrorMessage("No se pudo iniciar sesión. Intenta de nuevo.");
       setIsSigningIn(false);

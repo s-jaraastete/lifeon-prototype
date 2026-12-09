@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import clsx from 'clsx';
+import { isDashboardPath } from '@/types/dashboardNav';
 
 import Header from './Header';
 import Footer from './Footer';
@@ -12,6 +13,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
   const hideHeaderFooter =
     pathname === '/login' ||
     pathname?.startsWith('/dashboard') ||
+    isDashboardPath(pathname) ||
     pathname?.startsWith('/print') ||
     (pathname?.startsWith('/admin') ?? false);
 

@@ -609,6 +609,24 @@ body {
   scrollbar-width: none;
 }
 
+/* Ancho fijo (8px) para que el contenido con scroll quede alineado con la barra superior del dashboard. */
+@utility app-scrollbar {
+  scrollbar-gutter: stable;
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--color-gray-300);
+    border-radius: 9999px;
+  }
+  @supports (-moz-appearance: none) {
+    scrollbar-width: thin;
+  }
+}
+
 @utility custom-hover-border-gradient {
   transition: all 0.2s ease;
   &:hover {

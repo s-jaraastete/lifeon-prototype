@@ -29,7 +29,7 @@ const PostLoginPage = async () => {
   }
 
   // Redirigir al dashboard de LifeOn
-  redirect("/dashboard");
+  redirect("/inicio");
 };
 
 export default PostLoginPage;
