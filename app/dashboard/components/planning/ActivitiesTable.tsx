@@ -108,6 +108,27 @@ export default function ActivitiesTable({
   const [page, setPage] = useState(1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const filtersRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const [minHeight, setMinHeight] = useState(0);
+  // Al filtrar o paginar la tarjeta no se achica: si lo hiciera, el scroll de la página saltaría bajo el mouse.
+  const keepHeight = () => setMinHeight((h) => Math.max(h, sectionRef.current?.offsetHeight ?? 0));
+
+  // Libera la altura reservada cuando el espacio en blanco sobrante queda fuera de la vista: así no hay salto.
+  useEffect(() => {
+    if (!minHeight) return;
+    const onScroll = (e: Event) => {
+      const section = sectionRef.current;
+      const content = section?.lastElementChild;
+      if (!section || !content) return;
+      const scroller = e.target instanceof Element ? e.target : null;
+      if (scroller && !scroller.contains(section)) return;
+      const viewBottom = scroller ? scroller.getBoundingClientRect().bottom : window.innerHeight;
+      const blankTop = content.getBoundingClientRect().bottom + parseFloat(getComputedStyle(section).paddingBottom);
+      if (blankTop >= viewBottom) setMinHeight(0);
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => document.removeEventListener("scroll", onScroll, { capture: true });
+  }, [minHeight]);
 
   const dueSoonOnly = shortcut === "dueSoon";
 
@@ -177,7 +198,13 @@ export default function ActivitiesTable({
   };
 
   return (
-    <section className="flex flex-col gap-5 rounded-2xl bg-white p-5">
+    <section
+      ref={sectionRef}
+      onPointerDownCapture={keepHeight}
+      onKeyDownCapture={keepHeight}
+      style={{ minHeight: minHeight || undefined }}
+      className="flex flex-col gap-5 rounded-2xl bg-white p-5"
+    >
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex h-[35px] min-w-[220px] flex-1 items-center gap-2.5 rounded-lg border border-grey-300 px-4">
           <LuSearch className="size-5 shrink-0 text-neutral-tertiary" />
